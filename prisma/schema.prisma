@@ -70,6 +70,7 @@ model Session {
   meeting          Meeting         @relation(fields: [meetingId], references: [id], onDelete: Cascade)
   results          SessionResult[]
   notes            Note[]
+  replay           SessionReplay?
 
   @@unique([meetingId, type])
 }
@@ -170,6 +171,18 @@ model Prediction {
   driver    Driver         @relation(fields: [driverId], references: [id])
 
   @@unique([meetingId, kind])
+}
+
+// ───────────── Replay (Phase 3) ─────────────
+
+// Compact replay of a race/sprint built from OpenF1 location, position,
+// intervals, laps and race_control. Raw location (~4 MB per car) is never
+// stored; only the resampled, Int16-packed positions (see features/replay).
+model SessionReplay {
+  sessionId String   @id
+  data      Json
+  builtAt   DateTime @default(now())
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 }
 
 // ───────────── Raw API cache ─────────────

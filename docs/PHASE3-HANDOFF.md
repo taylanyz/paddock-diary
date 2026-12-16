@@ -1,0 +1,42 @@
+# Aşama 3 devir notu (16 Aralık 2026)
+
+Bu not, Aşama 3'ün (replay, hayalet araç, takım telsizi, ana bağlı notlar) yarım bırakıldığı yeri anlatır. Kod `claude/project-thread-s0smjc` dalında, tek bir WIP commit'inde. `main` dalına birleştirilmedi, push yapılmadı.
+
+## Daha önce biten (main, commit 5953c86 ve öncesi)
+
+- **Aşama 1:** Next.js + Prisma + Postgres (Docker, 5435), 2026 sezonu içe aktarma (OpenF1 + Jolpica), sezon ve yarış haftası sayfaları, seans notları (Tiptap), yarış puanı ve haftanın pilotu, pist haritası (2D + döndürülebilir 3D).
+- **Aşama 2:** Telemetri karşılaştırma (uPlot), lastik şeridi, yarış hikayesi grafiği, otomatik seans özeti taslağı, nottan tur karşılaştırması açma (`Note.lap`, `src/lib/page-events.ts`).
+
+## Bu dalda yapılanlar (WIP, çalıştırılıp test edilmedi)
+
+| Dosya | Durum |
+|---|---|
+| `prisma/schema.prisma` + `migrations/20261216220311_session_replay` | Yeni `SessionReplay` modeli (sessionId, data Json, builtAt). Yerel veritabanına uygulandı, `prisma generate` çalıştı. |
+| `src/server/ingest/http.ts` | `FetchOptions.store` eklendi: `false` ise ApiCache okunmaz ve yazılmaz (çok büyük yanıtlar için). |
+| `src/server/ingest/openf1.ts` | Yeni tipler ve çağrılar: `location` (önbelleksiz, zaman aralıklı), `position` (önbellekli), `intervals` (önbelleksiz), `teamRadio` (önbellekli). |
+| `src/features/replay/lib/replay.ts` | Saf fonksiyonlar: Int16 base64 kodlama/çözme, 500 ms ızgaraya yeniden örnekleme, koordinat çerçevesi, SC/VSC/kırmızı bayrak dönemleri (zamana göre), olay şeridi mesajları, ikili arama yardımcıları (`lastAt`, `lapAt`, `positionAt`), saat ve fark biçimlendirme. |
+| `src/features/replay/server.ts` | `replayAvailability`, `getReplay`, `buildReplay` (aynı seans için tek seferde bir yapım). Pencere: 1. turdan 3 dk önce → son turun bitişi + 1 dk. Her araç için ayrı `location` isteği. Sonuç `SessionReplay`'e yazılır. |
+
+## OpenF1'den ölçülenler (Abu Dabi 2026 yarışı, session_key 11436)
+
+- `location`, tek araç, tüm seans: ~34 bin satır, 4,3 MB, ~0,26 sn aralık. x/y aralığı Int16'ya sığıyor (desimetre). Pist dışındayken (0,0,0) geliyor, filtreleniyor.
+- `intervals`, tüm seans: 3,7 MB. `position`: 70 KB. `team_radio`: 5,7 KB (mp3 bağlantıları livetiming.formula1.com'da).
+- `laps` 1. turun `date_start` değeri dolu geldi (13:03:31, yarış 13:00'te başlıyor).
+- Tahmini replay boyutu: 22 araç × ~18 bin kare × 4 bayt ≈ 1,6 MB (base64 ile ~2,1 MB).
+
+## Kalanlar
+
+1. **Replay API'si:** `src/app/api/replay/route.ts`. GET → kayıtlı veri ya da 404 `not-built`; POST → `buildReplay` (yaklaşık 1 dakika sürer, hız sınırı 25 istek/dk).
+2. **Replay oynatıcı (istemci):** canvas üzerinde pist (`Circuit.trackOutline`, `geometry.ts` `rotate/bounds` ile aynı dönüşüm) ve takım renginde noktalar. Sıralama paneli (pozisyon, kod, liderle fark), oynat/duraklat, 1x–32x hız, ±10 sn, zaman çubuğu (SC/VSC/kırmızı bayrak bantları ile), tura git, olay şeridi. Klavye: boşluk, oklar.
+3. **Panel:** `ReplayPanel` (server component), yarış haftası sayfasında Yarış ve Sprint sekmelerine `RaceStoryPanel`'in yanına eklenecek. Veri yoksa "Replay verisini indir" butonu.
+4. `lib/replay.ts` için test dosyası (`npx tsx --test`).
+5. **Hayalet araç:** iki pilotun en hızlı turu pistte aynı anda (OpenF1 `location`, tur aralığıyla; telemetri modülündeki tur seçimi yeniden kullanılabilir).
+6. **Takım telsizi zaman çizelgesi:** `openf1.teamRadio` hazır. Zaman çizelgesi ve oynatma UI'ı, replay saatine bağlanması.
+7. **Ana bağlı notlar:** `Note.lap` zaten var. Nota tıklanınca replay o tura gitsin (yeni bir page event, ör. `REPLAY_SEEK_EVENT`). Telsiz kaydını nota iliştirmek için şema alanı (ör. `Note.radioUrl` ya da ayrı tablo) eklenmeli.
+8. `typecheck`, `lint`, gerçek bir yarışla uçtan uca deneme, sonra `main`'e birleştirme.
+
+## Notlar
+
+- Kullanıcı kuralı: commit at, push yapma.
+- `npm install` `package-lock.json`'da bir satır değiştiriyor, commit'lenmiyor.
+- `prisma/migrations/migration_lock.toml` migrate sonrası yalnızca satır sonu (LF/CRLF) farkıyla değişti.
