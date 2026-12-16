@@ -13,7 +13,8 @@
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
     "import": "tsx scripts/import-season.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:seed-sample": "tsx prisma/seed-sample.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
