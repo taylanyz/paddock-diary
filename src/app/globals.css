@@ -33,7 +33,7 @@
 }
 
 @theme inline {
-  --color-base: var(--bg-base);
+  --color-bg: var(--bg-base);
   --color-surface: var(--bg-surface);
   --color-raised: var(--bg-raised);
   --color-subtle: var(--border-subtle);
