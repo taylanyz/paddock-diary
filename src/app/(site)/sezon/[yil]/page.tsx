@@ -11,7 +11,7 @@ async function SeasonContent({ params }: { params: PageProps<"/sezon/[yil]">["pa
 
 export default function SeasonPage({ params }: PageProps<"/sezon/[yil]">) {
   return (
-    <div className="pt-10">
+    <div className="mx-auto w-full max-w-7xl px-6 pt-10">
       <Suspense fallback={<SeasonCalendarSkeleton />}>
         <SeasonContent params={params} />
       </Suspense>

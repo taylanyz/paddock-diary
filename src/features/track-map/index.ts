@@ -3,3 +3,6 @@ export { TrackMap } from "./TrackMap";
 export type { TrackMapProps } from "./TrackMap";
 export { TrackMapSvg } from "./TrackMapSvg";
 export type { TrackOutline, TrackPoint, TrackCorner } from "./types";
+export { TrackViewer } from "./TrackViewer";
+export type { TrackViewerProps } from "./TrackViewer";
+export { isTrackOutline } from "./types";

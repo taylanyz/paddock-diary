@@ -10,7 +10,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         İçeriğe geç
       </a>
       <header className="sticky top-0 z-30 border-b border-subtle bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 px-6">
           <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Padok Günlüğü ana sayfa">
             <span aria-hidden className="flex gap-0.5">
               <span className="h-4 w-1.5 -skew-x-12 bg-red" />
@@ -23,6 +23,11 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             <ul className="flex items-center gap-1 font-mono text-xs uppercase tracking-widest">
               <li>
                 <Link href="/" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
+                  Ana sayfa
+                </Link>
+              </li>
+              <li>
+                <Link href="/sezon" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
                   Takvim
                 </Link>
               </li>
@@ -30,11 +35,11 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           </nav>
         </div>
       </header>
-      <main id="icerik" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 sm:px-6">
+      <main id="icerik" className="w-full flex-1 pb-24">
         {children}
       </main>
       <footer className="border-t border-subtle">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-2 px-4 py-6 font-mono text-[11px] uppercase tracking-widest text-muted sm:px-6">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-2 px-6 py-6 font-mono text-[11px] uppercase tracking-widest text-muted sm:px-6">
           <span>Padok Günlüğü · kişisel kullanım</span>
           <span>Veri: OpenF1 · Jolpica · F1 ile resmi bağı yoktur</span>
         </div>
