@@ -1,0 +1,188 @@
+// Padok Günlüğü / Paddock Diary — initial data model (Phase 1).
+// Shared contract for all work packages: change it only through the tech lead.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────── Reference data (filled by importers) ─────────────
+
+model Season {
+  year     Int       @id
+  meetings Meeting[]
+}
+
+model Circuit {
+  id               String    @id // Jolpica circuitId, e.g. "bahrain"
+  name             String
+  locality         String?
+  country          String?
+  lat              Float?
+  lng              Float?
+  lengthKm         Float?
+  firstGpYear      Int?
+  openf1CircuitKey Int?      @unique
+  meetings         Meeting[]
+}
+
+model Meeting {
+  id               String       @id @default(cuid())
+  seasonYear       Int
+  round            Int
+  name             String // e.g. "Bahrain Grand Prix"
+  circuitId        String
+  startDate        DateTime
+  endDate          DateTime?
+  isSprintWeekend  Boolean      @default(false)
+  openf1MeetingKey Int?         @unique
+  season           Season       @relation(fields: [seasonYear], references: [year])
+  circuit          Circuit      @relation(fields: [circuitId], references: [id])
+  sessions         Session[]
+  notes            Note[]
+  rating           RaceRating?
+  predictions      Prediction[]
+
+  @@unique([seasonYear, round])
+}
+
+enum SessionType {
+  FP1
+  FP2
+  FP3
+  SPRINT_QUALIFYING
+  SPRINT
+  QUALIFYING
+  RACE
+}
+
+model Session {
+  id               String          @id @default(cuid())
+  meetingId        String
+  type             SessionType
+  startsAt         DateTime?
+  openf1SessionKey Int?            @unique
+  meeting          Meeting         @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  results          SessionResult[]
+  notes            Note[]
+
+  @@unique([meetingId, type])
+}
+
+model Driver {
+  id            String          @id // Jolpica driverId, e.g. "max_verstappen"
+  code          String? // "VER"
+  permanentNo   Int?
+  firstName     String
+  lastName      String
+  nationality   String?
+  headshotUrl   String? // from OpenF1, optional
+  results       SessionResult[]
+  notes         NoteDriver[]
+  ratingsAsDotw RaceRating[]
+  predictions   Prediction[]
+}
+
+model Team {
+  id       String          @id // Jolpica constructorId, e.g. "ferrari"
+  name     String
+  colorHex String? // from OpenF1 team_colour, e.g. "E8002D"
+  results  SessionResult[]
+}
+
+model SessionResult {
+  id        String  @id @default(cuid())
+  sessionId String
+  driverId  String
+  teamId    String
+  position  Int? // null = not classified
+  grid      Int?
+  status    String? // "Finished", "+1 Lap", "Accident"...
+  points    Float?
+  laps      Int?
+  timeText  String? // race time or gap as published
+  bestLapMs Int?
+  q1Ms      Int?
+  q2Ms      Int?
+  q3Ms      Int?
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  driver    Driver  @relation(fields: [driverId], references: [id])
+  team      Team    @relation(fields: [teamId], references: [id])
+
+  @@unique([sessionId, driverId])
+}
+
+// ───────────── Diary (user-written) ─────────────
+
+model Note {
+  id        String       @id @default(cuid())
+  meetingId String
+  sessionId String? // null = weekend-level note (pre/post race)
+  lap       Int? // Phase 3: moment-linked note
+  body      String // rich text stored as serialized JSON/HTML (decided in diary WP)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  meeting   Meeting      @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  session   Session?     @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  drivers   NoteDriver[]
+
+  @@index([meetingId])
+  @@index([sessionId])
+}
+
+model NoteDriver {
+  noteId   String
+  driverId String
+  note     Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  driver   Driver @relation(fields: [driverId], references: [id])
+
+  @@id([noteId, driverId])
+}
+
+model RaceRating {
+  meetingId         String   @id
+  score             Int // 1–10
+  driverOfTheWeekId String?
+  updatedAt         DateTime @updatedAt
+  meeting           Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  driverOfTheWeek   Driver?  @relation(fields: [driverOfTheWeekId], references: [id])
+}
+
+enum PredictionKind {
+  POLE
+  P1
+  P2
+  P3
+}
+
+model Prediction {
+  id        String         @id @default(cuid())
+  meetingId String
+  kind      PredictionKind
+  driverId  String
+  createdAt DateTime       @default(now())
+  meeting   Meeting        @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  driver    Driver         @relation(fields: [driverId], references: [id])
+
+  @@unique([meetingId, kind])
+}
+
+// ───────────── Raw API cache ─────────────
+
+enum ApiSource {
+  OPENF1
+  JOLPICA
+}
+
+model ApiCache {
+  id        String    @id @default(cuid())
+  source    ApiSource
+  url       String    @unique
+  status    Int
+  body      Json
+  fetchedAt DateTime  @default(now())
+}
