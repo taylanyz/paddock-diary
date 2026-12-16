@@ -50,6 +50,34 @@ export type OSessionResult = {
   dsq?: boolean;
 };
 
+export type OLap = {
+  session_key: number;
+  meeting_key: number;
+  driver_number: number;
+  lap_number: number;
+  /** approximate UTC start of the lap (ISO 8601); null on some first laps */
+  date_start: string | null;
+  /** seconds; null when the lap was not timed */
+  lap_duration: number | null;
+  duration_sector_1?: number | null;
+  duration_sector_2?: number | null;
+  duration_sector_3?: number | null;
+  is_pit_out_lap?: boolean;
+};
+/** ~3.7 Hz car telemetry sample. */
+export type OCarData = {
+  session_key: number;
+  meeting_key: number;
+  driver_number: number;
+  date: string;
+  speed: number; // km/h
+  throttle: number; // %
+  brake: number; // 0 or 100
+  n_gear: number;
+  rpm: number;
+  drs: number;
+};
+
 export const openf1 = {
   meetings: (year: number, opts: FetchOptions = {}) =>
     fetchJson<OMeeting[]>("OPENF1", `/meetings?year=${year}`, opts),
@@ -61,4 +89,18 @@ export const openf1 = {
   /** Classification of every session in a meeting (one request per meeting). */
   sessionResults: (meetingKey: number, opts: FetchOptions = {}) =>
     fetchJson<OSessionResult[]>("OPENF1", `/session_result?meeting_key=${meetingKey}`, opts),
+  /** Every lap of every driver in a session (one request per session). */
+  laps: (sessionKey: number, opts: FetchOptions = {}) =>
+    fetchJson<OLap[]>("OPENF1", `/laps?session_key=${sessionKey}`, opts),
+  /**
+   * Car telemetry of one driver between two instants. Only called for laps the
+   * user opens, so the large car_data table is never pulled in bulk.
+   */
+  carData: (sessionKey: number, driverNumber: number, from: string, to: string, opts: FetchOptions = {}) =>
+    fetchJson<OCarData[]>(
+      "OPENF1",
+      `/car_data?session_key=${sessionKey}&driver_number=${driverNumber}` +
+        `&date>=${encodeURIComponent(from)}&date<=${encodeURIComponent(to)}`,
+      opts,
+    ),
 };

@@ -6,7 +6,7 @@ A personal web app that brings each Formula 1 race weekend's data and your own n
 
 ## Durum
 
-1. aşama (Temel) geliştiriliyor. Kapsam ve tasarım için [`CLAUDE.md`](CLAUDE.md), iş planı ve roller için [`docs/PLAN.md`](docs/PLAN.md).
+1. aşama (Temel) bitti, 2. aşama (Telemetri) geliştiriliyor. Kapsam ve tasarım için [`CLAUDE.md`](CLAUDE.md), iş planı ve roller için [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Kurulum
 
