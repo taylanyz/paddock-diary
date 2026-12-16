@@ -12,6 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
+    "import": "tsx scripts/import-season.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
