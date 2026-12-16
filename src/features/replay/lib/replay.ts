@@ -174,7 +174,7 @@ export function tickerMessages(messages: RcMessage[], from: number, to: number):
     else if (m.category === "Flag" && m.flag === "RED") kind = "RED";
     else if (m.category === "Flag" && m.flag === "CHEQUERED") kind = "FLAG";
     else if (m.category === "Flag" && m.scope !== "Sector" && (m.flag === "GREEN" || m.flag === "CLEAR")) kind = "FLAG";
-    else if (/PENALTY|STEWARDS|INVESTIGAT|TIME DELETED|BLACK AND WHITE/.test(text)) kind = "PENALTY";
+    else if (/PENALTY|STEWARDS|INVESTIGAT|BLACK AND WHITE/.test(text)) kind = "PENALTY";
     else if (/DRS|RETIRED|STOPPED|INCIDENT/.test(text)) kind = "INFO";
     if (kind) out.push({ t: m.t, kind, text: m.message });
   }
@@ -225,6 +225,105 @@ export function positionAt(
   const x = bx === MISSING ? ax : ax + (bx - ax) * k;
   const y = bx === MISSING ? ay : ay + (by - ay) * k;
   return [x * data.scale + data.center[0], y * data.scale + data.center[1]];
+}
+
+export type Standing = { index: number; position: number | null; gap: number | string | null };
+
+/**
+ * Running order at `time`: each driver's last reported position and gap.
+ * Drivers with no position yet keep their array order (= classified order),
+ * after those that have one.
+ */
+export function standingsAt(drivers: Pick<ReplayDriver, "pos" | "gap">[], time: number): Standing[] {
+  const rows = drivers.map((d, index) => {
+    const p = lastAt(d.pos, time);
+    const g = lastAt(d.gap, time);
+    return { index, position: p >= 0 ? d.pos[p][1] : null, gap: g >= 0 ? d.gap[g][1] : null };
+  });
+  return rows.sort((a, b) => (a.position ?? 999) - (b.position ?? 999) || a.index - b.index);
+}
+
+/**
+ * A car is out of the race (retired, or parked in the garage) when it has not
+ * started a lap for 3 minutes while the leader started at least two. Lapped
+ * cars keep starting laps; under a red flag nobody does, so it stays false.
+ */
+export function isOutAt(carLaps: number[], leaderLaps: number[], time: number): boolean {
+  if (!leaderLaps.length || time < leaderLaps[0]) return false;
+  const own = lapAt(carLaps, time);
+  const lastOwn = own > 0 ? carLaps[own - 1] : -Infinity;
+  if (time - lastOwn < 180_000) return false;
+  let leaderSince = 0;
+  for (const t of leaderLaps) if (t > lastOwn && t <= time) leaderSince++;
+  return leaderSince >= 2;
+}
+
+/** Last `count` ticker messages at or before `time`, newest first. */
+export function recentMessages(messages: ReplayMessage[], time: number, count: number): ReplayMessage[] {
+  const out: ReplayMessage[] = [];
+  for (let i = messages.length - 1; i >= 0 && out.length < count; i--) {
+    if (messages[i].t <= time) out.push(messages[i]);
+  }
+  return out;
+}
+
+/* ───────────── View ───────────── */
+
+/**
+ * Maps OpenF1 track-frame points into a `width`×`height` box: the same
+ * rotation and y-flip as the track map (`geometry.project`), centred, with
+ * `padding` around it.
+ */
+export function trackTransform(
+  outline: [number, number, ...number[]][],
+  rotation: number,
+  width: number,
+  height: number,
+  padding: number,
+): (x: number, y: number) => [number, number] {
+  const r = (rotation * Math.PI) / 180;
+  const c = Math.cos(r), s = Math.sin(r);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const [x, y] of outline) {
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const rot = (x: number, y: number): [number, number] => {
+    const dx = x - cx, dy = y - cy;
+    return [dx * c - dy * s, dx * s + dy * c];
+  };
+  let rMinX = Infinity, rMaxX = -Infinity, rMinY = Infinity, rMaxY = -Infinity;
+  for (const [x, y] of outline) {
+    const [rx, ry] = rot(x, y);
+    if (rx < rMinX) rMinX = rx;
+    if (rx > rMaxX) rMaxX = rx;
+    if (ry < rMinY) rMinY = ry;
+    if (ry > rMaxY) rMaxY = ry;
+  }
+  const spanX = rMaxX - rMinX || 1, spanY = rMaxY - rMinY || 1;
+  const k = Math.min((width - 2 * padding) / spanX, (height - 2 * padding) / spanY);
+  const ox = (width - spanX * k) / 2, oy = (height - spanY * k) / 2;
+  return (x, y) => {
+    const [rx, ry] = rot(x, y);
+    return [ox + (rx - rMinX) * k, oy + (rMaxY - ry) * k];
+  };
+}
+
+/** Height / width of the rotated outline, for sizing the canvas. */
+export function trackAspect(outline: [number, number, ...number[]][], rotation: number): number {
+  const f = trackTransform(outline, rotation, 1000, 1000, 0);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const [x, y] of outline) {
+    const [sx, sy] = f(x, y);
+    if (sx < minX) minX = sx;
+    if (sx > maxX) maxX = sx;
+    if (sy < minY) minY = sy;
+    if (sy > maxY) maxY = sy;
+  }
+  return (maxY - minY || 1) / (maxX - minX || 1);
 }
 
 export function formatClock(ms: number): string {

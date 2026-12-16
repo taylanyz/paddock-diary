@@ -52,6 +52,12 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
     document.getElementById(`telemetri-${sessionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  function openReplay(note: DiaryNote) {
+    if (!sessionId || note.lap == null) return;
+    emitPageEvent("paddock:replay-seek", { sessionId, lap: note.lap, driverIds: note.driverIds });
+    document.getElementById(`replay-${sessionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -107,6 +113,15 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
                           onClick={() => openCompare(note)}
                         >
                           {note.lap != null ? `Tur ${note.lap} telemetrisini aç` : "Turları karşılaştır"}
+                        </button>
+                      )}
+                      {compare?.sameLap && note.lap != null && (
+                        <button
+                          type="button"
+                          className={`${inkGhostButton} border border-ink/20`}
+                          onClick={() => openReplay(note)}
+                        >
+                          Tur {note.lap} replay&apos;de izle
                         </button>
                       )}
                     </div>

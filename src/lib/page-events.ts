@@ -24,14 +24,24 @@ export type CompareLapsDetail = {
   sameLap: boolean;
 };
 
+/** Move a session's replay to the start of a lap and highlight drivers. */
+export const REPLAY_SEEK_EVENT = "paddock:replay-seek";
+export type ReplaySeekDetail = {
+  sessionId: string;
+  lap: number;
+  driverIds: string[];
+};
+
 export function emitPageEvent(name: typeof NOTE_DRAFT_EVENT, detail: NoteDraftDetail): void;
 export function emitPageEvent(name: typeof COMPARE_LAPS_EVENT, detail: CompareLapsDetail): void;
+export function emitPageEvent(name: typeof REPLAY_SEEK_EVENT, detail: ReplaySeekDetail): void;
 export function emitPageEvent(name: string, detail: unknown) {
   window.dispatchEvent(new CustomEvent(name, { detail }));
 }
 
 export function onPageEvent(name: typeof NOTE_DRAFT_EVENT, fn: (d: NoteDraftDetail) => void): () => void;
 export function onPageEvent(name: typeof COMPARE_LAPS_EVENT, fn: (d: CompareLapsDetail) => void): () => void;
+export function onPageEvent(name: typeof REPLAY_SEEK_EVENT, fn: (d: ReplaySeekDetail) => void): () => void;
 export function onPageEvent(name: string, fn: (d: never) => void) {
   const handler = (e: Event) => fn((e as CustomEvent).detail as never);
   window.addEventListener(name, handler);

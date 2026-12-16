@@ -24,7 +24,21 @@ Bu not, Aşama 3'ün (replay, hayalet araç, takım telsizi, ana bağlı notlar)
 - `laps` 1. turun `date_start` değeri dolu geldi (13:03:31, yarış 13:00'te başlıyor).
 - Tahmini replay boyutu: 22 araç × ~18 bin kare × 4 bayt ≈ 1,6 MB (base64 ile ~2,1 MB).
 
-## Kalanlar
+## 17 Aralık: replay çekirdeği bitti
+
+- `src/app/api/replay/route.ts`: GET kayıtlı veriyi döner (yoksa 404 `not-built`), POST `buildReplay` çalıştırır.
+- `ReplayPlayer` (canvas): pist + takım renginde araçlar, sıralama paneli (tıklayınca vurgulama), oynat/duraklat, 1x–32x, ±10 sn, zaman çubuğu (SC/VSC/kırmızı bayrak bantları), tura git, yarış kontrol mesajları. Klavye: boşluk, oklar, Shift+ok.
+- `ReplayPanel`, Yarış ve Sprint sekmelerinde yarış hikayesinin altında. Veri yoksa "Replay verisini indir".
+- Ana bağlı notlar: tur alanı olan yarış/sprint notlarında "Tur N replay'de izle" düğmesi (`REPLAY_SEEK_EVENT`).
+- Yarış dışı kalma: araç 3 dakikadır tura başlamamışken lider en az iki tura başladıysa (`isOutAt`). Tur silme mesajları olay şeridinden çıkarıldı.
+- `lib/replay.test.ts`: 14 test. Abu Dabi 2026 ile uçtan uca denendi (22 araç, 58 tur, ~1 dk yapım).
+
+## Kalanlar (güncel)
+
+- Hayalet araç (madde 5), takım telsizi zaman çizelgesi (madde 6), telsiz kaydını nota iliştirme (madde 7'nin ikinci yarısı).
+- Dalı `main`'e birleştirme.
+
+## Kalanlar (16 Aralık listesi)
 
 1. **Replay API'si:** `src/app/api/replay/route.ts`. GET → kayıtlı veri ya da 404 `not-built`; POST → `buildReplay` (yaklaşık 1 dakika sürer, hız sınırı 25 istek/dk).
 2. **Replay oynatıcı (istemci):** canvas üzerinde pist (`Circuit.trackOutline`, `geometry.ts` `rotate/bounds` ile aynı dönüşüm) ve takım renginde noktalar. Sıralama paneli (pozisyon, kod, liderle fark), oynat/duraklat, 1x–32x hız, ±10 sn, zaman çubuğu (SC/VSC/kırmızı bayrak bantları ile), tura git, olay şeridi. Klavye: boşluk, oklar.

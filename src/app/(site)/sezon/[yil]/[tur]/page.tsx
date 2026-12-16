@@ -10,6 +10,7 @@ import { getRaceWeek, getRaceWeekTitle, type RaceWeek, type RaceWeekSession } fr
 import { MeetingNotes, RaceRatingPanel, SessionNotes } from "@/features/diary";
 import { isTrackOutline, TrackViewer } from "@/features/track-map";
 import { RaceStoryPanel } from "@/features/race-story";
+import { ReplayPanel } from "@/features/replay";
 import { TelemetryPanel } from "@/features/telemetry";
 import { SessionSummaryCard } from "@/features/session-summary";
 import { ResultsTable } from "./_components/results-table";
@@ -354,6 +355,11 @@ function Sessions({ week }: { week: RaceWeek }) {
           {s.results.length > 0 && (s.type === "RACE" || s.type === "SPRINT") && (
             <Suspense fallback={<SlotSkeleton />}>
               <RaceStoryPanel sessionId={s.id} />
+            </Suspense>
+          )}
+          {s.results.length > 0 && (s.type === "RACE" || s.type === "SPRINT") && (
+            <Suspense fallback={<SlotSkeleton />}>
+              <ReplayPanel sessionId={s.id} outline={week.circuit.trackOutline} />
             </Suspense>
           )}
           {s.results.length > 0 && (
