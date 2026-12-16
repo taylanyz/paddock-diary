@@ -19,6 +19,7 @@ import {
   type ReplayMessageKind,
   type ReplayStatusKind,
 } from "./lib/replay";
+import { RadioFeed, RadioMarkers, useRadioClips, type TimedClip } from "./TeamRadio";
 
 export interface ReplayPlayerProps {
   sessionId: string;
@@ -176,6 +177,7 @@ function Player({
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(8);
   const [selected, setSelected] = useState<number[]>(() => (initialSeek ? numbersFor(initialSeek.driverIds) : []));
+  const radio = useRadioClips(sessionId, data.t0);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -376,7 +378,14 @@ function Player({
           />
         </div>
 
-        <Timeline data={data} time={time} pct={pct} onSeek={(t) => seek(t)} />
+        <Timeline
+          data={data}
+          time={time}
+          pct={pct}
+          onSeek={(t) => seek(t)}
+          radio={radio.state === "ready" ? radio.clips : []}
+          selected={selected}
+        />
 
         <div className="flex flex-wrap items-center gap-3">
           <Button onClick={togglePlay} aria-label={playing ? "Duraklat" : "Oynat"} className="min-w-28">
@@ -439,6 +448,17 @@ function Player({
             <p className="px-4 py-3 text-sm text-muted">Henüz yarış kontrol mesajı yok.</p>
           )}
         </section>
+
+        <RadioFeed
+          sessionId={sessionId}
+          load={radio}
+          data={data}
+          time={time}
+          selected={selected}
+          replayPlaying={playing}
+          speed={speed}
+          onSeek={seek}
+        />
       </div>
 
       <aside className="lg:col-span-4" aria-label="Sıralama">
@@ -494,11 +514,15 @@ function Timeline({
   time,
   pct,
   onSeek,
+  radio,
+  selected,
 }: {
   data: ReplayData;
   time: number;
   pct: (t: number) => string;
   onSeek: (t: number) => void;
+  radio: TimedClip[];
+  selected: number[];
 }) {
   const kinds = [...new Set(data.status.map((s) => s.kind))];
   return (
@@ -526,8 +550,9 @@ function Timeline({
           aria-valuetext={`Tur ${Math.max(1, lapAt(data.leaderLaps, time))}`}
           className="absolute inset-0 w-full cursor-pointer accent-[var(--accent-amber)] opacity-80"
         />
+        {radio.length > 0 && <RadioMarkers clips={radio} duration={data.duration} selected={selected} />}
       </div>
-      {kinds.length > 0 && (
+      {(kinds.length > 0 || radio.length > 0) && (
         <ul className="mt-1 flex gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
           {kinds.map((k) => (
             <li key={k} className="flex items-center gap-1.5">
@@ -535,6 +560,12 @@ function Timeline({
               {STATUS_LABEL[k]}
             </li>
           ))}
+          {radio.length > 0 && (
+            <li className="flex items-center gap-1.5">
+              <span aria-hidden className="h-2 w-[3px] rounded-sm bg-primary" />
+              Telsiz kaydı
+            </li>
+          )}
         </ul>
       )}
     </div>

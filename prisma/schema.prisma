@@ -126,6 +126,11 @@ model Note {
   sessionId String? // null = weekend-level note (pre/post race)
   lap       Int? // Phase 3: moment-linked note
   body      String // rich text stored as serialized JSON/HTML (decided in diary WP)
+  /// Phase 3: attached team radio clip (OpenF1 recording_url, mp3)
+  radioUrl      String?
+  radioAt       DateTime?
+  /// Driver id of the clip; plain id (no FK) so a note survives driver cleanup
+  radioDriverId String?
   createdAt DateTime     @default(now())
   updatedAt DateTime     @updatedAt
   meeting   Meeting      @relation(fields: [meetingId], references: [id], onDelete: Cascade)

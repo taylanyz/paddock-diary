@@ -168,6 +168,17 @@ export const openf1 = {
       `/location?session_key=${sessionKey}&driver_number=${driverNumber}` + range(from, to),
       { store: false },
     ),
+  /**
+   * Location of one car over a single lap (~400 rows, a few tens of kB), for the
+   * ghost car. Unlike `location`, this small window IS cached in ApiCache, so the
+   * same lap is fetched from OpenF1 only once.
+   */
+  lapLocation: (sessionKey: number, driverNumber: number, from: string, to: string, opts: FetchOptions = {}) =>
+    fetchJson<OLocation[]>(
+      "OPENF1",
+      `/location?session_key=${sessionKey}&driver_number=${driverNumber}` + range(from, to),
+      opts,
+    ),
   /** Position changes of every car (small, cached). */
   position: (sessionKey: number, opts: FetchOptions = {}) =>
     fetchJson<OPosition[]>("OPENF1", `/position?session_key=${sessionKey}`, opts),

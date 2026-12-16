@@ -10,6 +10,16 @@ export type DiaryNote = {
   driverIds: string[];
   /** lap the note is about (optional) */
   lap: number | null;
+  /** attached team radio clip (optional) */
+  radio: NoteRadio | null;
+};
+
+/** A team radio clip on a note (same shape as the page event's RadioRef). */
+export type NoteRadio = {
+  url: string;
+  /** ISO date */
+  at: string;
+  driverId: string | null;
 };
 
 /** What a session's notes need to open the lap comparison. */

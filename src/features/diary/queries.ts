@@ -50,6 +50,9 @@ export async function getNotes(where: { meetingId: string; sessionId: string | n
       createdAt: true,
       updatedAt: true,
       lap: true,
+      radioUrl: true,
+      radioAt: true,
+      radioDriverId: true,
       drivers: { select: { driverId: true } },
     },
   });
@@ -62,6 +65,10 @@ export async function getNotes(where: { meetingId: string; sessionId: string | n
       n.updatedAt.getTime() - n.createdAt.getTime() > 60_000 ? dateFmt.format(n.updatedAt) : null,
     driverIds: n.drivers.map((d) => d.driverId),
     lap: n.lap,
+    radio:
+      n.radioUrl && n.radioAt
+        ? { url: n.radioUrl, at: n.radioAt.toISOString(), driverId: n.radioDriverId }
+        : null,
   }));
 }
 

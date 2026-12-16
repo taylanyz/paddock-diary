@@ -43,3 +43,36 @@ export function parseIdList(raw: unknown, what?: string): string[] {
   if (raw.length > 40) throw new DiaryInputError("Çok fazla pilot etiketi.");
   return [...new Set(raw.map((x) => parseId(x, what)))];
 }
+
+/** Team radio recordings come from F1 live timing (OpenF1 `recording_url`). */
+const RADIO_HOST = "livetiming.formula1.com";
+
+export type RadioInput = { url: string; at: Date; driverId: string | null };
+
+/**
+ * Optional team radio clip on a note: null/undefined → null, else an object
+ * with an https mp3 URL on F1 live timing, a valid date and an optional driver id.
+ */
+export function parseRadio(raw: unknown): RadioInput | null {
+  if (raw === null || raw === undefined) return null;
+  const bad = () => new DiaryInputError("Telsiz kaydı geçersiz.");
+  if (typeof raw !== "object") throw bad();
+  const r = raw as { url?: unknown; at?: unknown; driverId?: unknown };
+
+  if (typeof r.url !== "string" || r.url.length > 500) throw bad();
+  let url: URL;
+  try {
+    url = new URL(r.url);
+  } catch {
+    throw bad();
+  }
+  if (url.protocol !== "https:" || url.hostname !== RADIO_HOST || !url.pathname.toLowerCase().endsWith(".mp3")) {
+    throw bad();
+  }
+
+  const at = typeof r.at === "string" || typeof r.at === "number" ? new Date(r.at) : null;
+  const year = at?.getUTCFullYear() ?? NaN;
+  if (!at || !(year >= 2018 && year <= 2100)) throw bad();
+
+  return { url: url.toString(), at, driverId: parseOptionalId(r.driverId, "Pilot") };
+}

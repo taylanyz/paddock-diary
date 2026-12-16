@@ -10,6 +10,19 @@ export type NoteDraftDetail = {
   /** Tiptap JSON document */
   doc: { type: "doc"; content?: unknown[] };
   driverIds: string[];
+  /** lap to put in the note's lap field (optional) */
+  lap?: number | null;
+  /** team radio clip to attach to the note (optional) */
+  radio?: RadioRef | null;
+};
+
+/** A team radio clip as notes store it. */
+export type RadioRef = {
+  /** OpenF1 recording_url (mp3) */
+  url: string;
+  /** ISO date of the clip */
+  at: string;
+  driverId: string | null;
 };
 
 /** Open the telemetry comparison of a session on given drivers and lap. */

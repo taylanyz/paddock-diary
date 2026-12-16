@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { detectDrivers, type DriverRef } from "./detect-drivers";
 import { DiaryInputError } from "./errors";
 import { normalizeIncomingBody, noteText, parseNoteBody } from "./note-body";
-import { parseIdList, parseScore } from "./validation";
+import { parseIdList, parseRadio, parseScore } from "./validation";
 
 // Sample drivers for tests only (örnek).
 const drivers: DriverRef[] = [
@@ -84,4 +84,29 @@ test("parseLap: empty is null, 1–99 accepted, anything else rejected", async (
   assert.throws(() => parseLap(0), DiaryInputError);
   assert.throws(() => parseLap(1.5), DiaryInputError);
   assert.throws(() => parseLap("abc"), DiaryInputError);
+});
+
+test("parseRadio accepts F1 live timing mp3 clips and rejects the rest", () => {
+  // örnek URL, not a real recording
+  const url = "https://livetiming.formula1.com/static/2026/ornek/TeamRadio/OrnekRadio_01.mp3";
+  assert.equal(parseRadio(null), null);
+  assert.equal(parseRadio(undefined), null);
+  const r = parseRadio({ url, at: "2026-12-06T13:10:00.000Z", driverId: "ornek_a" });
+  assert.equal(r?.url, url);
+  assert.equal(r?.at.toISOString(), "2026-12-06T13:10:00.000Z");
+  assert.equal(r?.driverId, "ornek_a");
+  assert.equal(parseRadio({ url, at: Date.parse("2026-12-06T13:10:00Z"), driverId: null })?.driverId, null);
+
+  for (const bad of [
+    "radio",
+    { url: "http://livetiming.formula1.com/x.mp3", at: "2026-12-06T13:10:00Z" },
+    { url: "https://example.com/x.mp3", at: "2026-12-06T13:10:00Z" },
+    { url: "https://livetiming.formula1.com/x.wav", at: "2026-12-06T13:10:00Z" },
+    { url: "javascript:alert(1)", at: "2026-12-06T13:10:00Z" },
+    { url, at: "yesterday" },
+    { url, at: "1990-01-01T00:00:00Z" },
+    { url, at: "2026-12-06T13:10:00Z", driverId: "bad id!" },
+  ]) {
+    assert.throws(() => parseRadio(bad), DiaryInputError);
+  }
 });
