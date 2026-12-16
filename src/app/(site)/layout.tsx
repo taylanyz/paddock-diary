@@ -9,7 +9,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       >
         İçeriğe geç
       </a>
-      <header className="sticky top-0 z-30 border-b border-subtle bg-base/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-subtle bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="Padok Günlüğü ana sayfa">
             <span aria-hidden className="flex gap-0.5">

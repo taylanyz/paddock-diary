@@ -3,7 +3,7 @@
  * "Bileşen sözleşmesi"). Same names and props as the real ones, so the
  * integration step only swaps the import:
  *
- *   SessionNotes, RaceRatingPanel  → "@/features/diary"
+ *   SessionNotes, RaceRatingPanel, MeetingNotes  → "@/features/diary"
  *   TrackMap                       → "@/features/track-map"
  */
 
@@ -61,5 +61,15 @@ export function TrackMap({ circuitId, className = "" }: { circuitId: string; cla
         </p>
       </Pending>
     </div>
+  );
+}
+
+export function MeetingNotes({ meetingId, heading = "Hafta notları" }: { meetingId: string; heading?: string }) {
+  return (
+    <Pending label="MeetingNotes" paper>
+      <p className="font-hand text-2xl font-bold text-ink">{heading}</p>
+      <p className="font-serif text-[16px] italic text-ink/70">Yarış haftasına bağlı notlar günlük modülüyle gelecek.</p>
+      <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-ink/50">hafta · {meetingId}</p>
+    </Pending>
   );
 }

@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { Chip, SampleBadge, SessionTabs, type SessionTab } from "@/components/ui";
 import { formatDateLong, formatLapMs, formatWeekendRange, SESSION_LABELS, teamColor } from "@/server/queries/format";
 import { getRaceWeek, getRaceWeekTitle, type RaceWeek } from "@/server/queries/meeting";
-import { RaceRatingPanel, SessionNotes, TrackMap } from "./_components/placeholders";
+import { MeetingNotes, RaceRatingPanel, SessionNotes, TrackMap } from "./_components/placeholders";
 import { ResultsTable } from "./_components/results-table";
 
 type Params = PageProps<"/sezon/[yil]/[tur]">["params"];
@@ -135,7 +135,7 @@ function SectionNav() {
   return (
     <nav
       aria-label="Bölümler"
-      className="sticky top-14 z-20 -mx-4 mt-8 border-y border-subtle bg-base/90 px-4 backdrop-blur sm:-mx-6 sm:px-6"
+      className="sticky top-14 z-20 -mx-4 mt-8 border-y border-subtle bg-bg/90 px-4 backdrop-blur sm:-mx-6 sm:px-6"
     >
       <ul className="flex gap-1 overflow-x-auto font-mono text-[11px] uppercase tracking-widest">
         {SECTIONS.map((s) => (
@@ -264,7 +264,8 @@ function PostRace({ week }: { week: RaceWeek }) {
         <Suspense fallback={<SlotSkeleton />}>
           <RaceRatingPanel meetingId={week.id} />
         </Suspense>
-        <div className="rounded-lg border border-dashed border-subtle p-5 text-muted">
+        <MeetingNotes meetingId={week.id} heading="Yarış sonrası notlarım" />
+        <div className="rounded-lg border border-dashed border-subtle p-5 text-muted md:col-span-2">
           <p className="font-display text-xl font-bold uppercase text-primary">Tahmin ve gerçek</p>
           <p className="mt-1 text-sm">Yarış öncesi tahminlerin sonuçla yan yana burada görünecek (4. aşama).</p>
         </div>
