@@ -12,12 +12,16 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
+    "import": "tsx scripts/import-season.ts",
     "postinstall": "prisma generate",
     "db:seed-sample": "tsx prisma/seed-sample.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/react": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
     "next": "16.5.2",
     "pg": "8.23.1",
     "react": "19.3.1",
