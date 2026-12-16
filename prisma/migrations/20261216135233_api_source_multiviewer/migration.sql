@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "ApiSource" ADD VALUE 'MULTIVIEWER';
