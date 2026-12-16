@@ -177,6 +177,7 @@ model Prediction {
 enum ApiSource {
   OPENF1
   JOLPICA
+  MULTIVIEWER // unofficial circuit info (corner numbers, map rotation)
 }
 
 model ApiCache {
