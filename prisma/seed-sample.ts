@@ -171,7 +171,8 @@ async function seed() {
   for (const t of TEAMS) {
     await db.team.upsert({ where: { id: t.id }, update: t, create: t });
   }
-  for (const { teamId: _teamId, ...d } of DRIVERS) {
+  for (const { teamId, ...d } of DRIVERS) {
+    void teamId; // team membership lives on SessionResult
     await db.driver.upsert({ where: { id: d.id }, update: d, create: d });
   }
   for (const c of CIRCUITS) {
