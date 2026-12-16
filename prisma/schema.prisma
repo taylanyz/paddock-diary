@@ -27,6 +27,7 @@ model Circuit {
   lengthKm         Float?
   firstGpYear      Int?
   openf1CircuitKey Int?      @unique
+  trackOutline     Json? // normalized 2D (and z) points from OpenF1 location, see track-map WP
   meetings         Meeting[]
 }
 
