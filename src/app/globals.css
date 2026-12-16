@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (CLAUDE.md §8.3). Dark theme first; a light theme will
+ * later override these variables under [data-theme="light"].
+ */
+:root {
+  --bg-base: #0b0c0f;
+  --bg-surface: #15171c;
+  --bg-raised: #1d2027;
+  --border-subtle: #2a2e37;
+  --text-primary: #f4f2ee;
+  --text-muted: #9a9fab;
+  --accent-red: #ff3b30;
+  --accent-amber: #ffb020;
+  --accent-teal: #2fd3c0;
+  --tyre-soft: #ff3b30;
+  --tyre-medium: #ffd400;
+  --tyre-hard: #e8e8e8;
+  --paper: #f1ebdd;
+  --paper-card: #fbf7ee;
+  --ink: #2b2620;
+  --ink-red: #b3261e;
+  --event-red-flag: #ff5a4f;
+  --event-sc: #ffb020;
+  --event-vsc: #f5e663;
+  --event-penalty: #b79cff;
+  --event-crash: #ff8a3d;
+  --event-dnf: #aeb3be;
+  --elev-low: #2fd3c0;
+  --elev-mid: #ffb020;
+  --elev-high: #ff3b30;
+}
+
+@theme inline {
+  --color-base: var(--bg-base);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-subtle: var(--border-subtle);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-red: var(--accent-red);
+  --color-amber: var(--accent-amber);
+  --color-teal: var(--accent-teal);
+  --color-tyre-soft: var(--tyre-soft);
+  --color-tyre-medium: var(--tyre-medium);
+  --color-tyre-hard: var(--tyre-hard);
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-ink: var(--ink);
+  --color-ink-red: var(--ink-red);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-data);
+  --font-hand: var(--font-hand);
+  --font-serif: var(--font-serif);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
