@@ -78,6 +78,36 @@ export type OCarData = {
   drs: number;
 };
 
+export type OStint = {
+  session_key: number;
+  driver_number: number;
+  stint_number: number;
+  lap_start: number | null;
+  lap_end: number | null;
+  /** SOFT, MEDIUM, HARD, INTERMEDIATE, WET (sometimes UNKNOWN or null) */
+  compound: string | null;
+  tyre_age_at_start: number | null;
+};
+export type ORaceControl = {
+  session_key: number;
+  date: string;
+  lap_number: number | null;
+  category: string; // "Flag", "SafetyCar", "SessionStatus", "Other"…
+  flag: string | null; // "RED", "YELLOW", "CHEQUERED"…
+  scope: string | null;
+  message: string;
+  driver_number: number | null;
+};
+export type OPit = {
+  session_key: number;
+  driver_number: number;
+  lap_number: number;
+  date: string;
+  /** pit lane time in seconds */
+  pit_duration: number | null;
+  stop_duration?: number | null;
+};
+
 export const openf1 = {
   meetings: (year: number, opts: FetchOptions = {}) =>
     fetchJson<OMeeting[]>("OPENF1", `/meetings?year=${year}`, opts),
@@ -103,4 +133,13 @@ export const openf1 = {
         `&date>=${encodeURIComponent(from)}&date<=${encodeURIComponent(to)}`,
       opts,
     ),
+  /** Tyre stints of every driver in a session. */
+  stints: (sessionKey: number, opts: FetchOptions = {}) =>
+    fetchJson<OStint[]>("OPENF1", `/stints?session_key=${sessionKey}`, opts),
+  /** Race control messages: flags, safety car, VSC… */
+  raceControl: (sessionKey: number, opts: FetchOptions = {}) =>
+    fetchJson<ORaceControl[]>("OPENF1", `/race_control?session_key=${sessionKey}`, opts),
+  /** Pit lane visits. */
+  pit: (sessionKey: number, opts: FetchOptions = {}) =>
+    fetchJson<OPit[]>("OPENF1", `/pit?session_key=${sessionKey}`, opts),
 };

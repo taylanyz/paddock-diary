@@ -9,6 +9,7 @@ import { formatDateLong, formatLapMs, formatWeekendRange, SESSION_LABELS, sessio
 import { getRaceWeek, getRaceWeekTitle, type RaceWeek, type RaceWeekSession } from "@/server/queries/meeting";
 import { MeetingNotes, RaceRatingPanel, SessionNotes } from "@/features/diary";
 import { isTrackOutline, TrackViewer } from "@/features/track-map";
+import { RaceStoryPanel } from "@/features/race-story";
 import { TelemetryPanel } from "@/features/telemetry";
 import { ResultsTable } from "./_components/results-table";
 
@@ -344,6 +345,11 @@ function Sessions({ week }: { week: RaceWeek }) {
               </Suspense>
             </div>
           </div>
+          {s.results.length > 0 && (s.type === "RACE" || s.type === "SPRINT") && (
+            <Suspense fallback={<SlotSkeleton />}>
+              <RaceStoryPanel sessionId={s.id} />
+            </Suspense>
+          )}
           {s.results.length > 0 && (
             <Suspense fallback={<SlotSkeleton />}>
               <TelemetryPanel sessionId={s.id} />

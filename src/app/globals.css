@@ -17,6 +17,8 @@
   --tyre-soft: #ff3b30;
   --tyre-medium: #ffd400;
   --tyre-hard: #e8e8e8;
+  --tyre-inter: #43b02a;
+  --tyre-wet: #0067ad;
   --paper: #f1ebdd;
   --paper-card: #fbf7ee;
   --ink: #2b2620;
@@ -45,6 +47,8 @@
   --color-tyre-soft: var(--tyre-soft);
   --color-tyre-medium: var(--tyre-medium);
   --color-tyre-hard: var(--tyre-hard);
+  --color-tyre-inter: var(--tyre-inter);
+  --color-tyre-wet: var(--tyre-wet);
   --color-paper: var(--paper);
   --color-paper-card: var(--paper-card);
   --color-ink: var(--ink);

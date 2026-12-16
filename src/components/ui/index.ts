@@ -8,3 +8,5 @@ export { SessionTabs, type SessionTab } from "./session-tabs";
 export { Countdown } from "./countdown";
 export { PageTabs, type PageTab } from "./page-tabs";
 export { Podium, type PodiumEntry } from "./podium";
+export { DataPanel } from "./data-panel";
+export { Segmented } from "./segmented";
