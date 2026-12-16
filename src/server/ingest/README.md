@@ -10,7 +10,7 @@ npm run import -- 2026 --no-openf1    # yalnızca Jolpica
 | Dosya | Görev |
 |---|---|
 | `http.ts` | `fetchJson(source, path)`: önce `ApiCache`, yoksa API. Boş yanıtlar (404, `[]`, `total: 0`) önbelleğe yazılmaz. 429/5xx için geri çekilerek tekrar dener. |
-| `rate-limit.ts` | Kayan pencereli sınırlayıcı. OpenF1: 2/sn, 25/dk (resmî: 3/sn, 30/dk). Jolpica: 3/sn, 450/sa (resmî: 4/sn, 500/sa). |
+| `rate-limit.ts` | Kayan pencereli sınırlayıcı. OpenF1: 2/sn, 25/dk (resmî: 3/sn, 30/dk). Jolpica: 3/sn, 450/sa (resmî: 4/sn, 500/sa). MultiViewer (resmî olmayan, pist bilgisi): 1/sn. |
 | `jolpica.ts` | Takvim, pilotlar, takımlar, yarış/sıralama/sprint sonuçları. Sayfalar (100'lük) birleştirilir. |
 | `openf1.ts` | `meetings`, `sessions`, `drivers` ve `session_result` (yarış haftası başına birer istek). |
 | `import-season.ts` | Hepsini veritabanına upsert eder. |

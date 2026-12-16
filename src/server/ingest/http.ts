@@ -15,6 +15,7 @@ import { RateLimiter } from "./rate-limit";
  */
 
 // Limits from the docs (Dec 2026), kept slightly below the published values:
+// (MultiViewer publishes none; 1 req/s.)
 // OpenF1 free tier: 3 req/s, 30 req/min. Jolpica unauthenticated: 4 req/s burst, 500 req/h.
 const limiters: Record<ApiSource, RateLimiter> = {
   OPENF1: new RateLimiter([
@@ -25,11 +26,14 @@ const limiters: Record<ApiSource, RateLimiter> = {
     { limit: 3, windowMs: 1_000 },
     { limit: 450, windowMs: 3_600_000 },
   ]),
+  // Unofficial API with no published limits: stay conservative.
+  MULTIVIEWER: new RateLimiter([{ limit: 1, windowMs: 1_000 }]),
 };
 
 export const BASE_URL: Record<ApiSource, string> = {
   OPENF1: "https://api.openf1.org/v1",
   JOLPICA: "https://api.jolpi.ca/ergast/f1",
+  MULTIVIEWER: "https://api.multiviewer.app/api/v1",
 };
 
 export type FetchOptions = { refresh?: boolean };
