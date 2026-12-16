@@ -47,6 +47,14 @@ async function SessionNotesInner({ sessionId }: { sessionId: string }) {
       heading={SESSION_HEADINGS[session.type] ?? "Notlarım"}
       notes={notes}
       drivers={drivers}
+      compare={
+        session.openf1SessionKey && session.results.length >= 2
+          ? {
+              driverIds: session.results.map((r) => r.driverId),
+              sameLap: session.type === "RACE" || session.type === "SPRINT",
+            }
+          : null
+      }
     />
   );
 }

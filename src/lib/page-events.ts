@@ -1,0 +1,39 @@
+/**
+ * Small typed window events so features on the race week page can hand each
+ * other work without importing one another (diary ↔ telemetry ↔ summary).
+ */
+
+/** Put a prepared draft into a session's "new note" editor. */
+export const NOTE_DRAFT_EVENT = "paddock:note-draft";
+export type NoteDraftDetail = {
+  sessionId: string;
+  /** Tiptap JSON document */
+  doc: { type: "doc"; content?: unknown[] };
+  driverIds: string[];
+};
+
+/** Open the telemetry comparison of a session on given drivers and lap. */
+export const COMPARE_LAPS_EVENT = "paddock:compare-laps";
+export type CompareLapsDetail = {
+  sessionId: string;
+  driverA: string;
+  driverB: string | null;
+  /** null = each driver's fastest lap */
+  lap: number | null;
+  /** race/sprint: give driver B the same lap; otherwise B gets their fastest */
+  sameLap: boolean;
+};
+
+export function emitPageEvent(name: typeof NOTE_DRAFT_EVENT, detail: NoteDraftDetail): void;
+export function emitPageEvent(name: typeof COMPARE_LAPS_EVENT, detail: CompareLapsDetail): void;
+export function emitPageEvent(name: string, detail: unknown) {
+  window.dispatchEvent(new CustomEvent(name, { detail }));
+}
+
+export function onPageEvent(name: typeof NOTE_DRAFT_EVENT, fn: (d: NoteDraftDetail) => void): () => void;
+export function onPageEvent(name: typeof COMPARE_LAPS_EVENT, fn: (d: CompareLapsDetail) => void): () => void;
+export function onPageEvent(name: string, fn: (d: never) => void) {
+  const handler = (e: Event) => fn((e as CustomEvent).detail as never);
+  window.addEventListener(name, handler);
+  return () => window.removeEventListener(name, handler);
+}

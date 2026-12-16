@@ -11,6 +11,7 @@ import { MeetingNotes, RaceRatingPanel, SessionNotes } from "@/features/diary";
 import { isTrackOutline, TrackViewer } from "@/features/track-map";
 import { RaceStoryPanel } from "@/features/race-story";
 import { TelemetryPanel } from "@/features/telemetry";
+import { SessionSummaryCard } from "@/features/session-summary";
 import { ResultsTable } from "./_components/results-table";
 
 type Params = PageProps<"/sezon/[yil]/[tur]">["params"];
@@ -339,7 +340,12 @@ function Sessions({ week }: { week: RaceWeek }) {
             <div className="lg:col-span-7">
               <ResultsTable type={s.type} results={s.results} caption={`${week.name} · ${label.long} sonuçları`} />
             </div>
-            <div className="lg:sticky lg:top-32 lg:col-span-5">
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              {s.results.length > 0 && (
+                <Suspense fallback={<SlotSkeleton />}>
+                  <SessionSummaryCard sessionId={s.id} />
+                </Suspense>
+              )}
               <Suspense fallback={<SlotSkeleton />}>
                 <SessionNotes sessionId={s.id} />
               </Suspense>

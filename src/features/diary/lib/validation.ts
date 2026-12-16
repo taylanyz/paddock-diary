@@ -26,6 +26,18 @@ export function parseOptionalId(raw: unknown, what?: string): string | null {
   return parseId(raw, what);
 }
 
+export const LAP_MAX = 99;
+
+/** Optional lap number on a note: empty → null, else 1–99. */
+export function parseLap(raw: unknown): number | null {
+  if (raw === null || raw === undefined || raw === "") return null;
+  const n = typeof raw === "string" ? Number(raw) : raw;
+  if (typeof n !== "number" || !Number.isInteger(n) || n < 1 || n > LAP_MAX) {
+    throw new DiaryInputError(`Tur 1 ile ${LAP_MAX} arasında bir sayı olmalı.`);
+  }
+  return n;
+}
+
 export function parseIdList(raw: unknown, what?: string): string[] {
   if (!Array.isArray(raw)) return [];
   if (raw.length > 40) throw new DiaryInputError("Çok fazla pilot etiketi.");

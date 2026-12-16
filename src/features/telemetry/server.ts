@@ -9,7 +9,7 @@ import { buildLapTrace, timedLaps, type LapInfo, type LapTrace } from "./lib/tra
  * requested per lap and only when the user opens that lap (CLAUDE.md §3).
  */
 
-export type TelemetryError = "no-session" | "no-openf1" | "no-driver" | "no-laps" | "no-data";
+export type TelemetryError = "no-session" | "no-openf1" | "no-driver" | "no-laps" | "no-lap" | "no-data";
 
 export type LapTelemetryResult =
   | { ok: true; driverId: string; laps: LapInfo[]; fastest: number | null; trace: LapTrace }
@@ -42,7 +42,7 @@ export async function getLapTelemetry(
   const chosen = lap ?? fastest;
   const row = rows.find((r) => r.lap_number === chosen);
   const info = laps.find((l) => l.lap === chosen);
-  if (!row?.date_start || !info) return { ok: false, error: "no-laps", laps };
+  if (!row?.date_start || !info) return { ok: false, error: laps.length && lap != null ? "no-lap" : "no-laps", laps };
 
   // A one-second margin on both sides: lap start times are approximate.
   const start = Date.parse(row.date_start);

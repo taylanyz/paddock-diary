@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { onPageEvent } from "@/lib/page-events";
 import { alignLaps, isSlowLap, type LapInfo } from "./lib/trace";
 import type { LapTelemetryResult } from "./server";
 import { TelemetryCharts, type ChartDriver } from "./TelemetryCharts";
@@ -24,6 +25,7 @@ const ERRORS: Record<string, string> = {
   "no-openf1": "Bu seans OpenF1 ile eşleşmemiş.",
   "no-driver": "Pilotun bu seanstaki araç numarası bulunamadı.",
   "no-laps": "Bu pilotun zamanlı turu yok.",
+  "no-lap": "Bu tur zamanlı değil (pit, güvenlik aracı ya da yarış dışı). Listeden başka bir tur seç.",
   "no-data": "Bu tur için telemetri verisi yok.",
 };
 
@@ -100,7 +102,23 @@ export function TelemetryCompare({
   const [a, setA] = useState<Side>({ driverId: defaultA, lap: null });
   const [b, setB] = useState<Side>({ driverId: defaultB, lap: null });
   const [retry, setRetry] = useState(0);
+  const [fromNote, setFromNote] = useState<string | null>(null);
   const [ref, visible] = useVisible<HTMLDivElement>();
+
+  // A diary note can open this comparison on its drivers and lap.
+  useEffect(
+    () =>
+      onPageEvent("paddock:compare-laps", (d) => {
+        if (d.sessionId !== sessionId) return;
+        const known = (id: string | null) => (id && drivers.some((x) => x.id === id) ? id : null);
+        const driverA = known(d.driverA) ?? defaultA;
+        const driverB = known(d.driverB) ?? (driverA === defaultA ? defaultB : defaultA);
+        setA({ driverId: driverA, lap: d.lap });
+        setB({ driverId: driverB, lap: d.sameLap ? d.lap : null });
+        setFromNote(d.lap != null ? `Nottan açıldı · tur ${d.lap}` : "Nottan açıldı · en hızlı turlar");
+      }),
+    [sessionId, drivers, defaultA, defaultB],
+  );
   const loadA = useLap(sessionId, a, visible, retry);
   const loadB = useLap(sessionId, b, visible, retry);
 
@@ -132,7 +150,10 @@ export function TelemetryCompare({
           label="Pilot A"
           drivers={drivers}
           side={a}
-          onChange={setA}
+          onChange={(s) => {
+            setA(s);
+            setFromNote(null);
+          }}
           load={loadA}
           color={dA.color}
           dashed={false}
@@ -141,7 +162,10 @@ export function TelemetryCompare({
           label="Pilot B"
           drivers={drivers}
           side={b}
-          onChange={setB}
+          onChange={(s) => {
+            setB(s);
+            setFromNote(null);
+          }}
           load={loadB}
           color={dB.color}
           dashed={sameColor}
@@ -157,6 +181,12 @@ export function TelemetryCompare({
           Yer değiştir
         </button>
       </div>
+
+      {fromNote && (
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber/40 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-amber">
+          {fromNote}
+        </p>
+      )}
 
       {traceA && traceB && (
         <p className="mt-4 font-mono text-sm">

@@ -49,6 +49,7 @@ export async function getNotes(where: { meetingId: string; sessionId: string | n
       body: true,
       createdAt: true,
       updatedAt: true,
+      lap: true,
       drivers: { select: { driverId: true } },
     },
   });
@@ -60,13 +61,23 @@ export async function getNotes(where: { meetingId: string; sessionId: string | n
     updatedLabel:
       n.updatedAt.getTime() - n.createdAt.getTime() > 60_000 ? dateFmt.format(n.updatedAt) : null,
     driverIds: n.drivers.map((d) => d.driverId),
+    lap: n.lap,
   }));
 }
 
 export async function getSessionContext(sessionId: string) {
   return db.session.findUnique({
     where: { id: sessionId },
-    select: { id: true, type: true, meetingId: true },
+    select: {
+      id: true,
+      type: true,
+      meetingId: true,
+      openf1SessionKey: true,
+      results: {
+        orderBy: [{ position: { sort: "asc", nulls: "last" } }],
+        select: { driverId: true },
+      },
+    },
   });
 }
 

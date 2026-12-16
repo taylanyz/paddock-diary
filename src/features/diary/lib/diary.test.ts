@@ -75,3 +75,13 @@ test("parseIdList dedupes and rejects odd ids", () => {
   assert.deepEqual(parseIdList("nope"), []);
   assert.throws(() => parseIdList(["drop table"]), DiaryInputError);
 });
+
+test("parseLap: empty is null, 1–99 accepted, anything else rejected", async () => {
+  const { parseLap } = await import("./validation");
+  assert.equal(parseLap(""), null);
+  assert.equal(parseLap(null), null);
+  assert.equal(parseLap("34"), 34);
+  assert.throws(() => parseLap(0), DiaryInputError);
+  assert.throws(() => parseLap(1.5), DiaryInputError);
+  assert.throws(() => parseLap("abc"), DiaryInputError);
+});

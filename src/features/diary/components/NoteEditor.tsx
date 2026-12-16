@@ -13,8 +13,15 @@ type Props = {
   drivers: DiaryDriver[];
   initialDoc?: NoteDoc;
   initialDriverIds?: string[];
+  /** show the optional "lap" field (session notes only) */
+  withLap?: boolean;
+  initialLap?: number | null;
+  /** clear the editor after a successful save (new notes); default: no initialDoc */
+  resetOnSubmit?: boolean;
+  /** focus the editor when it mounts (e.g. after a draft was put in) */
+  autoFocus?: boolean;
   submitLabel: string;
-  onSubmit: (body: string, driverIds: string[]) => Promise<string | null>;
+  onSubmit: (body: string, driverIds: string[], lap: number | null) => Promise<string | null>;
   onCancel?: () => void;
   placeholderLabel: string;
 };
@@ -23,12 +30,18 @@ export function NoteEditor({
   drivers,
   initialDoc,
   initialDriverIds = [],
+  withLap = false,
+  initialLap = null,
+  resetOnSubmit,
+  autoFocus = false,
   submitLabel,
   onSubmit,
   onCancel,
   placeholderLabel,
 }: Props) {
   const labelId = useId();
+  const lapId = useId();
+  const [lap, setLap] = useState(initialLap == null ? "" : String(initialLap));
   const [selected, setSelected] = useState<string[]>(initialDriverIds);
   // Drivers the user removed by hand: auto-detection must not add them back.
   // Kept in a ref because the editor's onUpdate callback is created once.
@@ -45,6 +58,7 @@ export function NoteEditor({
     extensions: [StarterKit.configure({ heading: { levels: [3] }, codeBlock: false, code: false })],
     content: initialDoc ?? "",
     immediatelyRender: false,
+    autofocus: autoFocus ? "end" : false,
     editorProps: {
       attributes: {
         "aria-labelledby": labelId,
@@ -95,15 +109,17 @@ export function NoteEditor({
     if (!editor || isEmpty) return;
     setPending(true);
     setError(null);
-    const err = await onSubmit(JSON.stringify(editor.getJSON()), selected);
+    const lapNo = withLap && lap.trim() ? Number(lap) : null;
+    const err = await onSubmit(JSON.stringify(editor.getJSON()), selected, lapNo);
     setPending(false);
     if (err) {
       setError(err);
       return;
     }
-    if (!initialDoc) {
+    if (resetOnSubmit ?? !initialDoc) {
       editor.commands.clearContent(true);
       setSelected([]);
+      setLap("");
       dismissed.current.clear();
     }
   }
@@ -171,6 +187,26 @@ export function NoteEditor({
           <span className="text-xs text-ink/60">Yazdıkça adı geçen pilotlar eklenir.</span>
         )}
       </div>
+
+      {withLap && (
+        <div className="flex flex-wrap items-center gap-2 font-sans not-italic">
+          <label htmlFor={lapId} className="font-mono text-[11px] uppercase tracking-widest text-ink/70">
+            Tur
+          </label>
+          <input
+            id={lapId}
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={99}
+            value={lap}
+            onChange={(e) => setLap(e.target.value)}
+            placeholder="—"
+            className="min-h-11 w-20 rounded-lg border border-ink/30 bg-transparent px-3 font-mono text-sm text-ink focus-visible:outline-2 focus-visible:outline-ink-red"
+          />
+          <span className="text-xs text-ink/60">İsteğe bağlı. Turu karşılaştırırken bu tur açılır.</span>
+        </div>
+      )}
 
       {error && (
         <p role="alert" className="font-sans text-sm not-italic text-ink-red">

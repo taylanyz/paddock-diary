@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { emitPageEvent, onPageEvent } from "@/lib/page-events";
 import { createNote, deleteNote, updateNote } from "../actions";
-import { parseNoteBody } from "../lib/note-body";
-import type { DiaryDriver, DiaryNote } from "../lib/types";
+import { parseNoteBody, type NoteDoc } from "../lib/note-body";
+import type { CompareContext, DiaryDriver, DiaryNote } from "../lib/types";
 import { DriverChip } from "./DriverChip";
 import { NoteContent } from "./NoteContent";
 import { NoteEditor } from "./NoteEditor";
@@ -15,9 +16,42 @@ type Props = {
   heading: string;
   notes: DiaryNote[];
   drivers: DiaryDriver[];
+  /** set when the session has telemetry: notes get a "compare laps" button */
+  compare?: CompareContext | null;
 };
 
-export function NotesBoard({ meetingId, sessionId, heading, notes, drivers }: Props) {
+type Draft = { key: number; doc: NoteDoc; driverIds: string[] };
+
+/** Drivers and lap to open in the telemetry panel for a note. */
+function compareTarget(note: DiaryNote, ctx: CompareContext) {
+  const inSession = note.driverIds.filter((id) => ctx.driverIds.includes(id));
+  const a = inSession[0] ?? ctx.driverIds[0];
+  const b = inSession[1] ?? ctx.driverIds.find((id) => id !== a) ?? null;
+  return { a, b };
+}
+
+export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, compare }: Props) {
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const newNoteRef = useRef<HTMLDivElement>(null);
+
+  // The summary card hands its draft over with a page event.
+  useEffect(() => {
+    if (!sessionId) return;
+    return onPageEvent("paddock:note-draft", (d) => {
+      if (d.sessionId !== sessionId) return;
+      setDraft((prev) => ({ key: (prev?.key ?? 0) + 1, doc: d.doc as NoteDoc, driverIds: d.driverIds }));
+      newNoteRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }, [sessionId]);
+
+  function openCompare(note: DiaryNote) {
+    if (!compare || !sessionId) return;
+    const { a, b } = compareTarget(note, compare);
+    if (!a) return;
+    emitPageEvent("paddock:compare-laps", { sessionId, driverA: a, driverB: b, lap: note.lap, sameLap: compare.sameLap });
+    document.getElementById(`telemetri-${sessionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -42,11 +76,13 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers }: Pr
                   drivers={drivers}
                   initialDoc={parseNoteBody(note.body)}
                   initialDriverIds={note.driverIds}
+                  withLap={sessionId != null}
+                  initialLap={note.lap}
                   submitLabel="Kaydet"
                   placeholderLabel="Notunu düzenle"
                   onCancel={() => setEditingId(null)}
-                  onSubmit={async (body, driverIds) => {
-                    const res = await updateNote({ id: note.id, body, driverIds });
+                  onSubmit={async (body, driverIds, lap) => {
+                    const res = await updateNote({ id: note.id, body, driverIds, lap });
                     if (!res.ok) return res.error;
                     setEditingId(null);
                     return null;
@@ -57,6 +93,24 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers }: Pr
                   <div className={noteProse}>
                     <NoteContent doc={parseNoteBody(note.body)} />
                   </div>
+                  {(note.lap != null || compare) && (
+                    <div className="flex flex-wrap items-center gap-2 font-sans not-italic">
+                      {note.lap != null && (
+                        <span className="rounded-full border border-ink/25 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-widest text-ink/80">
+                          Tur {note.lap}
+                        </span>
+                      )}
+                      {compare && (
+                        <button
+                          type="button"
+                          className={`${inkGhostButton} border border-ink/20`}
+                          onClick={() => openCompare(note)}
+                        >
+                          {note.lap != null ? `Tur ${note.lap} telemetrisini aç` : "Turları karşılaştır"}
+                        </button>
+                      )}
+                    </div>
+                  )}
                   {note.driverIds.length > 0 && (
                     <ul aria-label="Etiketlenen pilotlar" className="flex flex-wrap gap-1.5">
                       {note.driverIds.map((id) => {
@@ -134,9 +188,23 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers }: Pr
         </ol>
       )}
 
-      <div className={`${paperCard} p-4`}>
+      <div ref={newNoteRef} className={`${paperCard} p-4`}>
+        {draft && (
+          <p className="mb-2 flex items-center justify-between gap-2 font-sans text-xs not-italic text-ink/70">
+            <span>Otomatik özet taslağı eklendi. Üstüne kendi yorumunu yaz.</span>
+            <button type="button" className={inkGhostButton} onClick={() => setDraft(null)}>
+              Taslağı kaldır
+            </button>
+          </p>
+        )}
         <NoteEditor
+          key={draft?.key ?? 0}
           drivers={drivers}
+          initialDoc={draft?.doc}
+          initialDriverIds={draft?.driverIds}
+          resetOnSubmit
+          autoFocus={draft != null}
+          withLap={sessionId != null}
           submitLabel="Notu ekle"
           placeholderLabel={
             notes.length
@@ -145,8 +213,9 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers }: Pr
                 ? "Bu seans hakkında ne düşündün?"
                 : "Bu hafta hakkında ne düşünüyorsun?"
           }
-          onSubmit={async (body, driverIds) => {
-            const res = await createNote({ meetingId, sessionId, body, driverIds });
+          onSubmit={async (body, driverIds, lap) => {
+            const res = await createNote({ meetingId, sessionId, body, driverIds, lap });
+            if (res.ok) setDraft(null);
             return res.ok ? null : res.error;
           }}
         />

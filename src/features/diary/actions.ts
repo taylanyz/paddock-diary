@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { db } from "@/lib/db";
 import { DiaryInputError } from "./lib/errors";
 import { normalizeIncomingBody } from "./lib/note-body";
-import { parseId, parseIdList, parseOptionalId, parseScore } from "./lib/validation";
+import { parseId, parseIdList, parseLap, parseOptionalId, parseScore } from "./lib/validation";
 
 // The app is personal and runs locally (CLAUDE.md §0), so there is no auth yet.
 // Every action still validates its input, because server actions are plain POST endpoints.
@@ -28,6 +28,7 @@ export type NoteInput = {
   sessionId: string | null;
   body: string;
   driverIds: string[];
+  lap?: number | null;
 };
 
 export async function createNote(input: NoteInput): Promise<ActionResult> {
@@ -36,6 +37,8 @@ export async function createNote(input: NoteInput): Promise<ActionResult> {
     const sessionId = parseOptionalId(input?.sessionId, "Seans");
     const { body } = normalizeIncomingBody(input?.body);
     const driverIds = await existingDriverIds(parseIdList(input?.driverIds, "Pilot"));
+    // A lap only makes sense on a session note.
+    const lap = sessionId ? parseLap(input?.lap) : null;
 
     if (sessionId) {
       const session = await db.session.findUnique({
@@ -52,6 +55,7 @@ export async function createNote(input: NoteInput): Promise<ActionResult> {
         meetingId,
         sessionId,
         body,
+        lap,
         drivers: { create: driverIds.map((driverId) => ({ driverId })) },
       },
       select: { id: true },
@@ -67,14 +71,16 @@ export async function updateNote(input: {
   id: string;
   body: string;
   driverIds: string[];
+  lap?: number | null;
 }): Promise<ActionResult> {
   try {
     const id = parseId(input?.id, "Not");
+    const lap = parseLap(input?.lap);
     const { body } = normalizeIncomingBody(input?.body);
     const driverIds = await existingDriverIds(parseIdList(input?.driverIds, "Pilot"));
 
     await db.$transaction([
-      db.note.update({ where: { id }, data: { body } }),
+      db.note.update({ where: { id }, data: { body, lap } }),
       db.noteDriver.deleteMany({ where: { noteId: id } }),
       db.noteDriver.createMany({ data: driverIds.map((driverId) => ({ noteId: id, driverId })) }),
     ]);
