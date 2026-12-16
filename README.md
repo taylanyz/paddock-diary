@@ -6,12 +6,24 @@ A personal web app that brings each Formula 1 race weekend's data and your own n
 
 ## Durum
 
-Planlama aşaması. Kapsam, tasarım kararları ve yol haritası için [`CLAUDE.md`](CLAUDE.md) dosyasına bak.
+1. aşama (Temel) geliştiriliyor. Kapsam ve tasarım için [`CLAUDE.md`](CLAUDE.md), iş planı ve roller için [`docs/PLAN.md`](docs/PLAN.md).
 
-## Teknoloji (plan)
+## Kurulum
 
-- Next.js (TypeScript)
-- PostgreSQL (Docker, port 5435) + Prisma
+Gerekenler: Node.js 22+, Docker Desktop.
+
+```bash
+npm install
+cp .env.example .env        # Windows: copy .env.example .env
+npm run db:up               # PostgreSQL, port 5435
+npx prisma migrate dev      # tabloları oluşturur
+npm run dev                 # http://localhost:3000
+```
+
+## Teknoloji
+
+- Next.js 16 (App Router, TypeScript, Tailwind CSS 4)
+- PostgreSQL 17 (Docker, port 5435) + Prisma 7
 - Veri: [OpenF1](https://openf1.org) (2023+), [Jolpica](https://github.com/jolpica/jolpica-f1) (1950+)
 
 ## Not
