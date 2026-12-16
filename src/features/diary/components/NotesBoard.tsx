@@ -138,7 +138,13 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers }: Pr
         <NoteEditor
           drivers={drivers}
           submitLabel="Notu ekle"
-          placeholderLabel={notes.length ? "Bir not daha ekle…" : "Bu seans hakkında ne düşündün?"}
+          placeholderLabel={
+            notes.length
+              ? "Bir not daha ekle…"
+              : sessionId
+                ? "Bu seans hakkında ne düşündün?"
+                : "Bu hafta hakkında ne düşünüyorsun?"
+          }
           onSubmit={async (body, driverIds) => {
             const res = await createNote({ meetingId, sessionId, body, driverIds });
             return res.ok ? null : res.error;

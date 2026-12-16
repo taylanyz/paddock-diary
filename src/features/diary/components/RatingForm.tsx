@@ -84,7 +84,7 @@ export function RatingForm({ meetingId, drivers, initialScore, initialDriverId }
                 className="peer sr-only"
               />
               <span
-                className={`grid min-h-11 cursor-pointer place-items-center rounded-lg border font-mono text-base transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber ${
+                className={`grid min-h-11 cursor-pointer place-items-center rounded-lg border font-mono text-[16px] transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber ${
                   score !== null && n <= score
                     ? "border-amber bg-amber/15 text-amber"
                     : "border-subtle bg-raised text-muted hover:border-muted hover:text-primary"

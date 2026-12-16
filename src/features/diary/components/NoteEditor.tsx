@@ -128,7 +128,7 @@ export function NoteEditor({
             aria-label={t.label}
             aria-pressed={active?.[t.key] ?? false}
             onClick={t.run}
-            className={`${inkGhostButton} w-11 px-0 text-base ${t.cls} aria-pressed:bg-ink/10 aria-pressed:text-ink`}
+            className={`${inkGhostButton} w-11 px-0 text-[16px] ${t.cls} aria-pressed:bg-ink/10 aria-pressed:text-ink`}
           >
             {t.glyph}
           </button>
