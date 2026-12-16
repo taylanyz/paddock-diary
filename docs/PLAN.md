@@ -90,7 +90,9 @@ Hepsi server component olarak dışa açılır, veriyi kendileri okur. İP-2 bun
 
 ### Durum
 - ✅ **Telemetri karşılaştırma** (`src/features/telemetry/`): her seans sekmesinde iki pilotun turu üst üste: hız, gaz, fren, vites ve tur boyunca süre farkı. Varsayılan iki pilotun en hızlı turu; pilot ve tur seçilebilir.
-- ○ Lastik şeridi, yarış hikayesi grafiği, otomatik özet taslağı, nottan tur karşılaştırması açma.
+- ✅ **Yarış hikayesi grafiği ve lastik şeridi** (`src/features/race-story/`): yarış ve sprint sekmelerinde. Liderle fark tur tur (OpenF1 `laps`), güvenlik aracı / sanal güvenlik aracı / kırmızı bayrak turları (`race_control`), pit stoplar (`pit`) ve pilot başına stint'ler (`stints`).
+- Görsel dil: pist sayfası taslağındaki kart, başlık ve geçiş düğmesi kalıpları (`DataPanel`, `Segmented`).
+- ○ Otomatik özet taslağı, nottan tur karşılaştırması açma.
 
 ## Sonraki aşamalar (özet)
 - **Aşama 3 · Replay:** replay, hayalet araç, takım telsizi, ana bağlı notlar.

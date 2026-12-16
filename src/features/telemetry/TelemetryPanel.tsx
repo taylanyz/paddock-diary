@@ -1,3 +1,4 @@
+import { DataPanel } from "@/components/ui";
 import { db } from "@/lib/db";
 import { TelemetryCompare, type TelemetryDriver } from "./TelemetryCompare";
 
@@ -29,7 +30,7 @@ export async function TelemetryPanel({ sessionId }: TelemetryPanelProps) {
 
   if (!session?.openf1SessionKey || session.results.length < 2) {
     return (
-      <Frame>
+      <Frame sessionId={sessionId}>
         <p className="text-sm text-muted">
           Bu seans için telemetri yok. Telemetri OpenF1&apos;den gelir ve yalnızca 2023 ve sonrası, içe aktarılmış
           seanslarda görünür (<code className="font-mono text-primary">npm run import -- 2026</code>).
@@ -47,23 +48,21 @@ export async function TelemetryPanel({ sessionId }: TelemetryPanelProps) {
   }));
 
   return (
-    <Frame>
+    <Frame sessionId={sessionId}>
       <TelemetryCompare sessionId={sessionId} drivers={drivers} defaultA={drivers[0].id} defaultB={drivers[1].id} />
     </Frame>
   );
 }
 
-function Frame({ children }: { children: React.ReactNode }) {
+function Frame({ sessionId, children }: { sessionId: string; children: React.ReactNode }) {
   return (
-    <section aria-label="Telemetri karşılaştırma" className="rounded-lg border border-subtle bg-surface p-5">
-      <div className="mb-4 flex items-baseline justify-between">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal">Veri</p>
-          <h3 className="font-display text-3xl font-extrabold uppercase leading-none">Telemetri karşılaştırma</h3>
-        </div>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-muted">Kaynak: OpenF1 car_data · ~3,7 Hz</p>
-      </div>
+    <DataPanel
+      id={`telemetri-${sessionId}`}
+      eyebrow="Telemetri · tur karşılaştırma"
+      title="Viraj viraj iki tur"
+      aside={<p className="font-mono text-[11px] uppercase tracking-widest text-muted">Kaynak: OpenF1 car_data · ~3,7 Hz</p>}
+    >
       {children}
-    </section>
+    </DataPanel>
   );
 }
