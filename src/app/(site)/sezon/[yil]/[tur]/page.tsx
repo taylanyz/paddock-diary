@@ -9,6 +9,7 @@ import { formatDateLong, formatLapMs, formatWeekendRange, SESSION_LABELS, teamCo
 import { getRaceWeek, getRaceWeekTitle, type RaceWeek } from "@/server/queries/meeting";
 import { MeetingNotes, RaceRatingPanel, SessionNotes } from "@/features/diary";
 import { TrackMap } from "@/features/track-map";
+import { TelemetryPanel } from "@/features/telemetry";
 import { ResultsTable } from "./_components/results-table";
 
 type Params = PageProps<"/sezon/[yil]/[tur]">["params"];
@@ -231,14 +232,21 @@ function Sessions({ week }: { week: RaceWeek }) {
       label: label.long,
       sublabel: s.startsAt ? formatDateLong(s.startsAt).split(" ").slice(0, 2).join(" ") : undefined,
       content: (
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <div className="space-y-4">
-            <SessionSummary session={s} />
-            <ResultsTable type={s.type} results={s.results} caption={`${week.name} · ${label.long} sonuçları`} />
+        <div className="space-y-6">
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            <div className="space-y-4">
+              <SessionSummary session={s} />
+              <ResultsTable type={s.type} results={s.results} caption={`${week.name} · ${label.long} sonuçları`} />
+            </div>
+            <Suspense fallback={<SlotSkeleton />}>
+              <SessionNotes sessionId={s.id} />
+            </Suspense>
           </div>
-          <Suspense fallback={<SlotSkeleton />}>
-            <SessionNotes sessionId={s.id} />
-          </Suspense>
+          {s.results.length > 0 && (
+            <Suspense fallback={<SlotSkeleton />}>
+              <TelemetryPanel sessionId={s.id} />
+            </Suspense>
+          )}
         </div>
       ),
     };
@@ -247,7 +255,7 @@ function Sessions({ week }: { week: RaceWeek }) {
 
   return (
     <section id="seanslar" aria-labelledby="seanslar-baslik" className="scroll-mt-28">
-      <SectionTitle id="seanslar-baslik" eyebrow="Sonuçlar + notlar" title="Seanslar" />
+      <SectionTitle id="seanslar-baslik" eyebrow="Sonuçlar + notlar + telemetri" title="Seanslar" />
       {tabs.length ? (
         <SessionTabs tabs={tabs} defaultTabId={defaultTab} aria-label="Seanslar" />
       ) : (

@@ -80,7 +80,18 @@ Hepsi server component olarak dışa açılır, veriyi kendileri okur. İP-2 bun
 - Entegrasyon (teknik lider): İP-1 birleşince örnek veri kalkar; İP-3/İP-4 bileşenleri yarış haftası sayfasına takılır.
 - Aşama 1 sonunda kullanıcıya gösterim.
 
+## Aşama 2 · Telemetri
+
+### Grafik kütüphanesi: uPlot (16 Aralık 2026)
+- **uPlot 1.6** seçildi. Canvas tabanlı, ~50 KB, bağımlılığı yok; on binlerce noktayı tek karede çizer.
+- Telemetri için gereken her şey hazır: birden çok grafikte ortak imleç (`cursor.sync`), sürükleyerek yakınlaştırma, basamaklı çizgi (vites, fren).
+- ECharts'a göre çok daha küçük ve hızlı; hazır grafik türleri azdır ama lastik şeridi ve yarış hikayesi grafiği de çizgi/alan/çubuk olduğu için yeter.
+- Replay ve 3D (3. ve 4. aşama) bu kütüphanenin işi değildir; onlar için ayrıca karar verilecek.
+
+### Durum
+- ✅ **Telemetri karşılaştırma** (`src/features/telemetry/`): her seans sekmesinde iki pilotun turu üst üste: hız, gaz, fren, vites ve tur boyunca süre farkı. Varsayılan iki pilotun en hızlı turu; pilot ve tur seçilebilir.
+- ○ Lastik şeridi, yarış hikayesi grafiği, otomatik özet taslağı, nottan tur karşılaştırması açma.
+
 ## Sonraki aşamalar (özet)
-- **Aşama 2 · Telemetri:** grafik kütüphanesi seçimi (başlamadan önce kullanıcıyla), telemetri karşılaştırma, lastik şeridi, yarış hikayesi grafiği, otomatik özet taslağı.
 - **Aşama 3 · Replay:** replay, hayalet araç, takım telsizi, ana bağlı notlar.
 - **Aşama 4 · Derinlik:** tahmin/gerçek, etiket/arama, ısı haritası, yükseklik profili, pist sayfası + 3D.
