@@ -16,13 +16,18 @@
 Kurallar:
 - Her rol yalnızca kendi klasörlerine yazar. Başka bir klasörde değişiklik gerekirse teknik lidere sorar.
 - **Şema tek elden değişir.** Yeni alan gerekiyorsa teknik lider migration'ı ekler, diğerleri `main`'den çeker.
-- Her iş paketi kendi dalında çalışır (`wp1-ingest`, `wp2-ui`, `wp3-diary`, `wp4-track-map`), küçük commit'ler atar, bitince `main`'e PR açar. Teknik lider inceler ve birleştirir.
+- **Push yok (kullanıcı kuralı, 16 Aralık 2026):** Kullanıcı söyleyene kadar GitHub'a hiçbir şey push edilmez, yeni PR açılmaz. Herkes yalnızca yerel commit atar.
+- **Commit boyutu (kullanıcı kuralı):** Her küçük adım için ayrı commit atma. Commit'ler anlamlı ilerlemeleri gruplasın; bir iş paketi teslimi genelde 1–3 commit olur. Teslimden önce ara commit'leri birleştir (`git reset --soft <başlangıç>` ve ardından yeniden commit).
+- Her iş paketi kendi yerel dalında çalışır. Teslim için `git bundle create /mnt/project-files/repo/<wp>.bundle main..HEAD` ile paket oluşturur ve teknik lidere haber verir. Teknik lider paketi kendi yerel `main`'ine birleştirir ve güncel `main`'i `/mnt/project-files/repo/paddock-diary.bundle` olarak paylaşır. Yeni işe başlarken bu paketten klonla ya da `git fetch` ile al.
 - Commit mesajları İngilizce, arayüz metinleri Türkçe.
 - Her PR öncesi: `npm run lint`, `npm run typecheck`, `npm run build` temiz geçmeli.
 
 ## Aşama 1 · Temel
 
 Hedef: 2026 sezonunun takvimi → bir yarış haftası sayfası → seans sonuçları + notlar + puan + pist haritası, uçtan uca çalışsın.
+
+### Durum (16 Aralık 2026)
+İP-1…İP-4 ilk sürümleri yerel `main`'e birleştirildi; yarış haftası sayfası gerçek günlük ve pist haritası bileşenlerini kullanıyor. Açık: İP-1'in gerçek API ile ilk çalıştırması, ardından İP-4 pist haritalarının üretilmesi.
 
 ### İP-0 · İskelet (teknik lider) — ✅ bitti
 - Next.js 16 (App Router, TypeScript, Tailwind 4), renk token'ları ve yazı tipleri
