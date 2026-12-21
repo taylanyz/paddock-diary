@@ -94,6 +94,38 @@ Hepsi server component olarak dışa açılır, veriyi kendileri okur. İP-2 bun
 - Görsel dil: pist sayfası taslağındaki kart, başlık ve geçiş düğmesi kalıpları (`DataPanel`, `Segmented`).
 - ○ Otomatik özet taslağı, nottan tur karşılaştırması açma.
 
-## Sonraki aşamalar (özet)
-- **Aşama 3 · Replay:** replay, hayalet araç, takım telsizi, ana bağlı notlar.
-- **Aşama 4 · Derinlik:** tahmin/gerçek, etiket/arama, ısı haritası, yükseklik profili, pist sayfası + 3D.
+## Aşama 3 ve 4 · bitti (21 Aralık 2026)
+- **Aşama 3 · Replay:** replay, hayalet araç, takım telsizi (pilot seçici + yarışın tamamı görünümü), ana bağlı notlar, telsizi nota iliştirme. Ayrıntı: `docs/PHASE3-HANDOFF.md`.
+- **Aşama 4 · Derinlik:** tahmin/gerçek, etiket/arama (`/arama`, `/pilot/[id]`, `/takim/[id]`), ısı haritası, pist sayfaları (`/pist`), `/pilotlar` + pilot/takım sezon istatistikleri.
+
+## Yapılacaklar (kullanıcı kararları, 21 Aralık 2026)
+
+Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅ ile işaretle.
+
+### Pilot ve takım sayfaları · veri
+- [ ] **Telsiz arşivi:** pilotun sezondaki bütün telsiz kayıtları yarış yarış, sayfadan dinlenebilir; nota iliştirme aynı kalır.
+- [ ] **Tempo:** takım arkadaşıyla sıralama (Q3/en iyi tur farkı) ve yarış temposu (ortalama tur, temiz turlar) karşılaştırması.
+- [ ] **Pit ve lastik özeti:** ortalama ve en hızlı pit süresi, kullandığı lastik stratejileri.
+- [ ] **En iyi / en kötü pistler:** pilotun en çok ve en az puan topladığı pistler.
+- [ ] **Kariyer:** Jolpica'dan bütün yılları, takımları, şampiyona sıraları, galibiyet/pole/podyum toplamları (2023 öncesi dahil).
+- [ ] **İki pilotu karşılaştırma:** herhangi iki pilotu yan yana koyan sayfa (sezon, kariyer, kafa kafaya).
+
+### Pilot ve takım sayfaları · günlük
+- [ ] **Kişisel puan kartı:** her yarış haftası pilota 1–10 not; sezon boyunca gelişimi grafik olarak.
+- [ ] **"Haftanın pilotu" zaman çizelgesi:** onu seçtiğin haftalar, o haftanın notu ve puanıyla. Genel hedef: yarış haftasonu deneyimini zenginleştirmek.
+- ✗ Duygu izi ve pilot bazında tahmin isabeti **istenmedi**.
+
+### Ana sayfa ve gezinme
+- [ ] **Menü:** "Ana sayfa" çıkar (logo yeter); "Takvim" → "Sezon"; "Günlüğüm" ekle (notlar, puanlar, tahminler); "Ara" yerine arama simgesi + kutu; yarış haftasında kırmızı "Bu hafta: <GP>" düğmesi (seans sırasında "Canlı"); bulunulan sayfa vurgulu. Hedef: Sezon · Günlüğüm · Pilotlar · Pistler · [Ara] · [Bu hafta].
+- [ ] **Hızlı arama kutusu:** Ctrl+K ile açılan, notlar + pilotlar + takımlar + pistlerde birlikte arayan kutu (menüde ve ana sayfada).
+- [ ] **Kış arası sayacı:** ana sayfada sıradaki sezonun ilk yarışına geri sayım; sezon başlayınca "Bu hafta" kartına dönüşür.
+- Ana sayfa için diğer adaylar (henüz karar yok): şampiyona yarışı grafiği, günlük özetim, eksik kalan haftalar, rastgele anı, sezonun öne çıkanları.
+
+### Canlı veri (araştırma)
+- [ ] **Canlı zamanlama ekranı:** sıralama (zamanlama kulesi, sektörler, eleme çizgisi, telsiz kartları) ve yarış (kule, canlı pist haritası, yarış kontrolü, hava, telsiz kartları, "bu anı nota ekle"). Önce kayıtlı bir yarışı canlıymış gibi akıtan simülasyon modu.
+- [ ] **Kaynak kararı:** OpenF1 canlı (ücretli abonelik, fiyat kontrol edilecek) mı, F1 canlı zamanlama akışı (FastF1'in kullandığı, resmi değil) mı.
+- ✗ Telsiz metni için Whisper **istenmedi**.
+
+### Ertelenenler
+- 2023 öncesi olaylar (pist sayfası), Wikipedia yarış hikayeleri, 2023–2025 için ayrıntılı olaylar.
+- Aşama 5 adayları: notlarla sohbet, F1 Wrapped, rozetler, hafta kartı, ortak günlük.
