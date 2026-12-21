@@ -8,6 +8,7 @@ import { buttonClass, DriverAvatar } from "@/components/ui";
 import { StatCard, WeekGroups } from "@/features/search/components/WeekGroups";
 import { getDriverName, getDriverPage } from "@/features/search/queries";
 import { teamColor } from "@/server/queries/format";
+import { DriverSeason, getSeasonData, latestSeasonYear } from "@/features/season-stats";
 
 type Params = PageProps<"/pilot/[id]">["params"];
 
@@ -32,8 +33,9 @@ export default function DriverPage({ params }: PageProps<"/pilot/[id]">) {
 async function DriverContent({ params }: { params: Params }) {
   await connection();
   const { id } = await params;
-  const data = await getDriverPage(decodeURIComponent(id));
+  const [data, year] = await Promise.all([getDriverPage(decodeURIComponent(id)), latestSeasonYear()]);
   if (!data) notFound();
+  const season = year ? await getSeasonData(year) : null;
   const { driver, team, notes, driverOfTheWeek } = data;
   const color = teamColor(team?.colorHex);
   const weeks = new Set(notes.map((n) => n.meetingId)).size;
@@ -79,6 +81,8 @@ async function DriverContent({ params }: { params: Params }) {
           </Link>
         </div>
       </header>
+
+      {season && <DriverSeason data={season} driverId={driver.id} />}
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Not" value={notes.length} note="onu etiketlediğin notlar" />

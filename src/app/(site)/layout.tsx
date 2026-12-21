@@ -32,6 +32,11 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
                 </Link>
               </li>
               <li>
+                <Link href="/pilotlar" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
+                  Pilotlar
+                </Link>
+              </li>
+              <li>
                 <Link href="/pist" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
                   Pistler
                 </Link>

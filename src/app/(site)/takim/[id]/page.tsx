@@ -8,6 +8,7 @@ import { buttonClass } from "@/components/ui";
 import { StatCard, WeekGroups } from "@/features/search/components/WeekGroups";
 import { getTeamName, getTeamPage } from "@/features/search/queries";
 import { teamColor } from "@/server/queries/format";
+import { getSeasonData, latestSeasonYear, TeamSeason } from "@/features/season-stats";
 
 type Params = PageProps<"/takim/[id]">["params"];
 
@@ -32,8 +33,9 @@ export default function TeamPage({ params }: PageProps<"/takim/[id]">) {
 async function TeamContent({ params }: { params: Params }) {
   await connection();
   const { id } = await params;
-  const data = await getTeamPage(decodeURIComponent(id));
+  const [data, year] = await Promise.all([getTeamPage(decodeURIComponent(id)), latestSeasonYear()]);
   if (!data) notFound();
+  const season = year ? await getSeasonData(year) : null;
   const { team, drivers, notes, driverOfTheWeekCount } = data;
   const color = teamColor(team.colorHex);
   const weeks = new Set(notes.map((n) => n.meetingId)).size;
@@ -70,6 +72,8 @@ async function TeamContent({ params }: { params: Params }) {
           Notlarında ara
         </Link>
       </header>
+
+      {season && <TeamSeason data={season} teamId={team.id} />}
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="Not" value={notes.length} note="takımın pilotlarını etiketlediğin notlar" />
