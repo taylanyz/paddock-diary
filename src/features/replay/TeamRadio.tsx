@@ -86,10 +86,25 @@ export function RadioFeed({
   const prevTime = useRef(time);
 
   const all = useMemo(() => (load.state === "ready" ? load.clips : []), [load]);
-  const clips = filterByNumbers(all, selected);
+  // Drivers picked in this list win over the replay's selection.
+  const [picked, setPicked] = useState<number[]>([]);
+  const [whole, setWhole] = useState(false);
+  const wholeId = useId();
+  const filter = picked.length ? picked : selected;
+  const clips = filterByNumbers(all, filter);
   // At the very end show everything, including post-race radio after the window.
   const listTime = time >= data.duration ? Infinity : time;
-  const shown = clipsUpTo(clips, listTime, LIST_SIZE);
+  const shown = whole ? clips : clipsUpTo(clips, listTime, LIST_SIZE);
+  const speakers = useMemo(() => {
+    const m = new Map<number, { number: number; code: string; name: string; color: string; count: number }>();
+    for (const c of all) {
+      const e = m.get(c.number) ?? { number: c.number, code: c.code, name: c.name, color: c.color, count: 0 };
+      e.count++;
+      m.set(c.number, e);
+    }
+    return [...m.values()].sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
+  }, [all]);
+  const togglePick = (n: number) => setPicked((p) => (p.includes(n) ? p.filter((x) => x !== n) : [...p, n]));
 
   // Stop a replay clip when the player leaves the page.
   useEffect(() => () => all.forEach((c) => stopRadio(c.url)), [all]);
@@ -127,7 +142,7 @@ export function RadioFeed({
           Telsiz
           {load.state === "ready" && (
             <span className="ml-2 text-muted">
-              {selected.length ? `${clips.length}/${all.length}` : all.length} kayıt
+              {filter.length ? `${clips.length}/${all.length}` : all.length} kayıt
             </span>
           )}
         </h4>
@@ -142,6 +157,51 @@ export function RadioFeed({
           1x oynatırken kayıtları otomatik çal
         </label>
       </div>
+
+      {speakers.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-subtle px-4 py-2">
+          <span id={`${autoId}-p`} className="font-mono text-[11px] uppercase tracking-widest text-muted">
+            Pilot
+          </span>
+          <ul aria-labelledby={`${autoId}-p`} className="flex flex-wrap gap-1.5">
+            <li>
+              <button
+                type="button"
+                onClick={() => setPicked([])}
+                aria-pressed={picked.length === 0}
+                className="min-h-11 rounded-full border border-subtle px-3 font-mono text-xs text-muted hover:bg-raised aria-pressed:border-amber aria-pressed:text-amber focus-visible:outline-2 focus-visible:outline-amber"
+              >
+                Tümü
+              </button>
+            </li>
+            {speakers.map((d) => (
+              <li key={d.number}>
+                <button
+                  type="button"
+                  onClick={() => togglePick(d.number)}
+                  aria-pressed={picked.includes(d.number)}
+                  aria-label={`${d.name}, ${d.count} kayıt`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-subtle px-3 font-mono text-xs text-primary hover:bg-raised aria-pressed:border-amber aria-pressed:bg-raised focus-visible:outline-2 focus-visible:outline-amber"
+                >
+                  <span aria-hidden className="h-3 w-1 rounded-full" style={{ background: d.color }} />
+                  <span lang="en">{d.code}</span>
+                  <span className="text-muted">{d.count}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <label htmlFor={wholeId} className="ml-auto flex min-h-11 cursor-pointer items-center gap-2 text-xs text-muted">
+            <input
+              id={wholeId}
+              type="checkbox"
+              checked={whole}
+              onChange={(e) => setWhole(e.target.checked)}
+              className="h-4 w-4 accent-[var(--accent-amber)]"
+            />
+            Yarışın tamamını göster
+          </label>
+        </div>
+      )}
 
       {load.state === "loading" ? (
         <p className="px-4 py-3 text-sm text-muted" aria-busy="true">
@@ -164,10 +224,10 @@ export function RadioFeed({
         <p className="px-4 py-3 text-sm text-muted">Bu seans için telsiz kaydı yok.</p>
       ) : shown.length === 0 ? (
         <p className="px-4 py-3 text-sm text-muted">
-          {selected.length ? "Seçili pilotların bu ana kadar telsiz kaydı yok." : "Bu ana kadar telsiz kaydı yok."}
+          {filter.length ? "Seçili pilotların bu ana kadar telsiz kaydı yok." : "Bu ana kadar telsiz kaydı yok."}
         </p>
       ) : (
-        <ul className="divide-y divide-subtle">
+        <ul className={`divide-y divide-subtle ${whole ? "max-h-96 overflow-y-auto" : ""}`}>
           {shown.map((c) => {
             const lap = clipLap(data.leaderLaps, c.t);
             const lapText = lap >= 1 ? `Tur ${lap}` : "Start öncesi";
