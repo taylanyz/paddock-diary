@@ -108,6 +108,22 @@ export type OPit = {
   stop_duration?: number | null;
 };
 
+/** ~3.7 Hz car position on track, same frame as Circuit.trackOutline (≈1/10 m). */
+export type OLocation = { driver_number: number; date: string; x: number; y: number; z: number };
+/** Emitted when a car's classified position changes. */
+export type OPosition = { driver_number: number; date: string; position: number };
+/** ~every 4 s in races. Strings like "+1 LAP" when lapped. */
+export type OInterval = {
+  driver_number: number;
+  date: string;
+  gap_to_leader: number | string | null;
+  interval: number | string | null;
+};
+export type OTeamRadio = { driver_number: number; date: string; recording_url: string };
+
+const range = (from: string, to: string) =>
+  `&date>=${encodeURIComponent(from)}&date<=${encodeURIComponent(to)}`;
+
 export const openf1 = {
   meetings: (year: number, opts: FetchOptions = {}) =>
     fetchJson<OMeeting[]>("OPENF1", `/meetings?year=${year}`, opts),
@@ -142,4 +158,34 @@ export const openf1 = {
   /** Pit lane visits. */
   pit: (sessionKey: number, opts: FetchOptions = {}) =>
     fetchJson<OPit[]>("OPENF1", `/pit?session_key=${sessionKey}`, opts),
+  /**
+   * Location of one car in a time window. ~4 MB per car per race, so it is not
+   * stored in ApiCache: the replay builder keeps only a resampled copy.
+   */
+  location: (sessionKey: number, driverNumber: number, from: string, to: string) =>
+    fetchJson<OLocation[]>(
+      "OPENF1",
+      `/location?session_key=${sessionKey}&driver_number=${driverNumber}` + range(from, to),
+      { store: false },
+    ),
+  /**
+   * Location of one car over a single lap (~400 rows, a few tens of kB), for the
+   * ghost car. Unlike `location`, this small window IS cached in ApiCache, so the
+   * same lap is fetched from OpenF1 only once.
+   */
+  lapLocation: (sessionKey: number, driverNumber: number, from: string, to: string, opts: FetchOptions = {}) =>
+    fetchJson<OLocation[]>(
+      "OPENF1",
+      `/location?session_key=${sessionKey}&driver_number=${driverNumber}` + range(from, to),
+      opts,
+    ),
+  /** Position changes of every car (small, cached). */
+  position: (sessionKey: number, opts: FetchOptions = {}) =>
+    fetchJson<OPosition[]>("OPENF1", `/position?session_key=${sessionKey}`, opts),
+  /** Gaps of every car (~4 MB for a race, not cached; reduced by the replay builder). */
+  intervals: (sessionKey: number) =>
+    fetchJson<OInterval[]>("OPENF1", `/intervals?session_key=${sessionKey}`, { store: false }),
+  /** Team radio clips (URLs to mp3 files on livetiming.formula1.com). */
+  teamRadio: (sessionKey: number, opts: FetchOptions = {}) =>
+    fetchJson<OTeamRadio[]>("OPENF1", `/team_radio?session_key=${sessionKey}`, opts),
 };

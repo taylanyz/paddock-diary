@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { db } from "@/lib/db";
 import { DiaryInputError } from "./lib/errors";
 import { normalizeIncomingBody } from "./lib/note-body";
-import { parseId, parseIdList, parseLap, parseOptionalId, parseScore } from "./lib/validation";
+import { parseId, parseIdList, parseLap, parseOptionalId, parseRadio, parseScore, type RadioInput } from "./lib/validation";
 
 // The app is personal and runs locally (CLAUDE.md §0), so there is no auth yet.
 // Every action still validates its input, because server actions are plain POST endpoints.
@@ -29,7 +29,16 @@ export type NoteInput = {
   body: string;
   driverIds: string[];
   lap?: number | null;
+  /** team radio clip to attach (session notes only) */
+  radio?: { url: string; at: string; driverId: string | null } | null;
 };
+
+/** DB columns for a radio clip; an unknown driver id is dropped, not an error. */
+async function radioColumns(radio: RadioInput | null) {
+  if (!radio) return { radioUrl: null, radioAt: null, radioDriverId: null };
+  const driverId = radio.driverId ? ((await existingDriverIds([radio.driverId]))[0] ?? null) : null;
+  return { radioUrl: radio.url, radioAt: radio.at, radioDriverId: driverId };
+}
 
 export async function createNote(input: NoteInput): Promise<ActionResult> {
   try {
@@ -39,6 +48,7 @@ export async function createNote(input: NoteInput): Promise<ActionResult> {
     const driverIds = await existingDriverIds(parseIdList(input?.driverIds, "Pilot"));
     // A lap only makes sense on a session note.
     const lap = sessionId ? parseLap(input?.lap) : null;
+    const radio = await radioColumns(sessionId ? parseRadio(input?.radio) : null);
 
     if (sessionId) {
       const session = await db.session.findUnique({
@@ -56,6 +66,7 @@ export async function createNote(input: NoteInput): Promise<ActionResult> {
         sessionId,
         body,
         lap,
+        ...radio,
         drivers: { create: driverIds.map((driverId) => ({ driverId })) },
       },
       select: { id: true },
@@ -72,15 +83,23 @@ export async function updateNote(input: {
   body: string;
   driverIds: string[];
   lap?: number | null;
+  /** undefined = keep the attached clip; null = remove it */
+  radio?: { url: string; at: string; driverId: string | null } | null;
 }): Promise<ActionResult> {
   try {
     const id = parseId(input?.id, "Not");
     const lap = parseLap(input?.lap);
+    let radio = {};
+    if (input?.radio !== undefined) {
+      // Same rule as createNote: a clip only on a session note.
+      const note = await db.note.findUnique({ where: { id }, select: { sessionId: true } });
+      radio = await radioColumns(note?.sessionId ? parseRadio(input.radio) : null);
+    }
     const { body } = normalizeIncomingBody(input?.body);
     const driverIds = await existingDriverIds(parseIdList(input?.driverIds, "Pilot"));
 
     await db.$transaction([
-      db.note.update({ where: { id }, data: { body, lap } }),
+      db.note.update({ where: { id }, data: { body, lap, ...radio } }),
       db.noteDriver.deleteMany({ where: { noteId: id } }),
       db.noteDriver.createMany({ data: driverIds.map((driverId) => ({ noteId: id, driverId })) }),
     ]);

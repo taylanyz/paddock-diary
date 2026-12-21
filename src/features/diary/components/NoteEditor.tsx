@@ -5,8 +5,9 @@ import StarterKit from "@tiptap/starter-kit";
 import { useEffect, useId, useRef, useState } from "react";
 import { detectDrivers } from "../lib/detect-drivers";
 import { noteText, type NoteDoc } from "../lib/note-body";
-import type { DiaryDriver } from "../lib/types";
+import type { DiaryDriver, NoteRadio } from "../lib/types";
 import { DriverChip } from "./DriverChip";
+import { RadioAttachment } from "./RadioAttachment";
 import { inkButton, inkGhostButton, noteProse, ruled } from "./styles";
 
 type Props = {
@@ -16,12 +17,19 @@ type Props = {
   /** show the optional "lap" field (session notes only) */
   withLap?: boolean;
   initialLap?: number | null;
+  /** attached team radio clip; can be removed in the editor */
+  initialRadio?: NoteRadio | null;
   /** clear the editor after a successful save (new notes); default: no initialDoc */
   resetOnSubmit?: boolean;
   /** focus the editor when it mounts (e.g. after a draft was put in) */
   autoFocus?: boolean;
   submitLabel: string;
-  onSubmit: (body: string, driverIds: string[], lap: number | null) => Promise<string | null>;
+  onSubmit: (
+    body: string,
+    driverIds: string[],
+    lap: number | null,
+    radio: NoteRadio | null,
+  ) => Promise<string | null>;
   onCancel?: () => void;
   placeholderLabel: string;
 };
@@ -32,6 +40,7 @@ export function NoteEditor({
   initialDriverIds = [],
   withLap = false,
   initialLap = null,
+  initialRadio = null,
   resetOnSubmit,
   autoFocus = false,
   submitLabel,
@@ -43,6 +52,7 @@ export function NoteEditor({
   const lapId = useId();
   const [lap, setLap] = useState(initialLap == null ? "" : String(initialLap));
   const [selected, setSelected] = useState<string[]>(initialDriverIds);
+  const [radio, setRadio] = useState<NoteRadio | null>(initialRadio);
   // Drivers the user removed by hand: auto-detection must not add them back.
   // Kept in a ref because the editor's onUpdate callback is created once.
   const dismissed = useRef<Set<string>>(new Set());
@@ -110,7 +120,7 @@ export function NoteEditor({
     setPending(true);
     setError(null);
     const lapNo = withLap && lap.trim() ? Number(lap) : null;
-    const err = await onSubmit(JSON.stringify(editor.getJSON()), selected, lapNo);
+    const err = await onSubmit(JSON.stringify(editor.getJSON()), selected, lapNo, radio);
     setPending(false);
     if (err) {
       setError(err);
@@ -120,6 +130,7 @@ export function NoteEditor({
       editor.commands.clearContent(true);
       setSelected([]);
       setLap("");
+      setRadio(null);
       dismissed.current.clear();
     }
   }
@@ -206,6 +217,15 @@ export function NoteEditor({
           />
           <span className="text-xs text-ink/60">İsteğe bağlı. Turu karşılaştırırken bu tur açılır.</span>
         </div>
+      )}
+
+      {radio && (
+        <RadioAttachment
+          radio={radio}
+          code={radio.driverId ? (byId.get(radio.driverId)?.code ?? null) : null}
+          lap={withLap && lap.trim() ? Number(lap) : null}
+          onRemove={() => setRadio(null)}
+        />
       )}
 
       {error && (

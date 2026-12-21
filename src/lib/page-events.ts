@@ -10,6 +10,19 @@ export type NoteDraftDetail = {
   /** Tiptap JSON document */
   doc: { type: "doc"; content?: unknown[] };
   driverIds: string[];
+  /** lap to put in the note's lap field (optional) */
+  lap?: number | null;
+  /** team radio clip to attach to the note (optional) */
+  radio?: RadioRef | null;
+};
+
+/** A team radio clip as notes store it. */
+export type RadioRef = {
+  /** OpenF1 recording_url (mp3) */
+  url: string;
+  /** ISO date of the clip */
+  at: string;
+  driverId: string | null;
 };
 
 /** Open the telemetry comparison of a session on given drivers and lap. */
@@ -24,14 +37,24 @@ export type CompareLapsDetail = {
   sameLap: boolean;
 };
 
+/** Move a session's replay to the start of a lap and highlight drivers. */
+export const REPLAY_SEEK_EVENT = "paddock:replay-seek";
+export type ReplaySeekDetail = {
+  sessionId: string;
+  lap: number;
+  driverIds: string[];
+};
+
 export function emitPageEvent(name: typeof NOTE_DRAFT_EVENT, detail: NoteDraftDetail): void;
 export function emitPageEvent(name: typeof COMPARE_LAPS_EVENT, detail: CompareLapsDetail): void;
+export function emitPageEvent(name: typeof REPLAY_SEEK_EVENT, detail: ReplaySeekDetail): void;
 export function emitPageEvent(name: string, detail: unknown) {
   window.dispatchEvent(new CustomEvent(name, { detail }));
 }
 
 export function onPageEvent(name: typeof NOTE_DRAFT_EVENT, fn: (d: NoteDraftDetail) => void): () => void;
 export function onPageEvent(name: typeof COMPARE_LAPS_EVENT, fn: (d: CompareLapsDetail) => void): () => void;
+export function onPageEvent(name: typeof REPLAY_SEEK_EVENT, fn: (d: ReplaySeekDetail) => void): () => void;
 export function onPageEvent(name: string, fn: (d: never) => void) {
   const handler = (e: Event) => fn((e as CustomEvent).detail as never);
   window.addEventListener(name, handler);

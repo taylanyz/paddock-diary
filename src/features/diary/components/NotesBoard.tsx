@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { emitPageEvent, onPageEvent } from "@/lib/page-events";
 import { createNote, deleteNote, updateNote } from "../actions";
 import { parseNoteBody, type NoteDoc } from "../lib/note-body";
-import type { CompareContext, DiaryDriver, DiaryNote } from "../lib/types";
+import type { CompareContext, DiaryDriver, DiaryNote, NoteRadio } from "../lib/types";
 import { DriverChip } from "./DriverChip";
 import { NoteContent } from "./NoteContent";
 import { NoteEditor } from "./NoteEditor";
+import { RadioAttachment } from "./RadioAttachment";
 import { handHeading, inkGhostButton, noteProse, paperCard, paperSection } from "./styles";
 
 type Props = {
@@ -20,7 +21,7 @@ type Props = {
   compare?: CompareContext | null;
 };
 
-type Draft = { key: number; doc: NoteDoc; driverIds: string[] };
+type Draft = { key: number; doc: NoteDoc; driverIds: string[]; lap: number | null; radio: NoteRadio | null };
 
 /** Drivers and lap to open in the telemetry panel for a note. */
 function compareTarget(note: DiaryNote, ctx: CompareContext) {
@@ -34,12 +35,18 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
   const [draft, setDraft] = useState<Draft | null>(null);
   const newNoteRef = useRef<HTMLDivElement>(null);
 
-  // The summary card hands its draft over with a page event.
+  // The summary card and the replay's team radio list hand drafts over with a page event.
   useEffect(() => {
     if (!sessionId) return;
     return onPageEvent("paddock:note-draft", (d) => {
       if (d.sessionId !== sessionId) return;
-      setDraft((prev) => ({ key: (prev?.key ?? 0) + 1, doc: d.doc as NoteDoc, driverIds: d.driverIds }));
+      setDraft((prev) => ({
+        key: (prev?.key ?? 0) + 1,
+        doc: d.doc as NoteDoc,
+        driverIds: d.driverIds,
+        lap: d.lap ?? null,
+        radio: d.radio ?? null,
+      }));
       newNoteRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }, [sessionId]);
@@ -50,6 +57,12 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
     if (!a) return;
     emitPageEvent("paddock:compare-laps", { sessionId, driverA: a, driverB: b, lap: note.lap, sameLap: compare.sameLap });
     document.getElementById(`telemetri-${sessionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function openReplay(note: DiaryNote) {
+    if (!sessionId || note.lap == null) return;
+    emitPageEvent("paddock:replay-seek", { sessionId, lap: note.lap, driverIds: note.driverIds });
+    document.getElementById(`replay-${sessionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -78,11 +91,12 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
                   initialDriverIds={note.driverIds}
                   withLap={sessionId != null}
                   initialLap={note.lap}
+                  initialRadio={note.radio}
                   submitLabel="Kaydet"
                   placeholderLabel="Notunu düzenle"
                   onCancel={() => setEditingId(null)}
-                  onSubmit={async (body, driverIds, lap) => {
-                    const res = await updateNote({ id: note.id, body, driverIds, lap });
+                  onSubmit={async (body, driverIds, lap, radio) => {
+                    const res = await updateNote({ id: note.id, body, driverIds, lap, radio });
                     if (!res.ok) return res.error;
                     setEditingId(null);
                     return null;
@@ -93,6 +107,13 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
                   <div className={noteProse}>
                     <NoteContent doc={parseNoteBody(note.body)} />
                   </div>
+                  {note.radio && (
+                    <RadioAttachment
+                      radio={note.radio}
+                      code={note.radio.driverId ? (byId.get(note.radio.driverId)?.code ?? null) : null}
+                      lap={note.lap}
+                    />
+                  )}
                   {(note.lap != null || compare) && (
                     <div className="flex flex-wrap items-center gap-2 font-sans not-italic">
                       {note.lap != null && (
@@ -107,6 +128,15 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
                           onClick={() => openCompare(note)}
                         >
                           {note.lap != null ? `Tur ${note.lap} telemetrisini aç` : "Turları karşılaştır"}
+                        </button>
+                      )}
+                      {compare?.sameLap && note.lap != null && (
+                        <button
+                          type="button"
+                          className={`${inkGhostButton} border border-ink/20`}
+                          onClick={() => openReplay(note)}
+                        >
+                          Tur {note.lap} replay&apos;de izle
                         </button>
                       )}
                     </div>
@@ -191,9 +221,13 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
       <div ref={newNoteRef} className={`${paperCard} p-4`}>
         {draft && (
           <p className="mb-2 flex items-center justify-between gap-2 font-sans text-xs not-italic text-ink/70">
-            <span>Otomatik özet taslağı eklendi. Üstüne kendi yorumunu yaz.</span>
+            <span>
+              {draft.radio
+                ? "Telsiz kaydı nota iliştirildi. Üstüne kendi yorumunu yaz."
+                : "Otomatik özet taslağı eklendi. Üstüne kendi yorumunu yaz."}
+            </span>
             <button type="button" className={inkGhostButton} onClick={() => setDraft(null)}>
-              Taslağı kaldır
+              {draft.radio ? "Vazgeç" : "Taslağı kaldır"}
             </button>
           </p>
         )}
@@ -202,6 +236,8 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
           drivers={drivers}
           initialDoc={draft?.doc}
           initialDriverIds={draft?.driverIds}
+          initialLap={draft?.lap ?? null}
+          initialRadio={draft?.radio ?? null}
           resetOnSubmit
           autoFocus={draft != null}
           withLap={sessionId != null}
@@ -213,8 +249,8 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
                 ? "Bu seans hakkında ne düşündün?"
                 : "Bu hafta hakkında ne düşünüyorsun?"
           }
-          onSubmit={async (body, driverIds, lap) => {
-            const res = await createNote({ meetingId, sessionId, body, driverIds, lap });
+          onSubmit={async (body, driverIds, lap, radio) => {
+            const res = await createNote({ meetingId, sessionId, body, driverIds, lap, radio });
             if (res.ok) setDraft(null);
             return res.ok ? null : res.error;
           }}

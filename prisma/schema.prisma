@@ -70,6 +70,7 @@ model Session {
   meeting          Meeting         @relation(fields: [meetingId], references: [id], onDelete: Cascade)
   results          SessionResult[]
   notes            Note[]
+  replay           SessionReplay?
 
   @@unique([meetingId, type])
 }
@@ -125,6 +126,11 @@ model Note {
   sessionId String? // null = weekend-level note (pre/post race)
   lap       Int? // Phase 3: moment-linked note
   body      String // rich text stored as serialized JSON/HTML (decided in diary WP)
+  /// Phase 3: attached team radio clip (OpenF1 recording_url, mp3)
+  radioUrl      String?
+  radioAt       DateTime?
+  /// Driver id of the clip; plain id (no FK) so a note survives driver cleanup
+  radioDriverId String?
   createdAt DateTime     @default(now())
   updatedAt DateTime     @updatedAt
   meeting   Meeting      @relation(fields: [meetingId], references: [id], onDelete: Cascade)
@@ -170,6 +176,18 @@ model Prediction {
   driver    Driver         @relation(fields: [driverId], references: [id])
 
   @@unique([meetingId, kind])
+}
+
+// ───────────── Replay (Phase 3) ─────────────
+
+// Compact replay of a race/sprint built from OpenF1 location, position,
+// intervals, laps and race_control. Raw location (~4 MB per car) is never
+// stored; only the resampled, Int16-packed positions (see features/replay).
+model SessionReplay {
+  sessionId String   @id
+  data      Json
+  builtAt   DateTime @default(now())
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 }
 
 // ───────────── Raw API cache ─────────────

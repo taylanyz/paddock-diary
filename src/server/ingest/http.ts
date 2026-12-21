@@ -36,7 +36,14 @@ export const BASE_URL: Record<ApiSource, string> = {
   MULTIVIEWER: "https://api.multiviewer.app/api/v1",
 };
 
-export type FetchOptions = { refresh?: boolean };
+export type FetchOptions = {
+  refresh?: boolean;
+  /**
+   * false = never read or write ApiCache. For very large responses (location,
+   * intervals) that are reduced to a compact form and stored elsewhere.
+   */
+  store?: boolean;
+};
 
 export const stats = { cacheHits: 0, networkRequests: 0 };
 
@@ -67,7 +74,8 @@ export async function fetchJson<T>(
 ): Promise<T> {
   const url = `${BASE_URL[source]}${path}`;
 
-  if (!opts.refresh) {
+  const store = opts.store !== false;
+  if (store && !opts.refresh) {
     const cached = await db.apiCache.findUnique({ where: { url } });
     if (cached) {
       stats.cacheHits++;
@@ -101,7 +109,7 @@ export async function fetchJson<T>(
     if (!res.ok) throw new HttpError(url, res.status, await res.text());
 
     const body = (await res.json()) as T;
-    if (!isEmpty(body)) {
+    if (store && !isEmpty(body)) {
       const json = body as Prisma.InputJsonValue;
       await db.apiCache.upsert({
         where: { url },
