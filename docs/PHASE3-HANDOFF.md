@@ -7,7 +7,7 @@ Bu not, Aşama 3'ün (replay, hayalet araç, takım telsizi, ana bağlı notlar)
 - **Aşama 1:** Next.js + Prisma + Postgres (Docker, 5435), 2026 sezonu içe aktarma (OpenF1 + Jolpica), sezon ve yarış haftası sayfaları, seans notları (Tiptap), yarış puanı ve haftanın pilotu, pist haritası (2D + döndürülebilir 3D).
 - **Aşama 2:** Telemetri karşılaştırma (uPlot), lastik şeridi, yarış hikayesi grafiği, otomatik seans özeti taslağı, nottan tur karşılaştırması açma (`Note.lap`, `src/lib/page-events.ts`).
 
-## Bu dalda yapılanlar (WIP, çalıştırılıp test edilmedi)
+## Bu dalda yapılanlar (ilk WIP, sonra tamamlandı)
 
 | Dosya | Durum |
 |---|---|
@@ -33,12 +33,15 @@ Bu not, Aşama 3'ün (replay, hayalet araç, takım telsizi, ana bağlı notlar)
 - Yarış dışı kalma: araç 3 dakikadır tura başlamamışken lider en az iki tura başladıysa (`isOutAt`). Tur silme mesajları olay şeridinden çıkarıldı.
 - `lib/replay.test.ts`: 14 test. Abu Dabi 2026 ile uçtan uca denendi (22 araç, 58 tur, ~1 dk yapım).
 
-## Kalanlar (güncel)
+## 21 Aralık: Aşama 3 tamamlandı
 
-- Hayalet araç (madde 5), takım telsizi zaman çizelgesi (madde 6), telsiz kaydını nota iliştirme (madde 7'nin ikinci yarısı).
-- Dalı `main`'e birleştirme.
+- Hayalet araç (`src/features/ghost-car`, `/api/ghost`): her seans sekmesinde, iki pilotun turu pistte aynı anda, canlı fark. Varsayılan ilk iki pilotun en hızlı turları. Tek turluk konum verisi ApiCache'te (`openf1.lapLocation`). Abu Dabi sıralaması HAD–ANT: fark tur sonunda +0,117 sn.
+- Takım telsizi (`src/features/team-radio`, `/api/radio`, `replay/TeamRadio.tsx`): zaman çubuğunda işaretler, "Telsiz" listesi (dinle → replay o ana gider), 1x'te isteğe bağlı otomatik çalma. Tek ortak oynatıcı: `src/lib/radio-player.ts`.
+- Telsizi nota iliştirme: `Note.radioUrl/radioAt/radioDriverId` (migration `20261216223023_note_radio`), "Nota ekle" tur, pilot ve kaydı taslağa koyar; not kartında dinleme, düzenlerken kaldırma. Yalnız seans notlarında.
+- Tarayıcıda Abu Dabi 2026 ile denendi; 61 test, lint, typecheck, build temiz.
+- Bilinen: tarayıcı sekmesi arka plandayken animasyon kare hızı düşer (rAF kısılması), oynatma yavaş görünür.
 
-## Kalanlar (16 Aralık listesi)
+## Kalanlar (16 Aralık listesi, hepsi bitti)
 
 1. **Replay API'si:** `src/app/api/replay/route.ts`. GET → kayıtlı veri ya da 404 `not-built`; POST → `buildReplay` (yaklaşık 1 dakika sürer, hız sınırı 25 istek/dk).
 2. **Replay oynatıcı (istemci):** canvas üzerinde pist (`Circuit.trackOutline`, `geometry.ts` `rotate/bounds` ile aynı dönüşüm) ve takım renginde noktalar. Sıralama paneli (pozisyon, kod, liderle fark), oynat/duraklat, 1x–32x hız, ±10 sn, zaman çubuğu (SC/VSC/kırmızı bayrak bantları ile), tura git, olay şeridi. Klavye: boşluk, oklar.
