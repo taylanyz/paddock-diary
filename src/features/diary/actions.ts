@@ -3,7 +3,8 @@
 import { refresh } from "next/cache";
 import { db } from "@/lib/db";
 import { DiaryInputError } from "./lib/errors";
-import { normalizeIncomingBody } from "./lib/note-body";
+import { searchColumns } from "@/features/search/lib/text";
+import { normalizeIncomingBody, noteText } from "./lib/note-body";
 import { parseId, parseIdList, parseLap, parseOptionalId, parseRadio, parseScore, type RadioInput } from "./lib/validation";
 
 // The app is personal and runs locally (CLAUDE.md §0), so there is no auth yet.
@@ -44,7 +45,7 @@ export async function createNote(input: NoteInput): Promise<ActionResult> {
   try {
     const meetingId = parseId(input?.meetingId, "Yarış haftası");
     const sessionId = parseOptionalId(input?.sessionId, "Seans");
-    const { body } = normalizeIncomingBody(input?.body);
+    const { body, doc } = normalizeIncomingBody(input?.body);
     const driverIds = await existingDriverIds(parseIdList(input?.driverIds, "Pilot"));
     // A lap only makes sense on a session note.
     const lap = sessionId ? parseLap(input?.lap) : null;
@@ -65,6 +66,7 @@ export async function createNote(input: NoteInput): Promise<ActionResult> {
         meetingId,
         sessionId,
         body,
+        ...searchColumns(noteText(doc)),
         lap,
         ...radio,
         drivers: { create: driverIds.map((driverId) => ({ driverId })) },
@@ -95,11 +97,11 @@ export async function updateNote(input: {
       const note = await db.note.findUnique({ where: { id }, select: { sessionId: true } });
       radio = await radioColumns(note?.sessionId ? parseRadio(input.radio) : null);
     }
-    const { body } = normalizeIncomingBody(input?.body);
+    const { body, doc } = normalizeIncomingBody(input?.body);
     const driverIds = await existingDriverIds(parseIdList(input?.driverIds, "Pilot"));
 
     await db.$transaction([
-      db.note.update({ where: { id }, data: { body, lap, ...radio } }),
+      db.note.update({ where: { id }, data: { body, ...searchColumns(noteText(doc)), lap, ...radio } }),
       db.noteDriver.deleteMany({ where: { noteId: id } }),
       db.noteDriver.createMany({ data: driverIds.map((driverId) => ({ noteId: id, driverId })) }),
     ]);

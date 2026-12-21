@@ -8,11 +8,13 @@ import { Chip, Countdown, PageTabs, Podium, SampleBadge, SessionTabs, type PageT
 import { formatDateLong, formatLapMs, formatWeekendRange, SESSION_LABELS, sessionKind, teamColor } from "@/server/queries/format";
 import { getRaceWeek, getRaceWeekTitle, type RaceWeek, type RaceWeekSession } from "@/server/queries/meeting";
 import { MeetingNotes, RaceRatingPanel, SessionNotes } from "@/features/diary";
+import { PredictionSummary, PredictionsPanel } from "@/features/predictions";
 import { isTrackOutline, TrackViewer } from "@/features/track-map";
 import { RaceStoryPanel } from "@/features/race-story";
 import { ReplayPanel } from "@/features/replay";
 import { TelemetryPanel } from "@/features/telemetry";
 import { GhostCarPanel } from "@/features/ghost-car";
+import { HeatmapPanel } from "@/features/track-heatmap";
 import { SessionSummaryCard } from "@/features/session-summary";
 import { ResultsTable } from "./_components/results-table";
 
@@ -210,11 +212,7 @@ function Overview({ week, done }: { week: RaceWeek; done: boolean }) {
 
       <aside className="flex flex-col gap-6 lg:col-span-4">
         <SessionSchedule week={week} />
-        <div className="rounded-xl border border-dashed border-subtle p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-teal">Yarış öncesi</p>
-          <p className="mt-1 font-display text-2xl font-bold uppercase">Pole ve podyum tahmini</p>
-          <p className="mt-2 text-sm text-muted">Tahmin ve gerçek karşılaştırması 4. aşamada eklenecek.</p>
-        </div>
+        <PredictionSummary meetingId={week.id} />
       </aside>
     </div>
   );
@@ -396,11 +394,19 @@ function Track({ week }: { week: RaceWeek }) {
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-red">Pist görünümü</p>
         <h2 className="mt-1 font-display text-4xl font-extrabold uppercase leading-none">{week.circuit.name}</h2>
         <p className="mt-2 text-sm text-muted">
-          Çizim ve yükseklik, OpenF1 konum verisindeki tek bir temiz turdan geliyor.
+          Çizim ve yükseklik, OpenF1 konum verisindeki tek bir temiz turdan geliyor.{" "}
+          <Link href={`/pist/${week.circuit.id}`} className="text-primary underline underline-offset-4 hover:text-amber">
+            Pistin geçmişi, rekorları ve notların →
+          </Link>
         </p>
       </div>
       {outline ? (
-        <TrackViewer outline={outline} name={week.circuit.name} variant="full" />
+        <>
+          <TrackViewer outline={outline} name={week.circuit.name} variant="full" />
+          <Suspense fallback={<SlotSkeleton />}>
+            <HeatmapPanel sessionIds={week.sessions.map((s) => s.id)} outline={week.circuit.trackOutline} />
+          </Suspense>
+        </>
       ) : (
         <p className="rounded-xl border border-dashed border-subtle p-10 text-center text-muted">
           Bu pist için konum verisi henüz yok.
@@ -425,10 +431,7 @@ function PostRace({ week }: { week: RaceWeek }) {
           <MeetingNotes meetingId={week.id} heading="Hafta notlarım" />
         </div>
       </div>
-      <div className="rounded-xl border border-dashed border-subtle p-5 text-muted">
-        <p className="font-display text-xl font-bold uppercase text-primary">Tahmin ve gerçek</p>
-        <p className="mt-1 text-sm">Yarış öncesi tahminlerin sonuçla yan yana burada görünecek (4. aşama).</p>
-      </div>
+      <PredictionsPanel meetingId={week.id} />
       <WeekPager week={week} />
     </div>
   );

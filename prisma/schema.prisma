@@ -131,6 +131,10 @@ model Note {
   radioAt       DateTime?
   /// Driver id of the clip; plain id (no FK) so a note survives driver cleanup
   radioDriverId String?
+  /// Plain text of `body` (see diary lib/note-body noteText), kept in sync on save
+  bodyText   String @default("")
+  /// `bodyText` folded for search: lowercase, no diacritics, Turkish ı/İ → i
+  bodySearch String @default("")
   createdAt DateTime     @default(now())
   updatedAt DateTime     @updatedAt
   meeting   Meeting      @relation(fields: [meetingId], references: [id], onDelete: Cascade)

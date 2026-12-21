@@ -31,6 +31,16 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
                   Takvim
                 </Link>
               </li>
+              <li>
+                <Link href="/pist" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
+                  Pistler
+                </Link>
+              </li>
+              <li>
+                <Link href="/arama" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
+                  Ara
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>

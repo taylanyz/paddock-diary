@@ -120,6 +120,19 @@ export type OInterval = {
   interval: number | string | null;
 };
 export type OTeamRadio = { driver_number: number; date: string; recording_url: string };
+/**
+ * One pass on track (races only, beta endpoint). `position` is the overtaking
+ * car's new position. Position swaps in the pit lane are not listed as passes
+ * by OpenF1, but swaps during pit cycles may still appear.
+ */
+export type OOvertake = {
+  session_key: number;
+  meeting_key: number;
+  date: string;
+  overtaking_driver_number: number;
+  overtaken_driver_number: number;
+  position: number;
+};
 
 const range = (from: string, to: string) =>
   `&date>=${encodeURIComponent(from)}&date<=${encodeURIComponent(to)}`;
@@ -188,4 +201,7 @@ export const openf1 = {
   /** Team radio clips (URLs to mp3 files on livetiming.formula1.com). */
   teamRadio: (sessionKey: number, opts: FetchOptions = {}) =>
     fetchJson<OTeamRadio[]>("OPENF1", `/team_radio?session_key=${sessionKey}`, opts),
+  /** On-track passes of a race or sprint (small, cached). Empty for other sessions. */
+  overtakes: (sessionKey: number, opts: FetchOptions = {}) =>
+    fetchJson<OOvertake[]>("OPENF1", `/overtakes?session_key=${sessionKey}`, opts),
 };

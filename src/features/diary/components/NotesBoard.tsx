@@ -65,6 +65,41 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
     document.getElementById(`replay-${sessionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // Links from search and driver pages point at "#not-<id>". The note may sit in a
+  // hidden page/session tab, so open those tabs first, then scroll to the note.
+  const [flashId, setFlashId] = useState<string | null>(null);
+  const noteIds = notes.map((n) => n.id).join(",");
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function reveal() {
+      const m = /^#not-([\w-]+)$/.exec(window.location.hash);
+      if (!m || !noteIds.split(",").includes(m[1])) return;
+      const el = document.getElementById(`not-${m[1]}`);
+      if (!el) return;
+      // Outermost hidden tab panel first, so the inner tab's hash wins.
+      const hiddenPanels: HTMLElement[] = [];
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        if (p.getAttribute("role") === "tabpanel" && p.hidden) hiddenPanels.unshift(p);
+      }
+      for (const panel of hiddenPanels) {
+        const tabId = panel.getAttribute("aria-labelledby");
+        if (tabId) document.getElementById(tabId)?.click();
+      }
+      timer = setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.focus({ preventScroll: true });
+        setFlashId(m[1]);
+        timer = setTimeout(() => setFlashId(null), 2500);
+      }, 50);
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => {
+      window.removeEventListener("hashchange", reveal);
+      clearTimeout(timer);
+    };
+  }, [noteIds]);
+
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -83,7 +118,14 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
       {notes.length > 0 && (
         <ol className="flex flex-col gap-3">
           {notes.map((note) => (
-            <li key={note.id} className={`${paperCard} p-4`}>
+            <li
+              key={note.id}
+              id={`not-${note.id}`}
+              tabIndex={-1}
+              className={`${paperCard} scroll-mt-32 p-4 transition-shadow focus:outline-none ${
+                flashId === note.id ? "ring-2 ring-ink-red ring-offset-2 ring-offset-paper" : ""
+              }`}
+            >
               {editingId === note.id ? (
                 <NoteEditor
                   drivers={drivers}

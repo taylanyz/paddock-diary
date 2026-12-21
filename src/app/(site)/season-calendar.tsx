@@ -3,6 +3,7 @@ import { RaceWeekCard, SampleBadge, SectionHeading } from "@/components/ui";
 import { formatWeekendRange, notePreview, teamColor } from "@/server/queries/format";
 import { getSeasonMeetings, getSeasonYears } from "@/server/queries/season";
 import Link from "next/link";
+import { getSeasonPredictions, PredictionMarker, SeasonAccuracyStrip } from "@/features/predictions";
 
 /** Season calendar grid. Pass a year, or omit it for the latest season. */
 export async function SeasonCalendar({ year }: { year?: number }) {
@@ -21,7 +22,8 @@ export async function SeasonCalendar({ year }: { year?: number }) {
     );
   }
 
-  const meetings = await getSeasonMeetings(selected);
+  const [meetings, predictions] = await Promise.all([getSeasonMeetings(selected), getSeasonPredictions(selected)]);
+  const predictionByMeeting = new Map(predictions.weekends.map((w) => [w.meetingId, w.score]));
   const anySample = meetings.some((m) => m.isSample);
 
   return (
@@ -53,28 +55,38 @@ export async function SeasonCalendar({ year }: { year?: number }) {
         }
       />
 
+      {meetings.length > 0 && <SeasonAccuracyStrip data={predictions} />}
+
       {meetings.length === 0 ? (
         <p className="text-muted">Bu sezon için takvim yok.</p>
       ) : (
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {meetings.map((m) => (
-            <li key={m.id}>
-              <RaceWeekCard
-                href={`/sezon/${selected}/${m.round}`}
-                round={m.round}
-                dateText={formatWeekendRange(m.startDate, m.endDate)}
-                name={m.name}
-                place={[m.circuit.locality, m.circuit.country].filter(Boolean).join(", ")}
-                stripeColor={m.winner ? teamColor(m.winner.team.colorHex) : undefined}
-                winnerText={m.winner ? `${m.winner.driver.firstName} ${m.winner.driver.lastName}` : null}
-                noteQuote={notePreview(m.latestNote)}
-                score={m.score}
-                noteCount={m.noteCount}
-                isSprint={m.isSprintWeekend}
-                isSample={m.isSample}
-              />
-            </li>
-          ))}
+          {meetings.map((m) => {
+            const prediction = predictionByMeeting.get(m.id);
+            return (
+              <li key={m.id} className="relative">
+                <RaceWeekCard
+                  href={`/sezon/${selected}/${m.round}`}
+                  round={m.round}
+                  dateText={formatWeekendRange(m.startDate, m.endDate)}
+                  name={m.name}
+                  place={[m.circuit.locality, m.circuit.country].filter(Boolean).join(", ")}
+                  stripeColor={m.winner ? teamColor(m.winner.team.colorHex) : undefined}
+                  winnerText={m.winner ? `${m.winner.driver.firstName} ${m.winner.driver.lastName}` : null}
+                  noteQuote={notePreview(m.latestNote)}
+                  score={m.score}
+                  noteCount={m.noteCount}
+                  isSprint={m.isSprintWeekend}
+                  isSample={m.isSample}
+                />
+                {prediction && (
+                  <div className="pointer-events-none absolute -top-2.5 right-3">
+                    <PredictionMarker score={prediction} />
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ol>
       )}
     </section>
