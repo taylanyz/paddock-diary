@@ -121,6 +121,10 @@ Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅
 - ✅ (takvim OpenF1'den; Jolpica 2027'yi yayınlayınca `npm run import -- 2027`) **Kış arası sayacı:** ana sayfada sıradaki sezonun ilk yarışına geri sayım; sezon başlayınca "Bu hafta" kartına dönüşür.
 - Ana sayfa için diğer adaylar (henüz karar yok): şampiyona yarışı grafiği, günlük özetim, eksik kalan haftalar, rastgele anı, sezonun öne çıkanları.
 
+### Sezon takvimi afişleri
+- ✅ (23 Aralık 2026) **Temayı sezon belirler:** 2026 sade kartlarla, 2027 ve sonrası varsayılan (uçuk) kartlarla. 2027 takvimi veritabanına yazılmaz, OpenF1'den okunur; içe aktarılınca kartlar yarış haftasına bağlanır. Ayrıntı: `src/features/circuit-posters/README.md`.
+- [ ] Bahreyn, Cidde ve Portimão için özel tema (şimdilik temel afiş).
+
 ### Canlı veri (beklemede, 23 Aralık 2026)
 - **Beklemede:** kullanıcı uygulamayı ileride internete açabilir. F1 canlı akışı (FastF1) resmi değil ve herkese açık sitede kullanımı riskli; o karar verilene kadar başlanmayacak. Fikir iptal değil.
 - [ ] **Canlı zamanlama ekranı:** sıralama (zamanlama kulesi, sektörler, eleme çizgisi, telsiz kartları) ve yarış (kule, canlı pist haritası, yarış kontrolü, hava, telsiz kartları, "bu anı nota ekle"). Önce kayıtlı bir yarışı canlıymış gibi akıtan simülasyon modu.

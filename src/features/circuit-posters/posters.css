@@ -1,0 +1,991 @@
+/* Circuit posters. Every size follows the card's width: 396px wide is the design size, so 1cqw = 3.96px. */
+.poster {
+  --tri: 118px;
+  line-height: 1.4;
+}
+.poster > li {
+  container-type: inline-size;
+  position: relative;
+}
+.poster .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 3/4.7;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--ground);
+}
+.poster .card:focus-visible,
+.poster .play:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+.poster canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.poster svg {
+  display: inline;
+}
+.poster .flag {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--tri);
+  height: var(--tri);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  z-index: 2;
+}
+/* The artwork is laid out for the triangle; it bleeds a little so no edge shows. */
+.poster .flag img {
+  position: absolute;
+  right: -0.5%;
+  top: -0.5%;
+  width: 101%;
+  height: 101%;
+  max-width: none;
+}
+.poster .edge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--tri);
+  height: var(--tri);
+  z-index: 3;
+  pointer-events: none;
+}
+.poster .head {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  z-index: 2;
+  font-size: 14px;
+  padding-right: var(--tri);
+}
+.poster .head b {
+  display: block;
+  font: 800 22px/1.05 var(--font-display);
+}
+.poster .head strong {
+  display: block;
+  font: 800 22px/1 var(--font-display);
+  margin-top: 8px;
+}
+.poster .body {
+  margin-top: auto;
+  padding: 0 18px;
+}
+.poster h2 {
+  font: 800 12.1cqw/0.84 var(--font-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.poster .sub {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.poster .pod {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 4px;
+  padding: 0 18px;
+  margin-top: 10px;
+  list-style: none;
+}
+.poster .pic {
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  display: block;
+}
+.poster .pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.poster .st {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.poster .st .pic {
+  width: 14.1cqw;
+  height: 14.1cqw;
+  margin-bottom: 1.5cqw;
+  border: 2px solid var(--ink);
+}
+.poster .st i {
+  font: 800 5.3cqw/1 var(--font-display);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 2.3cqw 2.8cqw;
+  background: var(--ink);
+  color: var(--ground);
+  border-radius: 3px 3px 0 0;
+}
+.poster .pre i {
+  background: none;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  color: var(--ink);
+  justify-content: center;
+}
+
+/* ── Themes ── */
+.poster h2 span {
+  display: block;
+}
+.poster h2 b {
+  display: block;
+  font-weight: 400;
+}
+.poster > li {
+  position: relative;
+}
+.u-firca h2 {
+  font-family: "T Firca";
+  font-weight: 400;
+  font-size: 8cqw;
+  line-height: 0.9;
+  text-transform: none;
+}
+.u-firca h2 b {
+  font-size: 23cqw;
+  line-height: 0.78;
+  margin-left: -0.5cqw;
+  color: #ffd84a;
+}
+.poster .u-firca .st i {
+  background: #f4dd9a;
+  color: #13265a;
+  border-radius: 2cqw 1.2cqw 0 0/1cqw 2.4cqw 0 0;
+}
+.u-nota h2 {
+  font-family: "T Nota";
+  font-weight: 400;
+  font-size: 6.6cqw;
+  line-height: 1;
+  text-transform: none;
+  font-style: italic;
+}
+.u-nota h2 b {
+  white-space: nowrap;
+  font-size: 13cqw;
+  line-height: 0.95;
+  font-style: normal;
+  margin-bottom: 0.6cqw;
+}
+.poster .u-nota .pod {
+  gap: 0;
+}
+.poster .u-nota .st i {
+  background: #fffdf6;
+  color: #1b1512;
+  border: 0.5cqw solid #1b1512;
+  border-bottom: 0;
+  border-radius: 0;
+  position: relative;
+}
+.poster .play {
+  position: absolute;
+  right: 4.5cqw;
+  bottom: 34.5cqw;
+  z-index: 4;
+  font: 600 14px/1 var(--font-body);
+  color: #fff;
+  background: #c8102e;
+  border: 0;
+  border-radius: 99px;
+  padding: 0 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.u-mozaik h2 {
+  font-family: "T Gaudi";
+  font-weight: 400;
+  font-size: 7cqw;
+  line-height: 1;
+  text-transform: none;
+}
+.u-mozaik h2 b {
+  font-size: 18cqw;
+  line-height: 0.9;
+}
+.u-mozaik .body,
+.u-mozaik .head {
+  text-shadow:
+    0 0 6px #0c1d49,
+    0 0 14px #0c1d49,
+    0 1px 2px #0c1d49;
+}
+.poster .u-mozaik .st i {
+  border-radius: 50% 50% 0 0/2.6cqw 2.6cqw 0 0;
+  background: #fffaf0;
+  color: #10265c;
+  padding-top: 3cqw;
+}
+.u-hali h2 {
+  font-size: 7cqw;
+  line-height: 1;
+}
+.u-hali h2 b {
+  color: transparent;
+  font: 800 34cqw/0.72 var(--font-display);
+}
+.u-hali h2 span {
+  text-align: right;
+  margin-top: -11cqw;
+}
+.u-hali .head,
+.u-hali .sub,
+.u-hali h2 span {
+  text-shadow:
+    0 0 5px #1a1216,
+    0 0 10px #1a1216;
+}
+.poster .u-hali .st i {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(0deg, #0001 0 1px, #0000 1px 3px),
+    repeating-linear-gradient(90deg, #0001 0 1px, #0000 1px 3px), #f1e3c2;
+  color: #6f1420;
+  border-top: 1.2cqw solid #cf8f2e;
+}
+.poster .u-atari .head,
+.poster .u-atari .head b,
+.poster .u-atari .head strong,
+.poster .u-atari .sub {
+  font-family: "T Piksel";
+  font-weight: 400;
+  font-size: 2.7cqw;
+  line-height: 1.7;
+  text-shadow: 2px 2px 0 #0d0221;
+}
+.poster .u-atari .head b,
+.poster .u-atari .head strong {
+  font-size: 3.5cqw;
+  color: #fff36b;
+}
+.u-atari h2 {
+  font-family: "T Piksel";
+  font-weight: 400;
+  font-size: 3.45cqw;
+  line-height: 1.3;
+  color: #19c6d1;
+}
+.u-atari h2 b {
+  font-size: 17cqw;
+  line-height: 1.05;
+  color: #fff36b;
+  text-shadow: 0.9cqw 0.9cqw 0 #ff2e88;
+}
+.poster .u-atari .pod {
+  display: block;
+  padding-bottom: 4.4cqw;
+  margin-top: 3.6cqw;
+}
+.u-atari .row {
+  display: grid;
+  grid-template-columns: 2.2em 9cqw 1fr auto;
+  gap: 2.6cqw;
+  align-items: center;
+  font: 400 4.1cqw/1 "T Piksel";
+  padding: 0.7cqw 0;
+}
+.u-atari .row .pic {
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 0;
+  border: 0.5cqw solid currentColor;
+  display: grid;
+  place-items: center;
+}
+.u-atari .r0 {
+  color: #fff36b;
+}
+.u-atari .r1 {
+  color: #19c6d1;
+}
+.u-atari .r2 {
+  color: #ff6fb0;
+}
+.u-atlas h2 {
+  font-family: "T Atlas";
+  font-weight: 400;
+  font-size: 5.4cqw;
+  line-height: 1.05;
+  position: relative;
+}
+.u-atlas h2 b {
+  font-size: 16cqw;
+  line-height: 0.95;
+}
+.u-atlas h2 em {
+  position: absolute;
+  right: 0;
+  top: -7cqw;
+  font: 700 15cqw/1.5 "T Arap";
+  color: #e0b85a;
+}
+.poster .u-atlas .st i {
+  border-radius: 14cqw 14cqw 0 0/3.4cqw 3.4cqw 0 0;
+  background: #e0b85a;
+  color: #0b1030;
+  padding: 3cqw 4cqw 0;
+}
+.poster :is(.u-firca, .u-nota, .u-mozaik, .u-hali, .u-atlas) .pre i {
+  border: 0;
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
+  color: var(--ink);
+}
+/* Same height before and after the race, so nothing above the podium moves. */
+.poster .card:not(.u-atari) .pod {
+  min-height: 35.4cqw;
+}
+.u-istanbul h2 {
+  font-family: "U Berkshire";
+  font-weight: 400;
+  text-transform: none;
+}
+.u-istanbul h2 b {
+  font-weight: 400;
+  font-size: 23.6cqw;
+  line-height: 0.86;
+  text-shadow: 0 2px 10px rgba(4, 20, 60, 0.55);
+}
+.poster .u-istanbul .sub {
+  margin-top: 0.6cqw;
+}
+.u-istanbul .sub strong {
+  display: block;
+  font: 400 6cqw/1.15 "U Berkshire";
+  color: #ffd77a;
+}
+.u-istanbul .head {
+  text-shadow: 0 1px 6px rgba(5, 10, 40, 0.6);
+}
+.u-istanbul .st svg {
+  height: 11.5cqw;
+  margin-bottom: -0.4cqw;
+}
+.poster .u-istanbul .st i {
+  background: #f6f4ec;
+  color: #0f57a8;
+  border: 0;
+  border-top: 1.6cqw solid #2ab7ae;
+  border-radius: 0;
+}
+.poster .u-istanbul .pod:has(.pre) {
+  margin-top: -10.8cqw;
+}
+.poster .u-istanbul .body {
+  max-width: 100%;
+}
+
+.poster .u-cizgi .head {
+  left: 4.4cqw;
+  top: 3.6cqw;
+  padding: 1.8cqw 2.6cqw 1.4cqw;
+  background: #fff3a6;
+  border: 2.4px solid #111;
+  font-family: "U Cizgi";
+  font-size: 4cqw;
+  line-height: 1.1;
+}
+.poster .u-cizgi .head b,
+.poster .u-cizgi .head strong {
+  font: 400 5.6cqw/1.05 "U Cizgi";
+}
+.poster .u-cizgi .head strong {
+  margin-top: 1cqw;
+  color: #e8322b;
+}
+.u-cizgi h2 {
+  font-family: "U Cizgi";
+  font-weight: 400;
+  font-size: 8.6cqw;
+  line-height: 0.9;
+  display: flex;
+  align-items: flex-end;
+  gap: 3cqw;
+}
+.u-cizgi h2 b {
+  font-size: 27cqw;
+  line-height: 0.86;
+  color: #e8322b;
+  -webkit-text-stroke: 0.7cqw #111;
+  paint-order: stroke fill;
+  text-shadow: 1.1cqw 1.1cqw 0 #111;
+}
+.poster .u-cizgi .sub {
+  font-weight: 600;
+}
+.poster .u-cizgi .st i {
+  background: #fff;
+  color: #111;
+  border: 2.6px solid #111;
+  border-bottom: 0;
+  border-radius: 0;
+  font-family: "U Cizgi";
+  font-weight: 400;
+}
+.poster .u-cizgi .st:nth-child(2) i {
+  background: #e8322b;
+  color: #fff;
+}
+.poster .u-cizgi .st .pic {
+  border-width: 2.6px;
+}
+.poster .u-cizgi .pod {
+  padding-bottom: 9px;
+}
+.poster .u-tup .head b,
+.poster .u-tup .head strong,
+.poster .u-tup .st i {
+  font-family: "U Tup";
+  font-weight: 400;
+}
+.poster .u-tup .head b,
+.poster .u-tup .head strong {
+  font-size: 5cqw;
+}
+.u-tup h2 {
+  font-family: "U Tup";
+  font-weight: 400;
+  font-size: 7cqw;
+  line-height: 1;
+  text-transform: none;
+}
+.u-tup h2 b {
+  font-size: 16.6cqw;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.poster .u-tup .st i {
+  border-radius: 0;
+  border-top: 1.6cqw solid #dc241f;
+}
+.u-sakura h2 {
+  font-family: "U Mincho";
+  font-weight: 800;
+  font-size: 7.4cqw;
+  line-height: 1;
+  text-transform: none;
+}
+.u-sakura h2 b {
+  font-weight: 800;
+  font-size: 20cqw;
+  line-height: 0.95;
+  color: #c81e4c;
+}
+.poster .u-sakura .st i {
+  border-radius: 0;
+  background: #fff5f7;
+  color: #4a1230;
+  border-top: 1.4cqw solid #f07ba3;
+}
+.poster .u-sakura .st .pic {
+  border-color: #fff;
+}
+.poster .u-kolye .head {
+  left: 22px;
+  top: 22px;
+}
+.poster .u-kolye .body,
+.poster .u-kolye .pod {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.poster .u-kolye .pod {
+  padding-bottom: 13px;
+}
+.u-kolye h2 {
+  font-family: "U Bodoni";
+  font-weight: 700;
+  font-size: 6cqw;
+  line-height: 1.1;
+  text-transform: none;
+}
+.u-kolye h2 b {
+  font-weight: 700;
+  font-size: 22cqw;
+  line-height: 0.9;
+}
+.poster .u-kolye .st i {
+  border-radius: 0;
+  background: linear-gradient(#f3dfa8, #c9a24e);
+  color: #3b0a1a;
+}
+.poster .u-kolye .st .pic {
+  border-color: #e9d8a6;
+}
+.u-akca h2 {
+  font-family: "U Lobster";
+  font-weight: 400;
+  font-size: 7cqw;
+  line-height: 1.05;
+  text-transform: none;
+}
+.u-akca h2 b {
+  font-size: 22cqw;
+  line-height: 0.95;
+  color: #ffc861;
+}
+.u-akca .head {
+  color: #1d3a66;
+}
+.u-akca .body {
+  text-shadow: 0 2px 3px #2a1204;
+}
+.poster .u-akca .st i {
+  border-radius: 0;
+  background: #f3d9ae;
+  color: #5a3118;
+  border-top: 1.4cqw solid #dd7f16;
+}
+.poster :is(.u-cizgi, .u-tup, .u-sakura, .u-kolye, .u-akca) .pre i {
+  opacity: 0.55;
+}
+.u-tup h2 svg {
+  display: block;
+  width: 100%;
+}
+.poster .u-tup .sub {
+  margin-top: 0.4cqw;
+}
+.poster .u-tup .pod {
+  margin-top: 1cqw;
+}
+
+.u-ejder h2 {
+  font-family: "U Cin";
+  font-weight: 400;
+  font-size: 7cqw;
+  line-height: 1.05;
+  text-transform: none;
+}
+.u-ejder h2 b {
+  font-weight: 400;
+  font-size: 19cqw;
+  line-height: 0.95;
+}
+.poster .u-ejder .st i {
+  border-radius: 0;
+  background: linear-gradient(#ffe3a0, #e2a93a);
+  color: #8e0a16;
+}
+.poster .u-ejder .st .pic {
+  border-color: #ffd34d;
+}
+.u-tas h2 {
+  font-family: "U Tas";
+  font-weight: 400;
+  font-size: 5.4cqw;
+  line-height: 1.15;
+}
+.u-tas h2 b {
+  font-weight: 400;
+  font-size: 17cqw;
+  line-height: 0.95;
+}
+.poster .u-tas .st i {
+  border-radius: 0;
+  background: #c9a679;
+  color: #4a1030;
+  border-top: 1.6cqw solid #1fb5a7;
+}
+.u-tas .head {
+  text-shadow: 0 1px 5px rgba(80, 10, 50, 0.8);
+}
+.poster :is(.u-ejder, .u-tas) .pre i {
+  opacity: 0.55;
+}
+
+.u-kanguru h2 {
+  font-family: "U Tup";
+  font-weight: 400;
+  font-size: 6.6cqw;
+  line-height: 1.05;
+  text-transform: none;
+}
+.u-kanguru h2 b {
+  font-weight: 400;
+  font-size: 18cqw;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #ffc20e;
+}
+.poster .u-kanguru .st i {
+  border-radius: 0;
+  background: #ffc20e;
+  color: #111;
+  box-shadow:
+    inset 0 0 0 0.5cqw #ffc20e,
+    inset 0 0 0 1cqw #111;
+}
+.poster .u-kanguru .st .pic {
+  border-color: #ffc20e;
+}
+.u-kup h2 {
+  font-family: "U Kup";
+  font-weight: 400;
+  font-size: 5.4cqw;
+  line-height: 1.2;
+}
+.u-kup h2 b {
+  font-weight: 400;
+  font-size: 9.9cqw;
+  line-height: 1.05;
+  letter-spacing: -0.07em;
+}
+.poster .u-kup .st i {
+  border-radius: 1.6cqw 1.6cqw 0 0;
+  border: 1cqw solid #0b0c12;
+  border-bottom: 0;
+  background: #1f63d6;
+  color: #fff;
+}
+.poster .u-kup .st:nth-child(2) i {
+  background: #ffd21f;
+  color: #111;
+}
+.poster .u-kup .st:nth-child(3) i {
+  background: #e8332c;
+}
+.u-yelpaze h2 {
+  font-family: "U Yelpaze";
+  font-weight: 400;
+  font-size: 7cqw;
+  line-height: 1.05;
+  text-transform: none;
+}
+.u-yelpaze h2 b {
+  font-weight: 400;
+  font-size: 27cqw;
+  line-height: 0.92;
+  color: #ffd76a;
+}
+.u-yelpaze .head {
+  color: #4a0c12;
+}
+.poster .u-yelpaze .st i {
+  border-radius: 0;
+  background: #ffd76a;
+  color: #7c0f22;
+  border-top: 1.4cqw solid #12060a;
+}
+.poster .u-yelpaze .st .pic {
+  border-color: #ffd76a;
+}
+.u-batik h2 {
+  font-family: "U Batik";
+  font-weight: 400;
+  font-size: 6.4cqw;
+  line-height: 1.1;
+  text-transform: none;
+}
+.u-batik h2 b {
+  font-weight: 400;
+  font-size: 20cqw;
+  line-height: 1.06;
+  color: #f7b52c;
+}
+.poster .u-batik .st i {
+  border-radius: 0;
+  background: #12a08f;
+  color: #fff6e2;
+  border-top: 1.4cqw dotted #fff1d6;
+}
+.poster .u-batik .st .pic {
+  border-color: #fff1d6;
+}
+.poster :is(.u-kanguru, .u-kup, .u-yelpaze, .u-batik) .pre i {
+  opacity: 0.55;
+}
+
+.u-brezilya .head {
+  color: #fff;
+}
+.u-brezilya .sub {
+  color: #fff;
+}
+.u-brezilya h2 {
+  font-family: "U Yaris";
+  font-weight: 400;
+  font-size: 6.6cqw;
+  line-height: 1.1;
+  text-transform: none;
+  color: #fff;
+}
+.u-brezilya h2 b {
+  font-weight: 400;
+  font-size: 18.4cqw;
+  line-height: 0.98;
+  color: #ffdf00;
+}
+.poster .u-brezilya .st i {
+  border-radius: 0;
+  background: #ffdf00;
+  color: #052a1a;
+  border-top: 1.4cqw solid #009b3a;
+}
+.poster .u-brezilya .st .pic {
+  border-color: #ffdf00;
+}
+.u-slot h2 {
+  height: 26cqw;
+  overflow: hidden;
+  color: transparent;
+}
+.poster .u-slot .st i {
+  background: linear-gradient(#ffe79a, #d98d17);
+  color: #5a0a22;
+  border-radius: 0;
+}
+.u-final .head {
+  color: #fff;
+}
+.u-final .sub {
+  color: #fff;
+}
+.u-final h2 {
+  font-family: "U Kufi";
+  font-weight: 700;
+  font-size: 5.8cqw;
+  line-height: 1.15;
+  text-transform: none;
+  color: #fff;
+}
+.u-final h2 b {
+  font-weight: 700;
+  font-size: 17cqw;
+  line-height: 1;
+  color: #f3d487;
+}
+.poster .u-final .st i {
+  border-radius: 0;
+  background: linear-gradient(#f8e3a4, #c99a3c);
+  color: #1a1230;
+}
+.poster .u-final .st .pic {
+  border-color: #f3d487;
+}
+.u-aslan h2 {
+  font-family: "U Isik";
+  font-weight: 400;
+  font-size: 5.4cqw;
+  line-height: 1.15;
+  text-transform: none;
+}
+.u-aslan h2 b {
+  font-weight: 400;
+  font-size: 15.8cqw;
+  line-height: 1.02;
+  color: #ffd166;
+}
+.poster .u-aslan .st i {
+  border-radius: 0;
+  background: #fff3dc;
+  color: #0a3d49;
+  border-top: 1.6cqw solid #e0527f;
+}
+.poster .u-aslan .st .pic {
+  border-color: #fff3dc;
+}
+.u-gitar .head {
+  color: #fff;
+}
+.u-gitar h2 {
+  font-family: "U Rye";
+  font-weight: 400;
+  font-size: 6.2cqw;
+  line-height: 1.1;
+  text-transform: none;
+}
+.u-gitar h2 b {
+  font-weight: 400;
+  font-size: 22cqw;
+  line-height: 0.95;
+  color: #b5341f;
+}
+.poster .u-gitar .st i {
+  border-radius: 0;
+  background: #3a1430;
+  color: #f3dfb4;
+  border-top: 1.4cqw solid #ffd24a;
+}
+.poster .u-gitar .st .pic {
+  border-color: #3a1430;
+}
+.u-tifosi h2 {
+  font-family: "T Monza";
+  font-weight: 400;
+  font-size: 6.4cqw;
+  line-height: 1.05;
+}
+.u-tifosi h2 b {
+  font-weight: 400;
+  font-size: 27cqw;
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+}
+.poster .u-tifosi .st i {
+  border-radius: 0;
+  background: #fff6e4;
+  color: #c4101f;
+  border-top: 1.4cqw solid #ffd21f;
+}
+.poster :is(.u-brezilya, .u-slot, .u-final, .u-aslan, .u-gitar, .u-tifosi) .pre i {
+  opacity: 0.55;
+}
+
+/* Themed titles: the official name in full, with the place name leading. */
+.poster h2 span {
+  display: block;
+}
+.t-cin h2 {
+  font-family: "T Cin";
+  font-weight: 400;
+  font-size: 7.07cqw;
+  line-height: 0.95;
+}
+.t-cin h2 b {
+  display: block;
+  font-weight: 400;
+  font-size: 17.17cqw;
+  line-height: 0.8;
+  margin-bottom: 6px;
+}
+.t-cin .st i {
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% 100%, 0 100%);
+  padding-top: 3cqw;
+  border-radius: 0;
+}
+.t-japonya h2 {
+  font-family: "T Japonya";
+  font-weight: 400;
+  font-size: 5.3cqw;
+  line-height: 1;
+}
+.t-japonya h2 b {
+  display: block;
+  font-weight: 400;
+  font-size: 12.63cqw;
+  line-height: 1;
+}
+.t-japonya .st i {
+  border-radius: 0;
+}
+.t-monza h2 {
+  font-family: "T Monza";
+  font-weight: 400;
+  font-size: 6.06cqw;
+  line-height: 0.95;
+}
+.t-monza h2 b {
+  display: block;
+  font-weight: 400;
+  font-size: 24.75cqw;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  margin-left: -4px;
+}
+.poster .t-monza .st i {
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  padding-left: 3.8cqw;
+}
+.t-vegas h2 {
+  font-family: "T Tabela";
+  font-weight: 400;
+  font-size: 5.05cqw;
+  line-height: 1;
+  color: #ffd257;
+  text-align: center;
+}
+.t-vegas h2 b {
+  display: block;
+  font: 400 18.69cqw/0.95 "T Neon";
+  text-transform: none;
+  color: #fff;
+  text-shadow:
+    0 0 4px #ff5aa8,
+    0 0 14px #ff2e88,
+    0 0 34px #ff2e88;
+  margin-bottom: 4px;
+}
+.poster .t-vegas .sub {
+  text-align: center;
+  margin-top: 6cqw;
+}
+.poster .t-vegas .st i {
+  border-radius: 7px 7px 0 0;
+  color: #17101f;
+}
+.poster .t-vegas .st svg {
+  width: 3.8cqw;
+  height: 3.8cqw;
+  margin-left: 3px;
+  vertical-align: -1px;
+}
+.t-meksika h2 {
+  font-family: "T Meksika";
+  font-weight: 400;
+  font-size: 6.82cqw;
+  line-height: 0.95;
+}
+.t-meksika h2 b {
+  display: block;
+  font-weight: 400;
+  font-size: 14.65cqw;
+  line-height: 0.86;
+}
+.poster .t-meksika .st i {
+  border-radius: 0;
+  --r: 7px;
+  -webkit-mask:
+    radial-gradient(circle at 50% 7px, #000 6.6px, #0000 7px) 0 0/14px 14px repeat-x,
+    linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 50% 7px, #000 6.6px, #0000 7px) 0 0/14px 14px repeat-x,
+    linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat;
+  padding-top: 2.8cqw;
+}
+.t-monako h2 {
+  font-family: "T Monako";
+  font-weight: 400;
+  font-size: 6.82cqw;
+  line-height: 1;
+  text-transform: none;
+}
+.t-monako h2 b {
+  display: block;
+  font-weight: 400;
+  font-size: 20.2cqw;
+  line-height: 0.9;
+  margin-left: -3px;
+}
+.poster .t-monako .st i {
+  border-radius: 0;
+  box-shadow:
+    inset 0 4px 0 #1a1013,
+    inset 0 6px 0 #d9a441;
+}
+/* Before the race: cut shapes cannot carry an outline, so the empty steps are tinted instead. */
+.poster :is(.t-cin, .t-monza, .t-meksika, .t-vegas) .pre i {
+  border: 0;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  color: var(--ink);
+}

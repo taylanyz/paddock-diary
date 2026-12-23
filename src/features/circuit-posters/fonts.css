@@ -1,0 +1,176 @@
+/* Display faces of the poster themes, from @fontsource packages (SIL Open Font License). */
+@font-face {
+  font-family: "T Cin";
+  font-display: swap;
+  src: url("./fonts/t-cin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Japonya";
+  font-display: swap;
+  src: url("./fonts/t-japonya.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Monza";
+  font-display: swap;
+  src: url("./fonts/t-monza.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Neon";
+  font-display: swap;
+  src: url("./fonts/t-neon.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Tabela";
+  font-display: swap;
+  src: url("./fonts/t-tabela.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Meksika";
+  font-display: swap;
+  src: url("./fonts/t-meksika.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Monako";
+  font-display: swap;
+  src: url("./fonts/t-monako.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Firca";
+  font-display: swap;
+  src: url("./fonts/t-firca.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Nota";
+  font-display: swap;
+  src: url("./fonts/t-nota.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Piksel";
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  font-display: swap;
+  src: url("./fonts/t-piksel.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Piksel";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/t-piksel-2.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Arap";
+  font-display: swap;
+  src: url("./fonts/t-arap.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Atlas";
+  font-display: swap;
+  src: url("./fonts/t-atlas.woff2") format("woff2");
+}
+@font-face {
+  font-family: "T Gaudi";
+  font-display: swap;
+  src: url("./fonts/t-gaudi.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Tup";
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  font-display: swap;
+  src: url("./fonts/u-tup.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Tup";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/u-tup-2.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Cizgi";
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+  font-display: swap;
+  src: url("./fonts/u-cizgi.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Cizgi";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/u-cizgi-2.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Lobster";
+  font-display: swap;
+  src: url("./fonts/u-lobster.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Tas";
+  font-display: swap;
+  src: url("./fonts/u-tas.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Kup";
+  font-display: swap;
+  src: url("./fonts/u-kup.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Yelpaze";
+  font-display: swap;
+  src: url("./fonts/u-yelpaze.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Batik";
+  font-display: swap;
+  src: url("./fonts/u-batik.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Rye";
+  font-display: swap;
+  src: url("./fonts/u-rye.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Cin";
+  font-display: swap;
+  src: url("./fonts/u-cin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Mincho";
+  font-display: swap;
+  src: url("./fonts/u-mincho.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Bodoni";
+  font-display: swap;
+  src: url("./fonts/u-bodoni.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Kufi";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/u-kufi.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Kufi";
+  unicode-range: U+0600-06FF;
+  font-display: swap;
+  src: url("./fonts/u-kufi-2.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Isik";
+  font-display: swap;
+  src: url("./fonts/u-isik.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Yaris";
+  font-display: swap;
+  src: url("./fonts/u-yaris.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Berkshire";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/u-berkshire.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Berkshire";
+  unicode-range: U+0100-0130, U+0132-024F;
+  font-display: swap;
+  src: url("./fonts/u-berkshire-2.woff2") format("woff2");
+}

@@ -29,6 +29,12 @@ export interface CornerInfo {
   corners: TrackCorner[];
 }
 
+/**
+ * Rotations MultiViewer gets wrong, by our circuit id. It has no 2026 map of
+ * Madring (it answers 0); 270 comes from comparing with the official track map.
+ */
+export const ROTATION_OVERRIDES: Readonly<Record<string, number>> = { madring: 270 };
+
 export function parseMultiviewer(data: MvCircuit): CornerInfo {
   return {
     rotation: Number(data.rotation ?? 0) || 0,

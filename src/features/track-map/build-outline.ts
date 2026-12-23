@@ -8,7 +8,7 @@
  */
 import { db } from "@/lib/db";
 import { fetchJson } from "@/server/ingest/http";
-import { fetchCornerInfo } from "./corners";
+import { fetchCornerInfo, ROTATION_OVERRIDES } from "./corners";
 import {
   cleanSamples,
   pickCleanLap,
@@ -97,12 +97,13 @@ export async function buildOutline(opts: BuildOptions): Promise<TrackOutline> {
   log(`${raw.length} raw points → ${points.length} after simplification`);
 
   const info = await fetchCornerInfo(session.circuit_key, session.year);
-  log(info ? `${info.corners.length} corners, rotation ${info.rotation}°` : "Corner info unavailable; drawing without corner numbers");
+  const rotation = ROTATION_OVERRIDES[opts.circuitId] ?? info?.rotation ?? 0;
+  log(info ? `${info.corners.length} corners, rotation ${rotation}°` : "Corner info unavailable; drawing without corner numbers");
 
   const outline: TrackOutline = {
     version: 1,
     points,
-    rotation: info?.rotation ?? 0,
+    rotation,
     corners: info?.corners ?? [],
     source: {
       sessionKey: session.session_key,
