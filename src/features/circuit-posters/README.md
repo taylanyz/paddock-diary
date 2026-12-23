@@ -6,6 +6,7 @@ Sezon takvimindeki kartlar. Temayı sezon belirler: 2026 ve öncesi **sade** (`a
 |---|---|
 | `art/engine.ts` | Kabartma pist, start anının gerçek gökyüzü, renk yardımcıları |
 | `art/kit.js` | Varsayılan temaların ortak çizim araçları (396 genişlikte kart) |
+| `art/shapes.js` | Küçük şekiller: daire, çizgi, yol, inci dizmek için `walk` |
 | `art/wild/<circuitId>.js` | Pist başına bir çizim, `index.js` içinde listelenir |
 | `art/palette.ts` | Ülke renkleri ve bayrak kodu; bayraklar `public/posters/flags` |
 | `components/Poster.tsx` | Kartın metni, podyumu ve tuvali |
@@ -20,6 +21,6 @@ Sezon takvimindeki kartlar. Temayı sezon belirler: 2026 ve öncesi **sade** (`a
 
 Resmi yarış afişi ve takım logosu kullanılmaz. Yazı tipleri @fontsource (OFL), bayrak parçaları flag-icons (MIT), hayvan ve iskambil figürleri Fluent Emoji High Contrast (MIT); kalan çizimler kendimizin.
 
-2027 takviminde henüz özel teması olmayanlar: Bahreyn, Cidde, Portimão.
+2027 takviminde henüz özel teması olmayan: Portimão.
 
 Site herkese açılırsa hak açısından bakılacaklar: Maranello levhası ve kırmızı araba, Singapur aslanı, 1991 göndermesi, metro haritası.

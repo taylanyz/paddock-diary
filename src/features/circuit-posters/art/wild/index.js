@@ -22,6 +22,8 @@ import yas_marina from "./yas_marina";
 import marina_bay from "./marina_bay";
 import americas from "./americas";
 import monza from "./monza";
+import bahrain from "./bahrain";
+import jeddah from "./jeddah";
 
 /** The default look: on every card the track itself turns into something from the place. */
 export const WILD = {
@@ -49,4 +51,6 @@ export const WILD = {
   marina_bay,
   americas,
   monza,
+  bahrain,
+  jeddah,
 };

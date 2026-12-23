@@ -174,3 +174,15 @@
   font-display: swap;
   src: url("./fonts/u-berkshire-2.woff2") format("woff2");
 }
+@font-face {
+  font-family: "U Muhur";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/u-muhur.woff2") format("woff2");
+}
+@font-face {
+  font-family: "U Asir";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/u-asir.woff2") format("woff2");
+}

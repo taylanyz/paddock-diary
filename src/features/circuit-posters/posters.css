@@ -989,3 +989,63 @@
   background: color-mix(in srgb, var(--ink) 24%, transparent);
   color: var(--ink);
 }
+:is(.u-muhur, .u-asir) h2 {
+  text-transform: none;
+  font-weight: 400;
+}
+:is(.u-muhur, .u-asir) h2 b {
+  display: block;
+  font-weight: 400;
+  white-space: nowrap;
+}
+:is(.u-muhur, .u-asir) h2 small {
+  display: block;
+  line-height: 1.1;
+}
+.u-muhur h2 {
+  font-family: "U Muhur";
+}
+.u-muhur h2 b {
+  font-size: 17.4cqw;
+  line-height: 0.95;
+}
+.u-muhur h2 small {
+  font-size: 4.9cqw;
+  margin-top: 1cqw;
+}
+.poster .u-muhur .st i {
+  background: #e7d9bd;
+  color: #5c2a17;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0.8cqw 0 #fff6e2;
+}
+.u-asir h2 {
+  font-family: "U Asir";
+}
+.u-asir h2 b {
+  font-size: 18.4cqw;
+  line-height: 0.9;
+  color: #b3241d;
+}
+.u-asir h2 small {
+  font-size: 5.2cqw;
+}
+/* A painted zigzag along the top of each step. */
+.poster .u-asir .st i {
+  background:
+    conic-gradient(from 135deg at 50% 0, #e3ad1e 90deg, #0000 0) 0 0/4.8cqw 2.4cqw repeat-x,
+    linear-gradient(#b3241d 0 2.4cqw, #1c1715 2.4cqw 3cqw, #2f6b2c 3cqw);
+  color: #fff6e6;
+  border: 0;
+  border-radius: 0;
+  padding-top: 3.2cqw;
+  outline: 0.4cqw solid #1c1715;
+  outline-offset: -0.2cqw;
+}
+/* On narrow cards the last line gives way, so the title stays clear of the drawing. */
+.poster :is(.u-muhur, .u-asir) .sub {
+  font-size: max(12px, 3.54cqw);
+  line-height: 1.2;
+  margin-top: 1cqw;
+}

@@ -123,7 +123,8 @@ Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅
 
 ### Sezon takvimi afişleri
 - ✅ (23 Aralık 2026) **Temayı sezon belirler:** 2026 sade kartlarla, 2027 ve sonrası varsayılan (uçuk) kartlarla. 2027 takvimi veritabanına yazılmaz, OpenF1'den okunur; içe aktarılınca kartlar yarış haftasına bağlanır. Ayrıntı: `src/features/circuit-posters/README.md`.
-- [ ] Bahreyn, Cidde ve Portimão için özel tema (şimdilik temel afiş).
+- ✅ Bahreyn (Dilmun mührü) ve Cidde (Asir duvarı) özel temaları.
+- [ ] Portimão için özel tema: mavi çini ya da deniz mağarası, kullanıcı seçecek (şimdilik temel afiş).
 
 ### Canlı veri (beklemede, 23 Aralık 2026)
 - **Beklemede:** kullanıcı uygulamayı ileride internete açabilir. F1 canlı akışı (FastF1) resmi değil ve herkese açık sitede kullanımı riskli; o karar verilene kadar başlanmayacak. Fikir iptal değil.
