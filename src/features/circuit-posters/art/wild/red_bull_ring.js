@@ -1,7 +1,7 @@
 import { sunDisc, sunAt } from "../engine";
 import { TAU, rnd, even } from "../kit";
 import FIG from "../figures.json";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 const CLEF = { d: FIG.clef.d, u: FIG.clef.u };
 

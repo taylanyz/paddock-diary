@@ -1,4 +1,5 @@
 import { TAU, rnd, kit, paint, rope, lin, rad, fig, outward } from "../kit";
+import { lower } from "../lower/index";
 
 /* Sharpest places on the track, well apart. */
 const peaks = (E, min, gap) => {
@@ -157,6 +158,7 @@ const theme = {
       fig(g, "maple-leaf", x + 2, y + 4, s, "rgba(70,100,145,.35)", r + d);
       fig(g, "maple-leaf", x, y, s, col, r + d);
     }
+    lower(o, "villeneuve");
   },
 };
 export default theme;

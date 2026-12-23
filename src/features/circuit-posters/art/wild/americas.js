@@ -1,5 +1,5 @@
 import { TAU, rnd, kit, paint, trace, lin, rad } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Austin: live music capital. The lap is a guitar cable over the bat bridge. */
 const theme = {

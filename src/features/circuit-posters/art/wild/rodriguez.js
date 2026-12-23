@@ -1,5 +1,5 @@
 import { TAU, rnd, layer, kit, paint, rope, rad } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Mexico City: carved stone rings grinding against each other around a turquoise track. */
 const theme = {

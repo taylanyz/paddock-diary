@@ -1,4 +1,5 @@
 import { TAU, rnd, even, kit, paint, rope, rad } from "../kit";
+import { lower } from "../lower/index";
 
 /* Monaco: the track as a diamond necklace in its velvet case. */
 const theme = {
@@ -135,6 +136,7 @@ const theme = {
     g.strokeRect(9, 9, 378, h - 18);
     g.lineWidth = 0.8;
     g.strokeRect(13.5, 13.5, 369, h - 27);
+    lower(o, "monaco");
   },
 };
 export default theme;

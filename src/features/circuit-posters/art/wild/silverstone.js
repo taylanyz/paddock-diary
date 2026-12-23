@@ -1,5 +1,5 @@
 import { TAU, kit } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Silverstone: a city underground map; the stations are the real corner names. */
 const theme = {

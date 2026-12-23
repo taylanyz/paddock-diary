@@ -1,5 +1,5 @@
 import { TAU, kit, paint, rope, rad } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Madrid: painted on a folding fan; the lap folds with the pleats. */
 const theme = {

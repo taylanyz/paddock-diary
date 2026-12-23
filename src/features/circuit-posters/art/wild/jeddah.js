@@ -1,5 +1,6 @@
 import { TAU, rnd, kit, paint, rope, lin, near, trace } from "../kit";
 import { circ, ell, poly, line, path } from "../shapes";
+import { lower } from "../lower/index";
 
 /* Jeddah: painted on an Asir wall (al-Qatt), with its stepped diamonds, pattern squares and star. */
 const theme = {
@@ -610,6 +611,7 @@ const theme = {
       ]);
       q.fillRect(0, 0, 396, h);
     });
+    lower(o, "jeddah");
   },
 };
 export default theme;

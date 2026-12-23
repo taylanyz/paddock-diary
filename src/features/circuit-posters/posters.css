@@ -345,7 +345,7 @@
   color: #0b1030;
   padding: 3cqw 4cqw 0;
 }
-.poster :is(.u-firca, .u-mozaik, .u-hali) .pre i {
+.poster :is(.u-firca, .u-mozaik) .pre i {
   border: 0;
   background: color-mix(in srgb, var(--ink) 26%, transparent);
   color: var(--ink);
@@ -558,9 +558,6 @@
   color: #5a3118;
   border-top: 1.4cqw solid #dd7f16;
 }
-.poster :is(.u-kolye, .u-akca) .pre i {
-  opacity: 0.55;
-}
 .u-tup h2 svg {
   display: block;
   width: 100%;
@@ -611,9 +608,6 @@
 }
 .u-tas .head {
   text-shadow: 0 1px 5px rgba(80, 10, 50, 0.8);
-}
-.poster .u-ejder .pre i {
-  opacity: 0.55;
 }
 
 .u-kanguru h2 {
@@ -714,7 +708,7 @@
 .poster .u-batik .st .pic {
   border-color: #fff1d6;
 }
-.poster :is(.u-kanguru, .u-batik) .pre i {
+.poster .u-batik .pre i {
   opacity: 0.55;
 }
 
@@ -878,9 +872,6 @@
   background: #fff6e4;
   color: #c4101f;
   border-top: 1.4cqw solid #ffd21f;
-}
-.poster :is(.u-final, .u-aslan) .pre i {
-  opacity: 0.55;
 }
 
 /* Themed titles: the official name in full, with the place name leading. */

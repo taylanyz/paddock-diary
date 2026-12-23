@@ -1,6 +1,6 @@
 import { rgb, mix, css } from "../engine";
 import { TAU, rnd, kit, rope, lin, rad, fig, smooth } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Las Vegas: slot machine on the Strip, among chips and dice. */
 const theme = {

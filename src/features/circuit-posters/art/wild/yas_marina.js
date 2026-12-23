@@ -1,5 +1,6 @@
 import { mix, css, stars } from "../engine";
 import { TAU, rnd, kit, rope, lin, rad } from "../kit";
+import { lower } from "../lower/index";
 
 /* Abu Dhabi: the season's last night. Fireworks write the lap above the marina. */
 const theme = {
@@ -209,6 +210,7 @@ const theme = {
     g.font = '700 34px "U Kufi"';
     g.textAlign = "right";
     g.fillText("أبوظبي", 378, h * 0.755);
+    lower(o, "yas_marina");
   },
 };
 export default theme;

@@ -1,5 +1,6 @@
 import { rgb, pic } from "../engine";
 import { TAU, rnd, layer, even } from "../kit";
+import { lower } from "../lower/index";
 
 /* Miami: an arcade cabinet; everything is drawn on 144 pixels and forced to a 16-colour palette. */
 const theme = {
@@ -176,6 +177,7 @@ const theme = {
     V.addColorStop(1, "rgba(0,0,0,.5)");
     g.fillStyle = V;
     g.fillRect(0, 0, W, H);
+    lower(o, "miami");
   },
 };
 export default theme;

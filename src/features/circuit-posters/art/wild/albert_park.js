@@ -1,4 +1,5 @@
 import { TAU, rnd, kit, paint, rope, lin, fig } from "../kit";
+import { lower } from "../lower/index";
 
 /* Melbourne: a warning sign in the red centre; the kangaroo laps it. */
 const theme = {
@@ -141,6 +142,7 @@ const theme = {
     g.font = '400 16px "U Tup"';
     g.textAlign = "center";
     g.fillText("58 LAPS", cx, h * 0.5 + 19);
+    lower(o, "albert_park");
   },
 };
 export default theme;

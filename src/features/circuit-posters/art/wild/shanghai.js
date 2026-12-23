@@ -1,4 +1,5 @@
 import { TAU, kit, paint, rad, fig } from "../kit";
+import { lower } from "../lower/index";
 
 /* Shanghai: the lap is a dragon chasing its pearl. */
 const theme = {
@@ -281,6 +282,7 @@ const theme = {
     g.fill();
     fig(g, "shang", 353, h * 0.6 + 23, 36, "#b3121d");
     fig(g, "hai", 353, h * 0.6 + 60, 36, "#b3121d");
+    lower(o, "shanghai");
   },
 };
 export default theme;

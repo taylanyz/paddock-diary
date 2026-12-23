@@ -1,6 +1,6 @@
 import { sunDisc } from "../engine";
 import { TAU, rnd, kit, rope } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Spa: a comic page; the sun shines in one panel while it pours in the next. */
 const theme = {

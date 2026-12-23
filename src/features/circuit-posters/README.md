@@ -1,7 +1,6 @@
 # Pist afişleri
 
 Sezon takvimindeki kartlar. Temayı sezon belirler: 2026 ve öncesi **sade** (`art/plain.js`), 2027 ve sonrası **varsayılan** (`art/wild/`, pistin kendisi başka bir şeye dönüşür). Bir pistin o sezona ait teması yoksa temel afiş çizilir.
-`art/lower.js`: on bir afişin (Suzuka, Silverstone, Spielberg, Spa, Hungaroring, Monza, Madrid, Austin, Mexico City, Las Vegas, Lusail) başlığın altındaki sahnesi. Podyum dolunca tekil figürler kalkar, fotoğraflara yer açılır.
 
 | Nerede | Ne |
 |---|---|
@@ -9,6 +8,7 @@ Sezon takvimindeki kartlar. Temayı sezon belirler: 2026 ve öncesi **sade** (`a
 | `art/kit.js` | Varsayılan temaların ortak çizim araçları (396 genişlikte kart) |
 | `art/shapes.js` | Küçük şekiller: daire, çizgi, yol, inci dizmek için `walk` |
 | `art/wild/<circuitId>.js` | Pist başına bir çizim, `index.js` içinde listelenir |
+| `art/lower/<circuitId>.js` | 21 afişte başlığın altındaki sahne. `done` (podyum dolu) olunca öndeki figürler kalkar, fotoğraflara yer açılır. İstanbul, Portimão ve Interlagos alt kısmını kendi dosyasında çizer |
 | `art/palette.ts` | Ülke renkleri ve bayrak kodu; bayraklar `public/posters/flags` |
 | `components/Poster.tsx` | Kartın metni, podyumu ve tuvali |
 | `server.ts` | İçe aktarılmış sezon veritabanından, duyurulmuş sezon OpenF1'den |

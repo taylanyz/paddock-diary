@@ -1,4 +1,5 @@
 import { TAU, rnd, kit, paint, trace, lin } from "../kit";
+import { lower } from "../lower/index";
 
 /* Singapore: the lion of the bay spouts the lap over the shophouses. */
 const theme = {
@@ -314,6 +315,7 @@ const theme = {
       g.fill();
     }
     g.fillStyle = "rgba(255,255,255,.0)";
+    lower(o, "marina_bay");
   },
 };
 export default theme;

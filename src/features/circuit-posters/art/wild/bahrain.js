@@ -1,5 +1,6 @@
 import { TAU, rnd, kit, layer, paint, rope, lin, rad } from "../kit";
 import { circ, ell, poly, line, path, at } from "../shapes";
+import { lower } from "../lower/index";
 
 /* Bahrain: the lap cut into a round Dilmun stamp seal, some 4000 years old. The figures are a mask, the light moves over it. */
 const theme = {
@@ -622,6 +623,7 @@ const theme = {
       poly(g, p, "#8f4729");
       line(g, p.slice(9), 1.3, "#f3e6ca");
     }
+    lower(o, "bahrain");
   },
 };
 export default theme;

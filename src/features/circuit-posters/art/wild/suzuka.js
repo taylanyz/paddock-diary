@@ -1,5 +1,5 @@
 import { TAU, rnd, kit, paint, rope, lin, rad, fig, outward } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Suzuka: the track is a cherry branch in full bloom, over water. */
 const theme = {

@@ -1,5 +1,5 @@
 import { TAU, rnd, even, near } from "../kit";
-import { lower } from "../lower";
+import { lower } from "../lower/index";
 
 /* Lusail: an atlas of the real sky above the track at the start; the track is the constellation in the middle. */
 const theme = {

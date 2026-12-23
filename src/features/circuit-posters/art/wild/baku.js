@@ -1,5 +1,6 @@
 import { rgb, css, sunAt } from "../engine";
 import { rnd, layer, even } from "../kit";
+import woven from "../lower/baku";
 
 /* Baku: a knotted carpet; the track is woven in as its medallion. */
 const theme = {
@@ -16,7 +17,8 @@ const theme = {
       N = 132,
       cs = W / N,
       M = Math.ceil(H / cs);
-    const L = layer(o, "h", Math.round(W * d), Math.round(H * d), (q) => {
+    const done = c.top.length === 3;
+    const L = layer(o, done ? "h-podyum" : "h", Math.round(W * d), Math.round(H * d), (q) => {
       const R = "#8e1b2a",
         D = "#1b2347",
         C = "#eedfb9",
@@ -160,6 +162,10 @@ const theme = {
           q.fillStyle = "rgba(255,255,255,.09)";
           q.fillRect(i * cs, j * cs, cs * 0.5, cs * 0.4);
         }
+      q.save();
+      q.scale(W / 396, W / 396);
+      woven(q, done);
+      q.restore();
     });
     if (!t) {
       g.drawImage(L, 0, 0, W, H);
