@@ -1,0 +1,69 @@
+<!-- title: Pit duvarı -->
+<!-- fonts: Chakra Petch, Saira Stencil One, Caveat -->
+<style>
+body{background:#20303a;color:#e9f3f1;font-family:"Chakra Petch",sans-serif;font-weight:500;overflow-x:hidden}
+.sahne{position:relative;min-width:1180px;overflow:hidden}
+.arka{position:absolute;inset:0 0 auto;width:100%;height:980px}
+.tente{position:relative;z-index:3;height:92px;background:repeating-linear-gradient(90deg,#f25c2a 0 72px,#fbf3e2 72px 144px);box-shadow:0 14px 30px #0b1a2288;-webkit-mask:linear-gradient(#000 0 0) top/100% 74px no-repeat,radial-gradient(circle at 36px 0,#000 35px,#0000 36px) 0 73px/72px 36px repeat-x;mask:linear-gradient(#000 0 0) top/100% 74px no-repeat,radial-gradient(circle at 36px 0,#000 35px,#0000 36px) 0 73px/72px 36px repeat-x}
+.levha{position:absolute;z-index:5;top:16px;left:0;right:0;width:1360px;max-width:96%;margin:auto;display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 8px 0 24px;background:#14232b;border-radius:6px;box-shadow:0 0 0 3px #2d434e,0 8px 18px #0007}
+.levha b{font:400 28px "Saira Stencil One";letter-spacing:.02em}
+.levha nav{display:flex;gap:6px}.levha a,.levha button{padding:9px 18px;border-radius:4px;font-size:16px}.levha a:hover{background:#2d434e}.levha button{background:#f25c2a;color:#1b0d06;font-weight:700}
+.duvar{position:relative;z-index:2;width:1360px;max-width:96%;margin:20px auto 0;display:grid;grid-template-columns:330px 1fr 350px;gap:22px;padding-bottom:26px}
+.duvar::before,.duvar::after{content:"";position:absolute;z-index:-1;top:-90px;bottom:0;width:18px;background:linear-gradient(90deg,#64808d,#a9c0c9 40%,#4a636f);left:23%}.duvar::after{left:auto;right:24.6%}
+.ekran{position:relative;border:12px solid #1c272d;border-bottom-width:26px;border-radius:10px;background:#0c2a30;box-shadow:inset 0 0 0 2px #000,0 18px 34px #0009;overflow:hidden;min-width:0}
+.ekran::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#fff1 0 26%,#fff0 26.3%),repeating-linear-gradient(#0000 0 2px,#0002 2px 3px)}
+.et{display:flex;justify-content:space-between;align-items:center;background:#14454b;padding:8px 14px;font-weight:700;font-size:16px}.et span{font-weight:500;color:#9fd1cb;font-size:14px}
+.kule li{display:grid;grid-template-columns:30px 6px 1fr auto;gap:10px;align-items:center;padding:0 14px;height:44px;border-top:1px solid #1c474c;font-size:19px}
+.kule i{width:6px;height:28px;border-radius:2px}.kule b{font-weight:700}.kule small{display:block;font-size:12.5px;color:#8fbab6;line-height:1.1}.kule em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#ffd84d}.kule li:first-child em{color:#dd8cff}
+.ana{display:grid;grid-template-columns:auto 1fr}.ana .p{width:350px}.ana .bilgi{padding:22px 26px 16px;display:flex;flex-direction:column;min-width:0}
+.bilgi h1{font:400 44px/1 "Saira Stencil One";margin:4px 0 8px;overflow-wrap:break-word}.bilgi p{color:#a8d2cd;font-size:16px}
+.sayac{margin:auto 0;padding:14px 0}.sayac strong{display:block;font-size:118px;line-height:.86;font-weight:700;color:#6dff9c;text-shadow:0 0 26px #27d86a66;font-variant-numeric:tabular-nums}.sayac span{font-size:18px;color:#bff5cf}.sayac div{font-size:32px;font-weight:700;color:#6dff9c;font-variant-numeric:tabular-nums}
+.sag{display:grid;gap:22px;grid-template-rows:auto 1fr}
+.tel li{padding:11px 14px;border-top:1px solid #1c474c}.tel svg{height:20px;width:100%;display:block;margin:3px 0 5px}.tel p{font-size:15.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tel small{color:#8fbab6;font-size:13px}
+.pod3{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:6px;padding:14px 14px 0}.pod3 div{padding:8px 6px;text-align:center;font-weight:700;font-size:16px;color:#0c2a30;border-radius:3px 3px 0 0;overflow:hidden}.pod3 small{display:block;font-weight:700;font-size:13px}
+.masa{position:relative;z-index:4;background:linear-gradient(#93aab4,#63808d 14px,#3f5a66 15px,#30474f 100%);box-shadow:0 -10px 30px #0007;padding:22px 0 60px}
+.masa>div{width:1360px;max-width:96%;margin:auto;display:grid;grid-template-columns:1fr 430px;gap:34px}
+.masa h2{font:400 25px "Saira Stencil One";margin-bottom:14px}
+.dug{display:grid;grid-template-columns:repeat(8,1fr);gap:14px 12px}
+.dug button{display:block;text-align:center;font-size:14.5px;font-weight:700;color:#e9f3f1;padding:0 0 4px;border-radius:8px;white-space:nowrap}
+.dug i{display:grid;place-items:center;height:62px;margin-bottom:7px;border-radius:50px;font-style:normal;font-size:25px;color:#fff;text-shadow:0 1px 3px #0009;background:radial-gradient(ellipse at 50% 22%,#fff9,#fff0 46%),var(--r);box-shadow:0 7px 0 color-mix(in srgb,var(--r),#000 45%),0 0 0 5px #1c2c33,0 13px 14px 2px #0008;transition:transform .12s,box-shadow .12s}
+.dug button:hover i{filter:brightness(1.12)}.dug [aria-pressed=true] i{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--r),#000 45%),0 0 0 5px #6dff9c,0 0 26px #6dff9c}
+.gos{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gos svg{width:100%;display:block}
+.kagit{grid-column:1/-1;background:#fff6a8;color:#29313a;font:700 27px/1.12 "Caveat";padding:16px 20px;transform:rotate(-1.4deg);box-shadow:0 8px 14px #0006}
+.gec{position:absolute;top:0;left:0;height:4px;width:360px;border-radius:9px;filter:blur(1.5px);animation:gec 5.5s linear infinite}
+@keyframes gec{0%{transform:translateX(-500px)}16%,100%{transform:translateX(130vw)}}
+@media(prefers-reduced-motion:reduce){.gec{display:none}}
+</style>
+<div class="sahne">
+<svg class="arka" viewBox="0 0 1440 980" preserveAspectRatio="xMidYMin slice" aria-hidden="true" id="gok"></svg>
+<div style="position:absolute;top:640px;width:100%;z-index:1" aria-hidden="true"><i class="gec" style="background:linear-gradient(90deg,#fff0,#ffd9a0,#fff)"></i><i class="gec" style="top:26px;background:linear-gradient(90deg,#fff0,#ff5140,#ffb9a8);animation-delay:2.1s"></i></div>
+<div class="tente" aria-hidden="true"></div>
+<header class="levha"><b>PADOK GÜNLÜĞÜ</b><nav aria-label="Ana menü"><a href="#">Sezon</a><a href="#">Günlüğüm</a><a href="#">Pilotlar</a><a href="#">Pistler</a><button type="button">Ara</button></nav></header>
+<main>
+<div class="duvar">
+<section class="ekran"><h2 class="et">Pilotlar <span id="yil"></span></h2><ol class="kule" id="kule"></ol></section>
+<section class="ekran ana"><ol class="p" id="afis"></ol><div class="bilgi"><p id="tur"></p><h1 id="ad"></h1><p id="yer"></p><div class="sayac" id="sayac"></div><p id="son"></p></div></section>
+<div class="sag"><section class="ekran"><h2 class="et" id="yh"></h2><div class="pod3" id="pod"></div></section>
+<section class="ekran"><h2 class="et">Telsiz <span>son notlarım</span></h2><ul class="tel" id="tel"></ul></section></div>
+</div>
+<section class="masa"><div><div><h2 id="th"></h2><div class="dug" id="dug"></div></div><div><h2>Benim sezonum</h2><div class="gos" id="gos"></div></div></div></section>
+</main></div>
+<script>
+{let s=`<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#1c4a66"/><stop offset=".45" stop-color="#5f8f98"/><stop offset=".66" stop-color="#f2b477"/></linearGradient><linearGradient id="a" x2="0" y2="1"><stop stop-color="#4d5a61"/><stop offset="1" stop-color="#232f36"/></linearGradient><radialGradient id="p"><stop stop-color="#fffbe0"/><stop offset=".25" stop-color="#fff1b8" stop-opacity=".55"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="980" fill="url(#g)"/>`;
+s+=`<path d="M0 560L60 470H520L560 560ZM850 560L900 440H1440V560Z" fill="#2c4753"/>`;for(let i=0;i<900;i++){const l=i%2,x=l?70+R(i)*440:905+R(i)*530,y=(l?478:450)+R(i,2)*(l?76:104);s+=`<circle cx="${x|0}" cy="${y|0}" r="2.6" fill="${["#f25c2a","#fbf3e2","#4d8fa0","#ffd84d","#8a4a52"][i%5]}" opacity=".75"/>`}
+s+=`<path d="M48 466L70 436H510L532 466ZM888 436L914 402H1440V436Z" fill="#17303b"/>`;for(const x of [120,440,980,1330])s+=`<path d="M${x} 560V250" stroke="#17303b" stroke-width="8"/><rect x="${x-40}" y="222" width="80" height="38" rx="4" fill="#17303b"/>${[0,1,2].map(k=>`<circle cx="${x-25+k*25}" cy="241" r="9" fill="#fffbe0"/>`).join("")}<circle cx="${x}" cy="241" r="170" fill="url(#p)"/>`;
+s+=`<rect y="560" width="1440" height="420" fill="url(#a)"/><path d="M0 560H1440V584H0Z" fill="#dfe8e6"/>${Array.from({length:30},(_,i)=>`<rect x="${i*96}" y="560" width="48" height="24" fill="#f25c2a"/>`).join("")}<path d="M0 720H1440" stroke="#fff" stroke-width="5" stroke-dasharray="90 60" opacity=".5"/>`;$("#gok").innerHTML=s}
+$("#yil").textContent=`${V.year} sonu, puan ve fark`;
+$("#kule").innerHTML=V.drivers.map((d,i)=>`<li><span>${i+1}</span><i style="background:${d.color}"></i><span><b lang="en">${esc(d.last)}</b><small lang="en">${esc(d.team)}</small></span><em>${puan(d.points)}<small>${i?"-"+puan(V.drivers[0].points-d.points):"lider"}</small></em></li>`).join("");
+$("#yh").innerHTML=`<span style="all:unset" lang="en">${esc(V.last.name.replace(" Grand Prix"," GP"))}</span><span>puanım ${V.last.score??"–"}/10</span>`;
+$("#pod").innerHTML=[2,1,3].map(n=>V.last.podium.find(p=>p.pos===n)).map(p=>`<div style="background:${p.color};height:${[0,104,82,66][p.pos]}px"><span lang="en">${esc(p.last)}</span><small>${esc(p.time)}</small></div>`).join("");
+$("#tel").innerHTML=V.notes.map((n,k)=>`<li><small><span lang="en">${esc(n.where)}</span>, ${n.session}, ${gun(n.date)}</small><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:75},(_,i)=>{const h=2+18*R(i,k+3)*Math.abs(Math.sin(i*.13+k));return `<rect x="${i*4}" y="${10-h/2}" width="2.4" height="${h}" fill="${i<32+k*9?"#ffd84d":"#3b7d7c"}"/>`}).join("")}</svg><p>${esc(n.text.length>98?n.text.slice(0,96)+"…":n.text)}</p></li>`).join("");
+$("#th").textContent=`${V.year+1} takvimi: düğmeye bas, ekrana gelsin`;
+$("#dug").innerHTML=V.next.map((r,i)=>{const c=renk(r.poster);return `<button type="button" data-i="${i}" style="--r:${c.ground}"><i style="color:${c.ink};text-shadow:none">${r.round}</i><span lang="en">${esc(r.short.replace("United States","USA").replace("Saudi Arabian","Saudi"))}</span></button>`}).join("");
+function sec(i){const r=V.next[i],p=r.poster;$$("#dug button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));afisK($("#afis"),p,350);$("#tur").textContent=`Tur ${r.round}/${V.next.length}${r.sprint?", sprint haftası":""}`;$("#ad").textContent=r.short;$("#ad").lang="en";$("#yer").textContent=`${hafta(r)}, ${p.city??p.country}`;
+$("#son").textContent=`Start ${new Date(p.at).toLocaleString("tr-TR",{weekday:"long",hour:"2-digit",minute:"2-digit",timeZone:TZ})} TSİ`;
+const t=()=>{const s=Math.max(0,(Date.parse(p.at)-Date.now())/1000|0);$("#sayac").innerHTML=`<strong>${s/86400|0}</strong><span>gün sonra start</span><div>${iki((s/3600|0)%24)}:${iki((s/60|0)%60)}:${iki(s%60)}</div>`};clearInterval(sec.z);t();sec.z=setInterval(t,1000)}
+$("#dug").onclick=e=>{const b=e.target.closest("button");if(b)sec(+b.dataset.i)};sec(0);
+const ibre=(ad,v,max,yz,c)=>{const a=-120+240*Math.min(1,v/max);return `<svg viewBox="0 0 200 176" role="img" aria-label="${ad}: ${yz}"><circle cx="100" cy="92" r="82" fill="#14232b" stroke="#a9c0c9" stroke-width="6"/>${Array.from({length:21},(_,i)=>`<path d="M100 22V${i%5?29:36}" stroke="${i/20<=v/max?c:"#56727e"}" stroke-width="${i%5?2.4:4}" transform="rotate(${-120+i*12} 100 92)"/>`).join("")}<path d="M96 98L100 34L104 98Z" fill="${c}" transform="rotate(${a} 100 92)"/><circle cx="100" cy="92" r="9" fill="#a9c0c9"/><text x="100" y="134" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">${yz}</text><text x="100" y="151" text-anchor="middle" fill="#a8d2cd" font-size="11.5">${ad}</text></svg>`};
+const M=V.mine;$("#gos").innerHTML=ibre("yarış puanladım",M.rated,M.total,`${M.rated}/${M.total}`,"#6dff9c")+ibre("ortalama puan",M.avg??0,10,M.avg==null?"–":M.avg.toFixed(1).replace(".",","),"#ffd84d")+`<p class="kagit">En sevdiğim: ${M.best?`${esc(M.best.name)}, ${M.best.score}/10`:"henüz yok"}.<br>${M.notes} not yazdım. Şampiyon ${esc(SAMP.last)}!</p>`;
+</script>

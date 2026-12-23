@@ -1,0 +1,62 @@
+<!-- title: Yarış defteri -->
+<!-- fonts: Caveat, Special Elite, Alfa Slab One -->
+<style>
+body{color:#23304a;font-family:"Caveat",cursive;font-weight:500;font-size:25px;line-height:1.12;overflow-x:hidden;background:#1f6b57;background-image:linear-gradient(#ffffff2e 2px,#0000 2px),linear-gradient(90deg,#ffffff2e 2px,#0000 2px),linear-gradient(#ffffff14 1px,#0000 1px),linear-gradient(90deg,#ffffff14 1px,#0000 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.masa{position:relative;width:1400px;margin:0 auto;padding:54px 74px 70px 40px}
+.defter{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:14px;box-shadow:0 0 0 12px #1c2f63,0 0 0 14px #101d42,0 34px 50px 8px #04261bcc}
+.sf{position:relative;min-height:960px;padding:44px 46px;background-color:#fdfdfb;background-image:linear-gradient(#a9cbe666 1px,#0000 1px),linear-gradient(90deg,#a9cbe666 1px,#0000 1px);background-size:22px 22px}
+.sf:nth-child(odd){border-radius:10px 0 0 10px;box-shadow:inset -40px 0 44px -26px #29395a66}.sf:nth-child(even){border-radius:0 10px 10px 0;box-shadow:inset 40px 0 44px -26px #29395a66}
+.sf.alt{min-height:900px}
+.sek{position:absolute;right:20px;top:120px;z-index:-1;display:grid;gap:10px}
+.sek a,.sek button{display:block;width:66px;height:128px;writing-mode:vertical-rl;text-align:center;font:400 18px/66px "Special Elite";padding-left:10px;border-radius:0 12px 12px 0;color:#1d2438;transition:transform .15s;box-shadow:3px 4px 6px #0005}.sek>*:hover{transform:translateX(8px)}
+h1{font:400 60px/.95 "Alfa Slab One";color:#1c2f63;letter-spacing:-.01em}h2{font-weight:700;font-size:45px;line-height:1;color:#1c2f63}
+.bant{position:absolute;width:112px;height:32px;background:#ffd84dcc;box-shadow:0 1px 2px #0002;clip-path:polygon(0 0,4% 14%,0 28%,4% 42%,0 57%,4% 71%,0 86%,3% 100%,97% 100%,100% 86%,96% 71%,100% 57%,96% 42%,100% 28%,96% 14%,100% 0)}
+.foto{position:relative;background:#fff;padding:10px;box-shadow:0 7px 16px #1b254055,0 1px 2px #0004}
+.gunler{position:absolute;color:#d6252b;font-weight:700;text-align:center}
+.bilet{position:relative;display:flex;background:#f7b733;color:#3a1408;font-family:"Special Elite";font-size:16px;line-height:1.35;filter:drop-shadow(0 6px 8px #1b254055);-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 26px repeat-y,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 26px repeat-y;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 26px repeat-y,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 26px repeat-y}
+.bilet>div{padding:18px 20px 14px 28px}.bilet>div+div{border-left:3px dashed #3a140888;padding:18px 28px 14px 18px;text-align:center}.bilet b{font:400 31px/1.05 "Alfa Slab One";display:block;margin:3px 0 6px}
+.not{position:relative;padding:20px 20px 16px;box-shadow:0 8px 12px -3px #1b254055;font-size:25px;transition:transform .2s}.not:hover{transform:rotate(0) scale(1.03)!important}.not small{font:400 14px "Special Elite";display:block;margin-bottom:6px;opacity:.8}
+.sira li{display:grid;grid-template-columns:32px 150px 1fr 54px;align-items:center;gap:8px;height:44px;font-weight:700;font-size:29px}.sira svg{height:26px;width:100%;overflow:visible}.sira li span:last-child{text-align:right}
+.damga{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.damga button{position:relative;display:block;width:100%;aspect-ratio:1.12;mix-blend-mode:multiply;transition:transform .2s}.damga button:hover,.damga [aria-pressed=true]{transform:scale(1.13) rotate(0)!important;z-index:3}.damga svg{width:100%;height:100%;overflow:visible}
+.halka{position:absolute;pointer-events:none}
+mark{background:linear-gradient(100deg,#0000 1%,#ffe94d 3% 97%,#0000 99%);color:inherit;padding:0 .18em}
+.kalem{position:absolute;pointer-events:none}
+</style>
+<div class="masa">
+<nav class="sek" aria-label="Ana menü" id="sek"></nav>
+<main style="display:grid;gap:64px">
+<div class="defter">
+<section class="sf"><p style="font:400 17px 'Special Elite'">Padok Günlüğü, defter no. <span id="yy"></span></p>
+<h1 style="margin:14px 0 10px">Kış arası</h1><p style="font-size:30px;width:300px"><span id="hf"></span></p>
+<div class="gunler" style="right:44px;top:44px;width:270px"><svg viewBox="0 0 270 210" width="270" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true"><path d="M40 118C18 34 128 2 196 28C276 58 262 176 164 194C82 208 14 170 36 92C46 58 92 26 150 20" fill="none" stroke="#d6252b" stroke-width="5" stroke-linecap="round"/></svg><div style="font-size:142px;line-height:.86;padding-top:26px" data-say="gun">81</div><div style="font-size:33px">gün kaldı!</div></div>
+<div class="foto" id="af" style="width:296px;position:absolute;left:44px;top:322px;transform:rotate(-3.2deg)"><ol class="p" id="afis"></ol><i class="bant" style="left:-34px;top:-14px;transform:rotate(-38deg)"></i><i class="bant" style="right:-36px;top:-10px;transform:rotate(36deg);background:#7fd4c4cc"></i></div>
+<div style="position:absolute;right:34px;top:356px;width:240px;transform:rotate(1.2deg)" id="elyazi"></div>
+<div class="bilet" id="bilet" style="position:absolute;left:300px;bottom:34px;transform:rotate(3deg);z-index:2"></div></section>
+<section class="sf"><div style="display:flex;justify-content:space-between;align-items:start"><div><h2 id="syh"></h2><p id="syp" style="font-size:30px;margin-top:6px"></p></div><div style="font-weight:700;color:#d6252b;font-size:88px;line-height:.8;transform:rotate(-8deg)" id="sp"></div></div>
+<div id="pol" style="display:flex;gap:16px;margin:26px 0 34px"></div>
+<h2>Son notlarım</h2><div id="notlar" style="display:grid;grid-template-columns:1fr 1fr;gap:20px 22px;margin-top:18px"></div>
+<svg class="halka" style="right:-6px;bottom:26px" width="210" height="210" viewBox="0 0 210 210" aria-hidden="true"><g fill="none" stroke="#8a4b1d" opacity=".36" filter="url(#kaba)"><circle cx="105" cy="105" r="84" stroke-width="8"/><circle cx="106" cy="104" r="77" stroke-width="2"/><path d="M40 160q-12 18-6 34" stroke-width="6"/></g></svg></section>
+</div>
+<div class="defter">
+<section class="sf alt"><h2 id="th"></h2><p style="margin:6px 0 18px">Her yarışa bir damga. Kırmızı sayılar benim puanım.</p><div class="damga" id="damga"></div></section>
+<section class="sf alt"><h2>Şampiyona</h2><ol class="sira" id="sira" style="margin:14px 0 30px"></ol><div style="display:grid;grid-template-columns:1fr 210px;gap:26px"><div><h2>Benim sezonum</h2><p id="ben" style="font-size:31px;line-height:1.3;margin-top:10px"></p></div><div class="foto" id="samp" style="transform:rotate(4deg);align-self:start"></div></div></section>
+</div>
+</main></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kaba"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><filter id="damgaf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.5"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+<script>
+$("#sek").innerHTML=[["Sezon","#ffd84d"],["Günlüğüm","#ff8f6b"],["Pilotlar","#7fd4c4"],["Pistler","#a9b8ff"],["Ara","#f7a6cf"]].map(([a,c])=>`<a href="#" style="background:${c}">${a}</a>`).join("");
+$("#yy").textContent=V.year+1;$("#hf").innerHTML=`${V.year} bitti, <mark>${V.past.length} yarış</mark> geride kaldı. Sıra Bahreyn'de.`;
+afisK($("#afis"),ILK.poster,276);
+$("#elyazi").innerHTML=`<p style="font-size:29px">Sezonun ilk yarışı, start bizim saatle <b>18.00</b>.</p><svg viewBox="0 0 230 150" width="230" aria-hidden="true" style="margin:10px 0"><path d="${cizgi(ILK.poster,190,140,8)}" fill="none" stroke="#2657c9" stroke-width="4" stroke-linejoin="round" filter="url(#kaba)"/><path d="M168 126C206 128 214 100 204 82M196 90L204 80L213 89" fill="none" stroke="#d6252b" stroke-width="3" stroke-linecap="round"/></svg><p>5,412 km, 15 viraj.<br>Testler 24–27 Şubat.</p>`;
+$("#bilet").innerHTML=`<div>${V.year+1} Sezonu, Tur 1<b lang="en">Bahrain<br>Grand Prix</b>${hafta(ILK)}, Sakhir</div><div>START<b>18:00</b><span data-say="saat">00</span>:<span data-say="dakika">00</span>:<span data-say="saniye">00</span><br>+ <span data-say="gun">81</span> gün</div>`;
+$("#syh").innerHTML=`<span lang="en">${esc(V.last.name)}</span>`;$("#syp").innerHTML=V.last.dotw?`Haftanın pilotu: <mark lang="en">${esc(V.last.dotw)}</mark>`:"Haftanın pilotunu seçmedim.";$("#sp").innerHTML=`${V.last.score??"?"}<span style="font-size:42px">/10</span>`;
+$("#pol").innerHTML=[...V.last.podium].sort((a,b)=>a.pos-b.pos).map((p,i)=>{const d=V.drivers.find(x=>x.last===p.last);return `<div class="foto" style="flex:1;transform:rotate(${[-3,2,-1.5][i]}deg)"><div style="height:158px;background:${p.color};overflow:hidden">${d?.photo?`<img src="${d.photo}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`:""}</div><p style="font-weight:700;padding-top:8px;text-align:center">${p.pos}. <span lang="en">${esc(p.last)}</span></p><p style="text-align:center;font-size:21px">${esc(p.time)}</p></div>`}).join("");
+$("#notlar").innerHTML=V.notes.map((n,i)=>`<a href="#" class="not" style="background:${["#fff08a","#ffb8a3","#b5ecd9"][i%3]};transform:rotate(${[-1.6,1.4,-1][i%3]}deg);${i===2?"grid-column:1;":""}"><small><span lang="en">${esc(n.where)}</span>, ${n.session}</small>${esc(n.text.length>125?n.text.slice(0,123)+"…":n.text)}</a>`).join("");
+$("#th").textContent=`${V.year} takvimi`;
+$("#damga").innerHTML=V.past.map((r,i)=>{const ink=["#1d3f9e","#0d6b53","#7a2380","#a3341f"][Math.floor(R(i,4)*4)],k=i%3,ad=r.short.toUpperCase("en");const cer=k===0?`<circle cx="70" cy="62" r="57"/><circle cx="70" cy="62" r="50" stroke-width="1.6"/>`:k===1?`<rect x="6" y="12" width="128" height="100" rx="10"/><rect x="12" y="18" width="116" height="88" rx="6" stroke-width="1.6"/>`:`<path d="M36 5H104L136 62L104 119H36L4 62Z"/><path d="M40 12H100L128 62L100 112H40L12 62Z" stroke-width="1.6"/>`;
+return `<button type="button" style="transform:rotate(${((R(i)-.5)*22).toFixed(1)}deg)" aria-label="${esc(r.name)}"><svg viewBox="0 0 140 124"><g filter="url(#damgaf)" fill="none" stroke="${ink}" stroke-width="4"><g>${cer}</g><g transform="translate(37 38)"><path d="${cizgi(r.poster,66,44,3)}" stroke-width="3" stroke-linejoin="round"/></g><g fill="${ink}" stroke="none" text-anchor="middle" font-family="Special Elite"><text x="70" y="33" font-size="${ad.length>9?11:ad.length>7?12.5:15}">${esc(ad)}</text><text x="70" y="98" font-size="14">${gun(r.end??r.start)}</text></g></g>${r.score!=null?`<g transform="translate(12 -10) rotate(-10 112 24)"><circle cx="112" cy="22" r="18" fill="none" stroke="#d6252b" stroke-width="3"/><text x="112" y="31" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="29" fill="#d6252b">${r.score}</text></g>`:""}</svg></button>`}).join("");
+$("#sira").innerHTML=V.drivers.map((d,i)=>{const w=300*d.points/SAMP.points;let p="M0 13";for(let x=0;x<w;x+=5)p+=`L${x} ${4+R(x,i)*3}L${x+3} ${21+R(x,i+9)*3}`;return `<li><span>${i+1}.</span><span lang="en">${esc(d.last)}</span><svg viewBox="0 0 300 26" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="${p}" fill="none" stroke="${d.color}" stroke-width="3" stroke-linejoin="round"/></svg><span>${puan(d.points)}</span></li>`}).join("");
+const M=V.mine;$("#ben").innerHTML=`${M.total} yarışın <mark>${M.rated} tanesini</mark> puanladım, ortalamam <mark>${M.avg==null?"yok":M.avg.toFixed(1).replace(".",",")}</mark>.<br>${M.notes} not yazdım.<br>En sevdiğim: ${M.best?esc(M.best.name):"henüz yok"}.`;
+$("#samp").innerHTML=`<div style="height:200px;background:${SAMP.color};overflow:hidden">${SAMP.photo?`<img src="${SAMP.photo}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`:""}</div><p style="text-align:center;padding-top:8px;font-weight:700">${V.year} şampiyonu!</p><i class="bant" style="left:44px;top:-18px;transform:rotate(-4deg)"></i>`;
+</script>

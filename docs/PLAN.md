@@ -126,6 +126,15 @@ Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅
 - ✅ Bahreyn (Dilmun mührü) ve Cidde (Asir duvarı) özel temaları.
 - ✅ Portimão (deniz mağarası) özel teması; 2027 takviminin bütün afişleri tamam.
 
+### Site teması ve ana sayfa (23 Aralık 2026, taslak aşaması)
+Amaç: ana sayfa ve sitenin geri kalanı, afişler kadar kendine özgü dursun. Sıra önemli, çünkü seçilen tema yarış sayfalarının iskeletini de belirler.
+1. ✅ **Beş ana sayfa taslağı** (`taslaklar/anasayfa-*.html`, kaynak `taslaklar/kaynak/anasayfa/`): pit duvarı, yarış defteri, afiş duvarı, gece garajı, sezon yolu. Gerçek veri, gerçek afişler; siteye dokunulmaz.
+2. [ ] **Seçim:** kullanıcı birini ya da iki taslağın karışımını seçer; gerekirse bir ayrıntı turu daha.
+3. [ ] **Ortak parçalar:** menü, başlık, kart, sekme, tablo ve düğmeler seçilen temayla; renk ve yazı `globals.css` değişkenlerinden.
+4. [ ] **Ana sayfa** siteye taşınır: yarış haftası, sezon içi ve kış arası halleriyle.
+5. [ ] **Yarış sayfaları afişin paletini alır:** pist başına 4-5 renk (zemin tonu, vurgu, çizgi, yazı), üst bölümde afişin çizimi. Takım, lastik ve bayrak/olay renkleri değişmez; zemin koyu kalır; bütün paletlerin kontrastı testle denetlenir.
+6. [ ] **Diğer sayfalar:** sezon, günlük, pilotlar, pistler, arama.
+
 ### Canlı veri (beklemede, 23 Aralık 2026)
 - **Beklemede:** kullanıcı uygulamayı ileride internete açabilir. F1 canlı akışı (FastF1) resmi değil ve herkese açık sitede kullanımı riskli; o karar verilene kadar başlanmayacak. Fikir iptal değil.
 - [ ] **Canlı zamanlama ekranı:** sıralama (zamanlama kulesi, sektörler, eleme çizgisi, telsiz kartları) ve yarış (kule, canlı pist haritası, yarış kontrolü, hava, telsiz kartları, "bu anı nota ekle"). Önce kayıtlı bir yarışı canlıymış gibi akıtan simülasyon modu.

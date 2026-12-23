@@ -97,3 +97,20 @@ Site herkese açılırsa hak açısından bakılacaklar: Maranello levhası ve k
 4. `python taslaklar/kaynak/olustur.py veri-2027.json pist-2027.html` (üç tema aynı sayfada)
 
 Siteye geçerken: `afis.html` içindeki `relief()`, `flag()`, `sun()` ve `poster()` React bileşenine taşınır, veri doğrudan veritabanından gelir.
+
+## Ana sayfa taslakları (`anasayfa/`)
+
+Beş ayrı site teması; her biri tek dosyalık bir sayfa, gerçek veri ve sitenin kendi afiş bileşeniyle.
+
+| Dosya | Fikir |
+| --- | --- |
+| `pit.html` | Pit duvarı: monitörler, telsiz, masadaki takvim düğmeleri büyük ekranı değiştirir |
+| `defter.html` | Yarış defteri: bantlı afiş, bilet, yapışkan notlar, takvim damgaları |
+| `duvar.html` | Afiş duvarı: tuğlaya yapıştırılmış, yırtık afişler; puan durumu konser afişi gibi |
+| `garaj.html` | Gece garajı: açılan kepenk, neon, örtülü araba, ışık şalteri, takvim çekmeceleri |
+| `yol.html` | Sezon yolu: 24 yarış tek pistte, araba kaydırdıkça ilerler, zemin afişlerin rengini alır |
+
+1. `node taslaklar/kaynak/anasayfa/olustur.mjs veri` veritabanından `veri.json` üretir (kişisel notlar içerir, git'e girmez).
+2. `node taslaklar/kaynak/anasayfa/olustur.mjs [ad …]` → `taslaklar/anasayfa-<ad>.html`.
+
+Ortak parçalar: `ortak.js` (sayaç, pist çizgisi, `afisK` ile küçültülmüş afiş), `ortak.css`, `afis.tsx` (sitedeki `Poster`), `fontlar/`.
