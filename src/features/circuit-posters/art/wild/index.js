@@ -24,6 +24,7 @@ import americas from "./americas";
 import monza from "./monza";
 import bahrain from "./bahrain";
 import jeddah from "./jeddah";
+import portimao from "./portimao";
 
 /** The default look: on every card the track itself turns into something from the place. */
 export const WILD = {
@@ -53,4 +54,5 @@ export const WILD = {
   monza,
   bahrain,
   jeddah,
+  portimao,
 };

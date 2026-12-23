@@ -21,6 +21,6 @@ Sezon takvimindeki kartlar. Temayı sezon belirler: 2026 ve öncesi **sade** (`a
 
 Resmi yarış afişi ve takım logosu kullanılmaz. Yazı tipleri @fontsource (OFL), bayrak parçaları flag-icons (MIT), hayvan ve iskambil figürleri Fluent Emoji High Contrast (MIT); kalan çizimler kendimizin.
 
-2027 takviminde henüz özel teması olmayan: Portimão.
+2027 takvimindeki her pistin özel teması var.
 
 Site herkese açılırsa hak açısından bakılacaklar: Maranello levhası ve kırmızı araba, Singapur aslanı, 1991 göndermesi, metro haritası.

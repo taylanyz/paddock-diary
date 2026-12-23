@@ -186,3 +186,9 @@
   font-display: swap;
   src: url("./fonts/u-asir.woff2") format("woff2");
 }
+@font-face {
+  font-family: "U Magara";
+  unicode-range: U+0020-00FF, U+0131;
+  font-display: swap;
+  src: url("./fonts/u-magara.woff2") format("woff2");
+}
