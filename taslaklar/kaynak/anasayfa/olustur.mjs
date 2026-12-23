@@ -32,8 +32,8 @@ const face = (name) => { // file names: <family>-<weight>-<l|x>.woff2
 const V = read(D + "veri.json"), all = readdirSync(D).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
 for (const n of process.argv.length > 2 ? process.argv.slice(2) : all) {
   const src = read(D + n + ".html"), [, title] = src.match(/<!-- title: (.+?) -->/), fonts = src.match(/<!-- fonts: (.+?) -->/)[1].split(/, */);
-  const style = src.match(/<style>([\s\S]*?)<\/style>/)[1], script = src.match(/<script>([\s\S]*?)<\/script>/)[1], body = src.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<!-- (title|fonts): .+? -->/g, "").trim();
+  const style = src.match(/<style>([\s\S]*?)<\/style>/)[1], script = src.match(/<script>([\s\S]*?)<\/script>/)[1], body = src.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<!-- (title|fonts|file): .+? -->/g, "").trim();
   new Function(script); // syntax check
-  writeFileSync(`taslaklar/anasayfa-${n}.html`, `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><style>${[...new Set(["DM Sans", "Barlow Condensed", ...fonts])].map(face).join("\n")}\n${read(D + "ortak.css")}${css}${style}</style></head><body>${body}<script>window.BAYRAK=${JSON.stringify(flags)};const V=${safe(V)};\n${read(D + "ortak.js")}</script><script>${safe(js)}</script><script>${script}</script></body></html>`);
+  writeFileSync(`taslaklar/${src.match(/<!-- file: (.+?) -->/)?.[1] ?? "anasayfa-" + n}.html`, `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><style>${[...new Set(["DM Sans", "Barlow Condensed", ...fonts])].map(face).join("\n")}\n${read(D + "ortak.css")}${css}${style}</style></head><body>${body}<script>window.BAYRAK=${JSON.stringify(flags)};const V=${safe(V)};\n${read(D + "ortak.js")}</script><script>${safe(js)}</script><script>${script}</script></body></html>`);
   console.log(n, "tamam");
 }

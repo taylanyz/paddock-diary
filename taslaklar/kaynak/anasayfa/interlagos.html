@@ -1,0 +1,36 @@
+<!-- title: Interlagos, üç yeni fikir -->
+<!-- file: interlagos -->
+<!-- fonts: Righteous, Saira Stencil One, Overpass -->
+<style>
+body{margin:0;background:#e9e6df;color:#1c1a22;font:16px/1.5 "DM Sans",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:36px 40px 60px}
+h1{font:800 44px/1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+main>p{margin:0 0 28px;max-width:70ch}
+.dort{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
+.dort ol,.eski ol{list-style:none;margin:0;padding:0}
+.dort h3,.eski h3{font:800 27px/1.1 "Barlow Condensed",sans-serif;margin:16px 0 4px}
+.dort p,.eski p{margin:0}
+.eski{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin-top:48px;padding-top:32px;border-top:2px solid #c9c4b8}
+.poster .boyali h2{height:26cqw;overflow:hidden;color:transparent}
+.poster .boyali .sub{font-weight:700}
+.poster .boyali .st i{border-radius:0}
+.poster .g1 .st i{background:#ffd400;color:#1a0b2e;border:.8cqw solid #1a0b2e;border-bottom:0}
+.poster .g1 .st:nth-child(1) i{background:#12e0c8}.poster .g1 .st:nth-child(3) i{background:#ff7a14}
+.poster .g2 .st i{background:#ff8a1c;color:#0a3a2e;border-radius:3cqw 3cqw 0 0;border-top:1.6cqw solid #ff4f86}
+.poster .g3 .st i{background:repeating-linear-gradient(90deg,#f6f4ea 0 3.4cqw,#cfd2d6 3.4cqw 3.6cqw);color:#141b2b}
+.poster .boyali .pre i{opacity:1}
+</style>
+<main>
+<h1>Interlagos için üç fikir</h1>
+<p>Afişin üstüne gelince hareket ediyor. Yarış bilgisi gerçek, podyum yarıştan sonra dolacak.</p>
+<div class="dort">
+<section><ol data-f="grafiti"></ol><h3>1. Grafiti duvarı</h3><p>Pist duvara sprey boyayla çizilmiş, boyası akıyor. Jaguar, tukan, São Paulo kaldırımı ve 1991'in bayraklı arabası şablon grafiti olarak.</p></section>
+<section><ol data-f="goller"></ol><h3>2. İki göl arası</h3><p>Adın anlamı bu. Altmışların Brezilya plak kapakları gibi halka halka renkler, iki göl, tropik yapraklar, tukan ve ara papağanı.</p></section>
+<section><ol data-f="yagmur"></ol><h3>3. Yağmurda şemsiyeler</h3><p>Sokağa tepeden bakıyoruz. Pisti sarı şemsiyeler çiziyor, São Paulo'nun binaları ıslak asfalta ters yansıyor. Büyük şemsiye Senna'nın kask renklerinde.</p></section>
+</div>
+<div class="eski"><ol data-f=""></ol><div><h3>Şimdiki afiş</h3><p>Karşılaştırmak için.</p></div></div>
+</main>
+<script>
+const R21=V.next.find(r=>r.poster.id==="interlagos").poster;
+Promise.all(['62px "Righteous"','21px "Saira Stencil One"','900 50px "Overpass"'].map(f=>document.fonts.load(f,"INTERLAGOSnterlagos1991"))).then(()=>$$("[data-f]").forEach(e=>afis(e,R21,true,e.dataset.f||undefined)));
+</script>
