@@ -46,18 +46,50 @@ const flaglet = (g, x, y, s, r) => at(g, x, y, s, r, (u) => { u.fillStyle = "#0b
 const rain = (g, h, t, n, a, skip) => {
   g.lineCap = "round"; for (let i = 0; i < n; i++) { const z = 0.5 + rnd(i, 54), y = ((rnd(i, 51) * (h + 60) + t * 12 * z) % (h + 60)) - 40, x = rnd(i, 52) * 460 - y * 0.17; if (skip(x, y)) continue; g.strokeStyle = `rgba(222,240,236,${a * (0.35 + rnd(i, 53) * 0.65)})`; g.lineWidth = 0.6 + z * 0.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 3.4 * z, y + 19 * z); g.stroke(); }
 };
-/** Sixth gear, where the box stuck. */
+/** The gearbox gate as a milled plate; the lever sits in sixth, where it stuck. */
 const gate = (q, x, y) => at(q, x, y, 1, 0, (u) => {
-  path(u, "M-24-20V20M0-20V20M24-20V20M-24 0H24", null, "rgba(255,255,255,.28)", 4); u.textAlign = "center"; u.font = '800 13px "Barlow Condensed"';
-  for (const [n, a, b] of [["1", -24, -25], ["2", -24, 35], ["3", 0, -25], ["4", 0, 35], ["5", 24, -25]]) { u.fillStyle = "rgba(255,255,255,.55)"; u.fillText(n, a, b); }
-  path(u, "M24 0V20", null, YELLOW, 4); u.shadowColor = "#ff3a20"; u.shadowBlur = 12; circ(u, 24, 21, 9.5, "#e4322b"); u.shadowBlur = 0; circ(u, 21, 18, 2.6, "rgba(255,255,255,.7)"); u.fillStyle = YELLOW; u.font = '800 19px "Barlow Condensed"'; u.fillText("6", 24, 48);
+  const W = 43, H = 49, r = (a, b, w, k, c) => { u.fillStyle = c; u.beginPath(); u.roundRect(a, b, w, k, 7); u.fill(); };
+  u.save(); u.shadowColor = "rgba(0,0,0,.75)"; u.shadowBlur = 12; u.shadowOffsetY = 6; r(-W, -H, W * 2, H * 2, "#2a3230"); u.restore();
+  r(-W, -H, W * 2, H * 2, lin(u, -W, -H, W, H, [[0, "#f2f5f3"], [0.3, "#a9b2b0"], [0.52, "#dfe5e2"], [0.75, "#8d9795"], [1, "#5b6563"]]));
+  u.save(); u.beginPath(); u.roundRect(-W, -H, W * 2, H * 2, 7); u.clip(); for (let i = 0; i < 130; i++) { u.fillStyle = i % 2 ? "rgba(255,255,255,.13)" : "rgba(20,30,28,.09)"; u.fillRect(-W, -H + rnd(i, 1) * H * 2, W * 2, 0.7); } u.restore();
+  u.strokeStyle = "rgba(255,255,255,.75)"; u.lineWidth = 1; u.beginPath(); u.roundRect(-W + 1.5, -H + 1.5, W * 2 - 3, H * 2 - 3, 6); u.stroke();
+  for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const X = a * (W - 7), Y = b * (H - 7); circ(u, X, Y + 0.7, 3.6, "rgba(0,0,0,.4)"); circ(u, X, Y, 3.2, "#c9d0ce"); u.strokeStyle = "#3a4442"; u.lineWidth = 1.1; u.beginPath(); u.moveTo(X - 2, Y - 1.2 * a); u.lineTo(X + 2, Y + 1.2 * a); u.stroke(); }
+  const S = "M-23-20V20M0-20V20M23-20V20M-23 0H23";
+  u.save(); u.translate(0.8, 1.3); path(u, S, null, "rgba(255,255,255,.85)", 11); u.restore(); path(u, S, null, "#3d4745", 11); path(u, S, null, "#070b0a", 8.6);
+  u.textAlign = "center"; u.font = '800 13.5px "Barlow Condensed"';
+  for (const [n, a, b] of [["1", -23, -30], ["3", 0, -30], ["5", 23, -30], ["2", -23, 40], ["4", 0, 40]]) { u.fillStyle = "rgba(255,255,255,.8)"; u.fillText(n, a + 0.7, b + 0.9); u.fillStyle = "#27302e"; u.fillText(n, a, b); }
+  /* lever */
+  u.save(); u.shadowColor = "rgba(255,60,30,.9)"; u.shadowBlur = 16; circ(u, 23, 20, 12, "#b3140f"); u.restore();
+  ell(u, 26, 25, 12.5, 11, 0.5, "rgba(0,0,0,.45)"); circ(u, 23, 19, 12.6, rad(u, 19, 14, 1, 17, [[0, "#ff9a85"], [0.25, "#f0402f"], [0.75, "#b3140f"], [1, "#5e0705"]]));
+  u.fillStyle = "#fff"; u.font = '800 17px "Barlow Condensed"'; u.fillText("6", 23, 25); ell(u, 18.5, 12.5, 4.4, 2.2, -0.6, "rgba(255,255,255,.75)");
 });
+/** The name in gold, with the helmet's green and blue bands behind it. */
+const name = (q, cx, y, width) => {
+  const d = q.getTransform().a, c = document.createElement("canvas"); c.width = q.canvas.width; c.height = q.canvas.height;
+  const p = c.getContext("2d"), F = '400 72px "U Yaris"'; q.font = F; const k = width / q.measureText("Interlagos").width, sy = k * 0.95;
+  const put = (g, x, dy) => { g.save(); g.translate(cx + x, y + dy); g.scale(k, sy); g.lineJoin = "round"; g.textAlign = "center"; g.font = F; return () => g.restore(); };
+  const stroke = (w, col, x = 0, dy = 0) => { const e = put(q, x, dy); q.strokeStyle = col; q.lineWidth = w; q.strokeText("Interlagos", 0, 0); e(); };
+  /* the helmet's two stripes pass behind the word */
+  for (const [a, w, c1, c2] of [[-27, 10, "#17b85d", "#077a36"], [-13.5, 10, "#2f6bf0", "#123a9c"]]) {
+    const Y = (x) => y + a + 6 - x * 0.03;
+    for (const [m, col] of [[1.6, "#fffbe0"], [0, lin(q, 0, y + a, 0, y + a + w, [[0, c1], [1, c2]])]]) poly(q, [[0, Y(0) - m], [396, Y(396) - m], [396, Y(396) + w + m], [0, Y(0) + w + m]], col);
+  }
+  q.save(); q.shadowColor = "rgba(0,0,0,.8)"; q.shadowBlur = 14; stroke(12, "#010a06", 2, 7); q.restore();
+  for (let i = 7; i > 0; i--) stroke(8, i > 5 ? "#011009" : `rgb(${2 + (6 - i) * 2},${52 + (6 - i) * 13},${30 + (6 - i) * 7})`, i * 0.55, i);
+  stroke(9, "#03150d"); stroke(3, "#fffbe0");
+  p.scale(d, d); const e = put(p, 0, 0); p.fillStyle = "#fff"; p.fillText("Interlagos", 0, 0); e();
+  p.globalCompositeOperation = "source-atop"; const X = cx - width / 2 - 8, W = width + 16;
+  p.fillStyle = lin(p, 0, y - 46, 0, y + 12, [[0, "#fff9b8"], [0.2, "#ffe52e"], [0.5, "#ffd400"], [0.8, "#f0a800"], [1, "#c97f00"]]); p.fillRect(X, y - 60, W, 80);
+  p.fillStyle = lin(p, 0, y - 46, 0, y - 28, [[0, "rgba(255,255,255,.6)"], [1, "rgba(255,255,255,0)"]]); p.fillRect(X, y - 60, W, 32);
+  for (let i = 0; i < 90; i++) { const x = X + rnd(i, 111) * W, Y = y - 46 + rnd(i, 112) * 58, r = 0.5 + rnd(i, 113) ** 3 * 2.1; ell(p, x + r * 0.25, Y + r * 0.6, r, r, 0, "rgba(70,35,0,.38)"); ell(p, x, Y, r, r * 1.1, 0, "rgba(255,253,225,.55)"); circ(p, x - r * 0.3, Y - r * 0.35, r * 0.4, "#fff"); }
+  q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(c, 0, 0); q.restore();
+};
 
 /* ── A. Lap of honour ── */
 const FW = 300, FH = 196;
 const zafer = {
   cls: "boyali s1", title: "Interlagos", flat: 1, fit: 1, tilt: 1, box: [0.155, 0.176, 0.485, 0.212], ground: "#052a1a", ink: "#ffdf00",
-  sub: () => "1991: vites altıda takılı kaldı, yine kazandı",
+  sub: () => "<b>1991</b> Vites altıda takılı kaldı,<br>yine kazandı",
   full(o) {
     const K = kit(o, 360), { g, h, E, t } = K, u = g.getTransform().a, FX = 9, FY = 66, B = 396;
     paint(K, "sahne", (q) => {
@@ -117,12 +149,25 @@ const zafer = {
     g.restore();
     for (let i = 0; i < 30; i++) { const z = (rnd(i, 71) + t * 0.05) % 1; circ(g, 60 - z * 90, 388 - Math.sin(z * 3) * 26 * rnd(i, 72), 0.8 + 1.7 * rnd(i, 73), `rgba(245,250,240,${0.8 * (1 - z)})`); }
     rain(g, B, t, 105, 0.55, (x, y) => x < 160 && y < 90);
-    paint(K, "alt", (q) => {
-      q.fillStyle = lin(q, 0, B, 0, h, [[0, "#063321"], [1, "#03170e"]]); q.fillRect(0, B, 396, h);
-      for (let i = 0; i < 17; i++) { q.fillStyle = i % 2 ? "#f7f7f2" : "#0f9a45"; poly(q, [[i * 25 - 8, B], [i * 25 + 17, B], [i * 25 + 11, B + 7], [i * 25 - 14, B + 7]], q.fillStyle); }
-      q.font = '400 72px "U Yaris"'; q.textAlign = "center"; const w = 352 / q.measureText("Interlagos").width; q.save(); q.translate(198, 453); q.scale(w, w * 0.92); q.lineJoin = "round"; q.strokeStyle = "#020d08"; q.lineWidth = 9; q.strokeText("Interlagos", 2, 3); q.strokeStyle = GREEN; q.lineWidth = 5; q.strokeText("Interlagos", 1, 1.5); q.fillStyle = lin(q, 0, -50, 0, 10, [[0, "#fff27a"], [0.55, YELLOW], [1, "#f2b600"]]); q.fillText("Interlagos", 0, 0); q.restore();
-      gate(q, 340, 508);
+    /* the straight comes towards us, wet enough to mirror the scene */
+    paint(K, "asfalt", (q) => {
+      q.fillStyle = lin(q, 0, B, 0, h, [[0, "#27443a"], [0.35, "#13291f"], [1, "#06140d"]]); q.fillRect(0, B, 396, h);
     });
+    const d = u, src = g.canvas, M = 100;
+    for (let y = 0; y < M; y += 2.5) { const k = y / M, off = Math.sin(y / 3.4 + t / 5) * (0.8 + k * 3.2); g.globalAlpha = 0.62 * (1 - k) ** 0.8; g.drawImage(src, 0, (B - 5 - y * 1.04) * d, 396 * d, 2.6 * d, off, B + 7 + y, 396, 2.8); }
+    g.globalAlpha = 1;
+    paint(K, "yer", (q) => {
+      for (let i = 0; i < 5200; i++) { const y = B + 8 + rnd(i, 2) * (h - B), z = (y - B) / (h - B); q.fillStyle = i % 3 ? `rgba(0,8,4,${0.12 + 0.2 * z})` : `rgba(215,240,225,${0.05 + 0.1 * z})`; q.fillRect(rnd(i, 1) * 396, y, 0.8 + z * 1.5, 0.7 + z * 0.8); }
+      /* tyre lines and the edge line, run to one point behind the car */
+      for (const [a, b, c] of [[-150, -96, "rgba(0,6,3,.36)"], [-66, -22, "rgba(0,6,3,.3)"], [470, 540, "rgba(0,6,3,.36)"]]) poly(q, [[198 + (a - 198) * 0.42, B + 8], [198 + (b - 198) * 0.42, B + 8], [b, h], [a, h]], c);
+      for (let i = 0; i < 80; i++) { const y = B + 12 + rnd(i, 5) ** 1.5 * 205; q.fillStyle = ["rgba(255,223,0,.2)", "rgba(20,200,105,.17)", "rgba(235,250,240,.2)"][i % 3]; q.beginPath(); q.ellipse(rnd(i, 4) * 396, y, 8 + 26 * rnd(i, 6), 0.7 + rnd(i, 7), 0, 0, TAU); q.fill(); }
+      /* kerb, with a face and a shadow */
+      for (let i = -1; i < 14; i++) { const x = i * 31; poly(q, [[x + 7, B - 1], [x + 38, B - 1], [x + 33, B + 6], [x + 2, B + 6]], i % 2 ? "#f4f6ee" : "#12a24c"); poly(q, [[x + 2, B + 6], [x + 33, B + 6], [x + 33, B + 9.5], [x + 2, B + 9.5]], i % 2 ? "#b4bdb2" : "#07602b"); }
+      q.fillStyle = "rgba(255,255,255,.55)"; q.fillRect(0, B - 1, 396, 1); q.fillStyle = lin(q, 0, B + 9, 0, B + 18, [[0, "rgba(0,8,4,.65)"], [1, "rgba(0,8,4,0)"]]); q.fillRect(0, B + 9.5, 396, 9);
+      name(q, 198, 454, 346); gate(q, 334, 526);
+    });
+    for (let i = 0; i < 22; i++) { const v = rnd(i, 41) + t / 30, z = v % 1, n = Math.floor(v), x = rnd(i + n * 7, 42) * 396, y = B + 24 + rnd(i + n * 7, 43) * 190; g.strokeStyle = `rgba(215,240,228,${0.4 * (1 - z)})`; g.lineWidth = 0.9; g.beginPath(); g.ellipse(x, y, 1 + z * 13, 0.5 + z * 4.5, 0, 0, TAU); g.stroke(); }
+    rain(g, h, t, 40, 0.4, (x, y) => y < B);
   },
 };
 
