@@ -1,4 +1,5 @@
 import { TAU, kit } from "../kit";
+import { lower } from "../lower";
 
 /* Silverstone: a city underground map; the stations are the real corner names. */
 const theme = {
@@ -202,6 +203,7 @@ const theme = {
     g.fillRect(0, h * 0.572, 396, h);
     g.fillStyle = "#10206b";
     g.fillRect(0, h * 0.568, 396, 3);
+    lower(o, "silverstone");
   },
 };
 export default theme;

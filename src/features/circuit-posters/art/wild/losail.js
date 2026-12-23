@@ -1,4 +1,5 @@
 import { TAU, rnd, even, near } from "../kit";
+import { lower } from "../lower";
 
 /* Lusail: an atlas of the real sky above the track at the start; the track is the constellation in the middle. */
 const theme = {
@@ -201,6 +202,7 @@ const theme = {
         g.fillText("αβγδεζηθ"[k], e.x + (dx / l) * 14 * u, e.y + (dy / l) * 13 * u + 4 * u);
       }
     });
+    lower(o, "losail");
   },
 };
 export default theme;

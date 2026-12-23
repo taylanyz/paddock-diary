@@ -1,4 +1,5 @@
 import { TAU, rnd, kit, paint, rope, lin, rad, fig, outward } from "../kit";
+import { lower } from "../lower";
 
 /* Suzuka: the track is a cherry branch in full bloom, over water. */
 const theme = {
@@ -225,6 +226,7 @@ const theme = {
     g.fill();
     fig(g, "suzu", 351, h * 0.6 + 23, 33, "#fff0f4");
     fig(g, "ka", 351, h * 0.6 + 60, 33, "#fff0f4");
+    lower(o, "suzuka");
   },
 };
 export default theme;

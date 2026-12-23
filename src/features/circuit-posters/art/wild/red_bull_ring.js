@@ -1,6 +1,7 @@
 import { sunDisc, sunAt } from "../engine";
 import { TAU, rnd, even } from "../kit";
 import FIG from "../figures.json";
+import { lower } from "../lower";
 
 const CLEF = { d: FIG.clef.d, u: FIG.clef.u };
 
@@ -124,6 +125,7 @@ const theme = {
     g.restore();
     const S = sunAt(c, W, H);
     sunDisc(g, S.x, S.y, S.r, S.dusk);
+    lower(o, "red_bull_ring");
   },
   mount(a, c) {
     const li = a.parentNode,

@@ -1,4 +1,5 @@
 import { TAU, rnd, kit, paint, rope, rad, smooth } from "../kit";
+import { lower } from "../lower";
 
 /* Budapest: a colour cube whose top layer turns, and the lap turns with it. */
 const theme = {
@@ -119,6 +120,7 @@ const theme = {
     rope(g, Q, 14, "#fff");
     rope(g, Q, 9.4, "#0b0c12");
     rope(g, Q, 1.3, "#fff", [6, 6]);
+    lower(o, "hungaroring");
   },
 };
 export default theme;

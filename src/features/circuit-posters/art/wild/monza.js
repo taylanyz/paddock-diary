@@ -1,5 +1,6 @@
 import { rgb, css } from "../engine";
 import { TAU, rnd, near, pick, kit, paint, rope, lin } from "../kit";
+import { lower } from "../lower";
 
 /* Monza: the tifosi pour onto the track; the lap is a river of people in red. */
 const theme = {
@@ -234,6 +235,7 @@ const theme = {
       g.fill();
     }
     g.restore();
+    lower(o, "monza");
   },
 };
 export default theme;

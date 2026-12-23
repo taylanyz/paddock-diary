@@ -1,4 +1,5 @@
 import { TAU, rnd, layer, kit, paint, rope, rad } from "../kit";
+import { lower } from "../lower";
 
 /* Mexico City: carved stone rings grinding against each other around a turquoise track. */
 const theme = {
@@ -225,6 +226,7 @@ const theme = {
       g.fill();
       g.restore();
     }
+    lower(o, "rodriguez");
   },
 };
 export default theme;

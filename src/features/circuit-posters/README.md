@@ -1,6 +1,7 @@
 # Pist afişleri
 
 Sezon takvimindeki kartlar. Temayı sezon belirler: 2026 ve öncesi **sade** (`art/plain.js`), 2027 ve sonrası **varsayılan** (`art/wild/`, pistin kendisi başka bir şeye dönüşür). Bir pistin o sezona ait teması yoksa temel afiş çizilir.
+`art/lower.js`: on bir afişin (Suzuka, Silverstone, Spielberg, Spa, Hungaroring, Monza, Madrid, Austin, Mexico City, Las Vegas, Lusail) başlığın altındaki sahnesi. Podyum dolunca tekil figürler kalkar, fotoğraflara yer açılır.
 
 | Nerede | Ne |
 |---|---|

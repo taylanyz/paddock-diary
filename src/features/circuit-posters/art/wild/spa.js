@@ -1,5 +1,6 @@
 import { sunDisc } from "../engine";
 import { TAU, rnd, kit, rope } from "../kit";
+import { lower } from "../lower";
 
 /* Spa: a comic page; the sun shines in one panel while it pours in the next. */
 const theme = {
@@ -220,6 +221,7 @@ const theme = {
     g.strokeStyle = "#111";
     g.lineWidth = 3.4;
     g.strokeRect(m, y1 + 9, 396 - m * 2, h - y1 - 18);
+    lower(o, "spa");
   },
 };
 export default theme;

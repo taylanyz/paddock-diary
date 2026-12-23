@@ -1,5 +1,6 @@
 import { rgb, mix, css } from "../engine";
 import { TAU, rnd, kit, rope, lin, rad, fig, smooth } from "../kit";
+import { lower } from "../lower";
 
 /* Las Vegas: slot machine on the Strip, among chips and dice. */
 const theme = {
@@ -422,6 +423,7 @@ const theme = {
         g.ellipse(x, y, 4 * Math.abs(Math.cos(t / 6 + i)) + 0.5, 4.4, 0, 0, TAU);
         g.fill();
       }
+    lower(o, "vegas");
   },
 };
 export default theme;

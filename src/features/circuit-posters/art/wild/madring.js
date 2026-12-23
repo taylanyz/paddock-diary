@@ -1,4 +1,5 @@
 import { TAU, kit, paint, rope, rad } from "../kit";
+import { lower } from "../lower";
 
 /* Madrid: painted on a folding fan; the lap folds with the pleats. */
 const theme = {
@@ -172,6 +173,7 @@ const theme = {
     g.beginPath();
     g.arc(cx, cy, 2.6, 0, TAU);
     g.fill();
+    lower(o, "madring");
   },
 };
 export default theme;

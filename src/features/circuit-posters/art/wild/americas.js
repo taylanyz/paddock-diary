@@ -1,4 +1,5 @@
 import { TAU, rnd, kit, paint, trace, lin, rad } from "../kit";
+import { lower } from "../lower";
 
 /* Austin: live music capital. The lap is a guitar cable over the bat bridge. */
 const theme = {
@@ -233,6 +234,7 @@ const theme = {
       g.fill();
     };
     st(214, 48, 21 + (t ? Math.sin(t / 9) * 1.4 : 0), "#fff3d0");
+    lower(o, "americas");
   },
 };
 export default theme;
