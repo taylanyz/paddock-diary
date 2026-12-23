@@ -114,7 +114,7 @@ Pit duvarı seçildikten sonra aynı konseptte dört yorum daha:
 
 | Dosya | Fikir |
 | --- | --- |
-| `pit-ufuk.html` | **Seçilen yön.** Arka plan, seçilen yarışın afiş çizimi (yazısız, dev boy, `ORTA` ile ortalanır); askıda afiş ve geri sayım, 24 düğmeli takvim, altta pit monitörleri; bütün renkler yarışa göre değişir |
+| `pit-ufuk.html` | **Seçilen yön.** Üç arka plan denemesi, sol alttaki düğmeyle: Pist (dev çizgi, halkalar), Figürler (`sahne()`: afiş sahnesi pistsiz, kadraj `FIGUR`), Afiş (kadraj `ORTA`); askıda afiş ve geri sayım, 24 düğmeli takvim, altta pit monitörleri; bütün renkler yarışa göre değişir |
 | `pit-afis.html` | Pit duvarı ile afiş duvarı: sarı duvarda dev afiş, askıda monitörler, altta takvim afişleri |
 | `pit-retro.html` | 1976: ahşap, tüplü televizyon, çevirmeli pano, kronometreler, kasetler |
 | `pit-masa.html` | Kuşbakışı pit masası: tablet, zaman kâğıdı, telsiz; takvim 24 lastik |
