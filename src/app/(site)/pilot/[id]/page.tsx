@@ -8,6 +8,7 @@ import { buttonClass, DriverAvatar } from "@/components/ui";
 import { StatCard, WeekGroups } from "@/features/search/components/WeekGroups";
 import { getDriverName, getDriverPage } from "@/features/search/queries";
 import { DriverPace } from "@/features/pace/components/DriverPace";
+import { DriverPits } from "@/features/pit-stops/components/DriverPits";
 import { DriverRadioArchive } from "@/features/team-radio/components/DriverRadioArchive";
 import { teamColor } from "@/server/queries/format";
 import { DriverSeason, getSeasonData, latestSeasonYear } from "@/features/season-stats";
@@ -89,6 +90,12 @@ async function DriverContent({ params }: { params: Params }) {
       {year && season && (
         <Suspense fallback={<div aria-busy aria-label="Tempo karşılaştırması yükleniyor" className="h-96 animate-pulse rounded-xl bg-surface" />}>
           <DriverPace driverId={driver.id} data={season} />
+        </Suspense>
+      )}
+
+      {season && (
+        <Suspense fallback={<div aria-busy aria-label="Pit ve lastik özeti yükleniyor" className="h-96 animate-pulse rounded-xl bg-surface" />}>
+          <DriverPits driverId={driver.id} data={season} />
         </Suspense>
       )}
 

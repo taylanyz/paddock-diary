@@ -76,3 +76,15 @@ test("driverStints fills open lap bounds and normalises compounds", () => {
     { fromLap: 45, toLap: 58, compound: "UNKNOWN", ageAtStart: null },
   ]);
 });
+
+test("driverStints drops tyres that were swapped on the grid", () => {
+  const row = { tyre_age_at_start: 0 };
+  const stints = driverStints(
+    [
+      { ...row, stint_number: 1, lap_start: 1, lap_end: 1, compound: "INTERMEDIATE" },
+      { ...row, stint_number: 2, lap_start: 1, lap_end: 11, compound: "MEDIUM" },
+    ],
+    11,
+  );
+  assert.deepEqual(stints, [{ fromLap: 1, toLap: 11, compound: "MEDIUM", ageAtStart: 0 }]);
+});

@@ -119,12 +119,18 @@ export type Stint = { fromLap: number; toLap: number; compound: Compound; ageAtS
 
 const COMPOUNDS: Compound[] = ["SOFT", "MEDIUM", "HARD", "INTERMEDIATE", "WET"];
 
-/** Stints of one car in running order, with missing lap bounds filled in. */
+/**
+ * Stints of one car in running order, with missing lap bounds filled in. Tyres
+ * swapped on the grid leave a stint that starts on the same lap as the next
+ * one; it was never raced, so it is dropped.
+ */
 export function driverStints(
   rows: { stint_number: number; lap_start: number | null; lap_end: number | null; compound: string | null; tyre_age_at_start: number | null }[],
   lastLap: number,
 ): Stint[] {
-  const sorted = [...rows].sort((a, b) => a.stint_number - b.stint_number);
+  const sorted = [...rows]
+    .sort((a, b) => a.stint_number - b.stint_number)
+    .filter((r, i, all) => r.lap_start == null || all[i + 1]?.lap_start !== r.lap_start);
   return sorted.map((r, i) => {
     const prev = sorted[i - 1];
     const next = sorted[i + 1];

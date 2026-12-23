@@ -9,6 +9,7 @@ import "dotenv/config";
 import { db } from "@/lib/db";
 import { stats } from "@/server/ingest/http";
 import { importSeason } from "@/server/ingest/import-season";
+import { prefetchRaceData } from "@/server/ingest/race-data";
 
 async function main() {
   const args = process.argv.slice(2);
@@ -23,6 +24,10 @@ async function main() {
     skipOpenF1: args.includes("--no-openf1"),
     log: (m) => console.log(m),
   });
+  if (!args.includes("--no-openf1")) {
+    console.log("Pit ve lastik verisi:");
+    summary.warnings.push(...(await prefetchRaceData(year, (m) => console.log(m))));
+  }
   const secs = ((Date.now() - started) / 1000).toFixed(1);
   console.log(
     `\n${year} tamam (${secs} sn): ${summary.meetings} yarış haftası, ${summary.sessions} seans, ` +

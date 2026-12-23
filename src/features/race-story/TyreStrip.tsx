@@ -1,17 +1,5 @@
-import type { Compound } from "./lib/race";
 import type { RaceDriver } from "./server";
-
-const COMPOUND: Record<Compound, { label: string; short: string; bg: string; fg: string }> = {
-  SOFT: { label: "Yumuşak", short: "S", bg: "var(--tyre-soft)", fg: "var(--bg-base)" },
-  MEDIUM: { label: "Orta", short: "M", bg: "var(--tyre-medium)", fg: "var(--bg-base)" },
-  HARD: { label: "Sert", short: "H", bg: "var(--tyre-hard)", fg: "var(--bg-base)" },
-  INTERMEDIATE: { label: "Ara", short: "I", bg: "var(--tyre-inter)", fg: "var(--bg-base)" },
-  WET: { label: "Yağmur", short: "W", bg: "var(--tyre-wet)", fg: "var(--text-primary)" },
-  UNKNOWN: { label: "Bilinmiyor", short: "?", bg: "var(--bg-raised)", fg: "var(--text-muted)" },
-};
-
-// Stints started on used tyres get diagonal hatching (colour alone never carries meaning).
-const USED_PATTERN = "repeating-linear-gradient(135deg, rgba(0,0,0,0.22) 0 3px, transparent 3px 7px)";
+import { CompoundLegend, StintBar } from "./StintBar";
 
 /** Lastik şeridi: each driver's stints as coloured bars along the race laps. */
 export function TyreStrip({ drivers, laps }: { drivers: RaceDriver[]; laps: number }) {
@@ -23,16 +11,7 @@ export function TyreStrip({ drivers, laps }: { drivers: RaceDriver[]; laps: numb
     <div>
       <div className="mb-3 flex items-center justify-between">
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted">Lastik şeridi · {laps} tur</p>
-        <ul className="flex gap-4 font-mono text-[11px] uppercase tracking-widest text-muted" aria-label="Lastik türleri">
-          {(Object.keys(COMPOUND) as Compound[])
-            .filter((c) => used.has(c))
-            .map((c) => (
-              <li key={c} className="flex items-center gap-1.5">
-                <span aria-hidden className="inline-block size-3 rounded-full" style={{ background: COMPOUND[c].bg }} />
-                {COMPOUND[c].label}
-              </li>
-            ))}
-        </ul>
+        <CompoundLegend used={used} />
       </div>
 
       <ol className="space-y-1" aria-label="Pilotların lastik stint'leri, bitiş sırasına göre">
@@ -50,34 +29,7 @@ export function TyreStrip({ drivers, laps }: { drivers: RaceDriver[]; laps: numb
               {d.stints.length === 0 && (
                 <span className="absolute inset-0 flex items-center px-2 font-mono text-[10px] text-muted">veri yok</span>
               )}
-              <ul aria-label={`${d.code} stint'leri`}>
-                {d.stints.map((s, i) => {
-                  const c = COMPOUND[s.compound];
-                  const n = s.toLap - s.fromLap + 1;
-                  const age = s.ageAtStart ? `${s.ageAtStart} tur kullanılmış` : "yeni";
-                  const text = `${c.label}, tur ${s.fromLap}–${s.toLap} (${n} tur, ${age})`;
-                  return (
-                    <li
-                      key={i}
-                      title={text}
-                      className="absolute inset-y-0 flex items-center overflow-hidden rounded-sm border-r-2 border-surface px-1.5 font-mono text-[10px] font-medium"
-                      style={{
-                        left: pct(s.fromLap - 1),
-                        width: pct(n),
-                        background: c.bg,
-                        color: c.fg,
-                        backgroundImage: s.ageAtStart ? USED_PATTERN : undefined,
-                      }}
-                    >
-                      <span aria-hidden>
-                        {c.short}
-                        {n >= 6 && ` ${n}`}
-                      </span>
-                      <span className="sr-only">{text}</span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <StintBar stints={d.stints} laps={laps} label={`${d.code} stint'leri`} />
             </div>
           </li>
         ))}

@@ -105,7 +105,7 @@ Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅
 ### Pilot ve takım sayfaları · veri
 - ✅ (23 Aralık 2026) **Telsiz arşivi:** pilotun sezondaki bütün telsiz kayıtları yarış yarış, sayfadan dinlenebilir; nota iliştirme aynı kalır.
 - ✅ (23 Aralık 2026) **Tempo:** takım arkadaşıyla sıralama (Q3/en iyi tur farkı) ve yarış temposu (ortalama tur, temiz turlar) karşılaştırması.
-- [ ] **Pit ve lastik özeti:** ortalama ve en hızlı pit süresi, kullandığı lastik stratejileri.
+- ✅ (23 Aralık 2026) **Pit ve lastik özeti:** ortalama ve en hızlı pit süresi, kullandığı lastik stratejileri.
 - [ ] **En iyi / en kötü pistler:** pilotun en çok ve en az puan topladığı pistler.
 - [ ] **Kariyer:** Jolpica'dan bütün yılları, takımları, şampiyona sıraları, galibiyet/pole/podyum toplamları (2023 öncesi dahil).
 - [ ] **İki pilotu karşılaştırma:** herhangi iki pilotu yan yana koyan sayfa (sezon, kariyer, kafa kafaya).

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { buttonClass } from "@/components/ui";
+import { TeamPits } from "@/features/pit-stops/components/TeamPits";
 import { StatCard, WeekGroups } from "@/features/search/components/WeekGroups";
 import { getTeamName, getTeamPage } from "@/features/search/queries";
 import { teamColor } from "@/server/queries/format";
@@ -74,6 +75,12 @@ async function TeamContent({ params }: { params: Params }) {
       </header>
 
       {season && <TeamSeason data={season} teamId={team.id} />}
+
+      {season && (
+        <Suspense fallback={<div aria-busy aria-label="Pit stop özeti yükleniyor" className="h-96 animate-pulse rounded-xl bg-surface" />}>
+          <TeamPits teamId={team.id} data={season} />
+        </Suspense>
+      )}
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="Not" value={notes.length} note="takımın pilotlarını etiketlediğin notlar" />
