@@ -1,0 +1,54 @@
+<!-- title: Pit duvarı, ufuk -->
+<!-- fonts: Chakra Petch, Anton -->
+<style>
+@property --z{syntax:"<color>";inherits:true;initial-value:#8d3f24}
+body{--z:#8d3f24;transition:--z .9s;background:color-mix(in oklab,var(--z) 28%,#141d24);color:#f3f7f6;font-family:"Chakra Petch",sans-serif;font-weight:500;overflow-x:hidden}
+.s{position:relative;height:640px;min-width:1240px;overflow:hidden;background:linear-gradient(color-mix(in oklab,var(--z) 48%,#0b1524),color-mix(in oklab,var(--z) 58%,#ffd9a0) 50%,color-mix(in oklab,var(--z) 18%,#ffe9c4) 65%)}
+.s>svg{position:absolute;inset:0;width:100%;height:100%}
+.uz{fill:color-mix(in oklab,var(--z) 62%,#5b6c7c)}.or{fill:color-mix(in oklab,var(--z) 58%,#22303a)}.ya{fill:color-mix(in oklab,var(--z) 46%,#16242a)}.cim{fill:color-mix(in oklab,var(--z) 70%,#39513a)}.cim2{fill:color-mix(in oklab,var(--z) 62%,#2c412f)}
+.ic{position:relative;width:1400px;max-width:97%;margin:auto;height:100%}
+header{position:relative;z-index:6;display:flex;align-items:center;gap:6px;padding-top:18px}header b{font:400 34px/1 "Anton";margin-right:auto}header a{padding:9px 18px;border-radius:30px}header a:hover{background:#fff;color:#14202a}header a:last-child{background:#fff;color:#14202a;font-weight:700}
+.pano{position:absolute;left:0;top:84px;z-index:4;width:326px}.pano::before,.pano::after{content:"";position:absolute;top:100%;width:16px;height:200px;background:linear-gradient(90deg,#dbe5e8,#7e8e95)}.pano::before{left:52px}.pano::after{right:52px}
+.pano>div{padding:10px;background:#1b252b;border-radius:5px;box-shadow:0 16px 30px #0007}
+.tak{position:absolute;z-index:3;left:392px;right:0;top:92px}
+.kiris{position:relative;background:#182228;border-radius:8px;padding:18px 26px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;box-shadow:inset 0 0 0 4px #2e3d45,0 16px 24px #0005}
+.kiris::before,.kiris::after{content:"";position:absolute;top:100%;width:22px;height:330px;background:repeating-linear-gradient(135deg,#2e3d45 0 8px,#8fa1a9 8px 12px)}.kiris::before{left:18px}.kiris::after{right:18px}
+.kiris h1{font:400 74px/1.02 "Anton";white-space:nowrap}.kiris p{font-size:19px;color:#c9d6d8;margin-top:4px}
+.led{text-align:right;color:#ffcf3a;font-variant-numeric:tabular-nums}.led strong{font-size:112px;line-height:.86;font-weight:700}.led span{font-size:24px;font-weight:700}
+.isik{position:absolute;left:50%;top:calc(100% - 4px);transform:translateX(-50%);display:flex;gap:12px;background:#0f171b;padding:12px 16px;border-radius:0 0 10px 10px}.isik i{width:30px;height:30px;border-radius:50%;background:#3b1418}.isik i.y{background:#ff3030;box-shadow:0 0 20px #ff3030}
+.ok{position:absolute;z-index:6;bottom:26px;right:0;display:flex;gap:10px}.ok button{width:54px;height:54px;border-radius:50%;background:#fff;color:#14202a;font-size:26px;font-weight:700;box-shadow:0 5px 0 #0004}.ok button:hover{background:#ffcf3a}
+.tus{position:relative;z-index:5;min-width:1240px;background:color-mix(in oklab,var(--z) 45%,#dfe7e8);padding:12px 0 14px;box-shadow:0 -10px 24px #0004,inset 0 4px 0 #fff8}
+.tus>div{width:1400px;max-width:97%;margin:auto;display:grid;grid-template-columns:repeat(24,1fr);gap:6px}
+.tus button{height:64px;border-radius:7px;background:var(--r);color:var(--y);font-weight:700;font-size:19px;line-height:1;box-shadow:0 5px 0 color-mix(in srgb,var(--r),#000 42%),0 0 0 2px #14202a;transition:transform .1s,box-shadow .1s}.tus small{display:block;font-size:12.5px;margin-top:5px}.tus button:hover{filter:brightness(1.12)}.tus [aria-pressed=true]{transform:translateY(5px);box-shadow:0 0 0 2px #14202a,0 0 0 6px #ffcf3a}
+.kon{min-width:1240px;padding:26px 0 54px;background:linear-gradient(color-mix(in oklab,var(--z) 32%,#33434c),color-mix(in oklab,var(--z) 28%,#141d24))}.kon>div{width:1400px;max-width:97%;margin:auto;display:grid;grid-template-columns:1.15fr .95fr 1.2fr .8fr;gap:20px}
+.ek{background:color-mix(in oklab,var(--z) 14%,#0b1318);border-radius:12px;padding:16px 20px 18px;box-shadow:0 0 0 7px #10181d,0 0 0 9px #55666f,0 16px 22px #0006;min-width:0}.ek h2{font-size:21px;font-weight:700;margin-bottom:10px;color:#ffcf3a}
+.ek li{position:relative}.pu li{display:grid;grid-template-columns:24px 1fr 60px;align-items:center;height:37px;font-size:18px;font-weight:700}.pu li::after{content:"";position:absolute;left:24px;bottom:1px;height:4px;width:calc((100% - 24px)*var(--o));background:var(--c);border-radius:4px}.pu li span:last-child{text-align:right}
+.son li{display:flex;align-items:center;gap:12px;height:48px;font-size:18px;font-weight:700}.son i{width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;color:#0c1418}.son span:last-child{margin-left:auto;font-weight:500;font-size:16px}
+.no li{padding:0 0 11px;font-size:16px;line-height:1.36}.no small{display:block;color:#b8c8ca;font-size:14px}
+.ben strong{font-size:52px;line-height:1;font-weight:700}.ben p{font-size:16px;margin-bottom:12px;color:#d4dfe0}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+<div class="s"><svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="man"></svg>
+<div class="ic"><header><b>Padok Günlüğü</b><a href="#">Sezon</a><a href="#">Günlüğüm</a><a href="#">Pilotlar</a><a href="#">Pistler</a><a href="#">Ara</a></header>
+<div class="pano"><div><ol id="afis"></ol></div></div>
+<div class="tak"><div class="kiris"><div><h1 id="ad" lang="en"></h1><p id="bil"></p></div><div class="led"><strong id="gun"></strong><br><span id="saat"></span></div><div class="isik" id="isik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="ok"><button type="button" data-yon="-1" aria-label="Önceki yarış">‹</button><button type="button" data-yon="1" aria-label="Sonraki yarış">›</button></div></div></div>
+<nav class="tus" aria-label="2027 takvimi"><div id="tus"></div></nav>
+<main class="kon"><div><section class="ek pu"><h2 id="ph"></h2><ol id="pu"></ol></section><section class="ek son"><h2 id="sh"></h2><ol id="son"></ol></section><section class="ek no"><h2>Telsiz: son notlarım</h2><ul id="no"></ul></section><section class="ek ben"><h2>Benim sezonum</h2><div id="ben"></div></section></div></main>
+<script>
+const UF=398,mer=t=>{const u=1-t;return 900+Math.sin(u*3.5+.25)*190*u-90*t*t},gen=t=>7+330*t**2.1,ypos=t=>UF+242*t**1.55;
+{let s=`<path class="uz" d="M0 398V330Q120 262 260 318T560 300T840 322T1130 270T1440 330V398Z"/><path class="or" d="M0 398V366Q200 320 430 362T900 356T1440 352V398Z"/>`;
+s+=`<path class="ya" d="M560 398L590 338H820L838 398ZM1090 398L1106 322H1440V398Z"/>`;for(let i=0;i<520;i++){const l=i%2,x=l?600+R(i)*216:1114+R(i)*320,y=l?344+R(i,2)*46:330+R(i,2)*60;s+=`<circle cx="${x|0}" cy="${y|0}" r="2" fill="${["#fff","#ffcf3a","#ff6a4d","#8fd3e8"][i%4]}" opacity=".7"/>`}
+s+=`<rect class="cim" y="398" width="1440" height="242"/>`;for(let i=0;i<9;i++){const a=ypos(i/9),b=ypos((i+.5)/9);s+=`<rect class="cim2" y="${a}" width="1440" height="${b-a}"/>`}
+const N=76;for(let i=0;i<N;i++){const a=i/N,b=(i+1)/N,q=(k,ex)=>[mer(k)-gen(k)*ex,mer(k)+gen(k)*ex],[x1,x2]=q(a,1.13),[x3,x4]=q(b,1.13),[c1,c2]=q(a,1),[c3,c4]=q(b,1),y=ypos(a),z=ypos(b)+.6;s+=`<path d="M${x1} ${y}H${x2}L${x4} ${z}H${x3}Z" fill="${(i>>1)%2?"#fff":"#d8232f"}"/><path d="M${c1} ${y}H${c2}L${c4} ${z}H${c3}Z" fill="${(i>>1)%2?"#434c53":"#3d464c"}"/>`;if(i%6<3){const w=gen(a)*.022;s+=`<path d="M${mer(a)-w} ${y}H${mer(a)+w}L${mer(b)+w} ${z}H${mer(b)-w}Z" fill="#fff" opacity=".85"/>`}}
+const araba=(id,c)=>`<g id="${id}" style="visibility:hidden"><ellipse cy="2" rx="62" ry="8" fill="#0005"/><path d="M-60 -34H-36V0H-60ZM36 -34H60V0H36Z" fill="#12181c"/><path d="M-66 -12H66V-3H-66Z" fill="#12181c"/><path d="M-20 -4L-13 -44Q0 -54 13 -44L20 -4Z" fill="${c}"/><path d="M-48 -60H48V-50H-48Z" fill="${c}"/><path d="M-3 -52H3V-40H-3Z" fill="#12181c"/><circle cy="-38" r="8" fill="#fff"/><path d="M-8 -39H8V-34H-8Z" fill="#12181c"/></g>`;
+$("#man").innerHTML=`<g shape-rendering="crispEdges">${s}</g>`+araba("a1","#ff5a36")+araba("a2","#38b6d8")}
+{const ar=[$("#a1"),$("#a2")];const f=n=>{if(sakin){ar.forEach(e=>e.style.visibility="hidden");return}ar.forEach((e,i)=>{const p=((n/5200+i*.17)%1.5);if(p>1){e.style.visibility="hidden";return}const t=p**1.7,k=gen(t)/330*1.25;e.style.visibility="visible";e.setAttribute("transform",`translate(${mer(t)+(i?-.36:.34)*gen(t)} ${ypos(t)}) scale(${k})`)});requestAnimationFrame(f)};if(!sakin)requestAnimationFrame(f);hareketDugmesi(()=>requestAnimationFrame(f))}
+$("#tus").innerHTML=V.next.map((r,i)=>{const c=renk(r.poster);return `<button type="button" data-sec="${i}" style="--r:${c.ground};--y:${c.ink}" aria-label="${esc(r.name)}">${r.round}<small lang="en">${esc(({"Saudi Arabian":"KSA",Austrian:"AUT",British:"GBR","United States":"USA","Las Vegas":"LVG","São Paulo":"SAO"})[r.short]??r.short.slice(0,3).toUpperCase())}</small></button>`}).join("");
+let sn;secici((r)=>{document.body.style.setProperty("--z",renk(r.poster).ground);afisK($("#afis"),r.poster,306);$("#ad").textContent=r.short+" GP";$("#bil").textContent=`Tur ${r.round}/${V.next.length}, ${hafta(r)}, start ${startSaati(r)} TSİ${r.sprint?", sprint":""}`;
+const t=()=>{const k=kalan(r);$("#gun").textContent=k.gun;$("#saat").textContent=`gün ${k.saat}`;$$("#isik i").forEach((e,n)=>e.classList.toggle("y",n<=k.sn%60%6))};clearInterval(sn);t();sn=setInterval(t,1000)});
+$("#ph").textContent=`${V.year} şampiyonası`;$("#pu").innerHTML=V.drivers.slice(0,7).map((d,i)=>`<li style="--c:${d.color};--o:${d.points/SAMP.points}"><span>${i+1}</span><span lang="en">${esc(d.last)}</span><span>${puan(d.points)}</span></li>`).join("");
+$("#sh").innerHTML=`<span lang="en">${esc(V.last.name)}</span>`;$("#son").innerHTML=podyum.map(p=>`<li style="--c:${p.color}"><i>${p.pos}</i><span lang="en">${esc(p.last)}</span><span>${esc(p.time)}</span></li>`).join("")+`<li style="font-size:17px;height:auto;padding-top:14px;display:block">Puanım ${V.last.score??"–"}/10${V.last.dotw?`<br>Haftanın pilotu <span lang="en" style="font-weight:700;font-size:17px">${esc(V.last.dotw)}</span>`:""}</li>`;
+$("#no").innerHTML=V.notes.map(n=>`<li><small><span lang="en">${esc(n.where)}</span>, ${n.session}</small>${esc(kes(n.text,84))}</li>`).join("");
+$("#ben").innerHTML=`<strong>${V.mine.rated}/${V.mine.total}</strong><p>yarış puanladım</p><strong>${ort}</strong><p>ortalama puanım</p><p style="margin:0">En iyisi ${V.mine.best?esc(V.mine.best.name):"–"},<br>${V.mine.notes} not yazdım</p>`;
+</script>

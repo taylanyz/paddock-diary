@@ -110,6 +110,15 @@ Beş ayrı site teması; her biri tek dosyalık bir sayfa, gerçek veri ve siten
 | `garaj.html` | Gece garajı: açılan kepenk, neon, örtülü araba, ışık şalteri, takvim çekmeceleri |
 | `yol.html` | Sezon yolu: 24 yarış tek pistte, araba kaydırdıkça ilerler, zemin afişlerin rengini alır |
 
+Pit duvarı seçildikten sonra aynı konseptte dört yorum daha:
+
+| Dosya | Fikir |
+| --- | --- |
+| `pit-ufuk.html` | Duvarın arkasındaki pist: start köprüsü, ışıklar, geçen arabalar; bütün sahne seçilen yarışın rengini alır |
+| `pit-afis.html` | Pit duvarı ile afiş duvarı: sarı duvarda dev afiş, askıda monitörler, altta takvim afişleri |
+| `pit-retro.html` | 1976: ahşap, tüplü televizyon, çevirmeli pano, kronometreler, kasetler |
+| `pit-masa.html` | Kuşbakışı pit masası: tablet, zaman kâğıdı, telsiz; takvim 24 lastik |
+
 1. `node taslaklar/kaynak/anasayfa/olustur.mjs veri` veritabanından `veri.json` üretir (kişisel notlar içerir, git'e girmez).
 2. `node taslaklar/kaynak/anasayfa/olustur.mjs [ad …]` → `taslaklar/anasayfa-<ad>.html`.
 

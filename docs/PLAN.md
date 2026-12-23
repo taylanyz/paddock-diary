@@ -129,7 +129,7 @@ Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅
 ### Site teması ve ana sayfa (23 Aralık 2026, taslak aşaması)
 Amaç: ana sayfa ve sitenin geri kalanı, afişler kadar kendine özgü dursun. Sıra önemli, çünkü seçilen tema yarış sayfalarının iskeletini de belirler.
 1. ✅ **Beş ana sayfa taslağı** (`taslaklar/anasayfa-*.html`, kaynak `taslaklar/kaynak/anasayfa/`): pit duvarı, yarış defteri, afiş duvarı, gece garajı, sezon yolu. Gerçek veri, gerçek afişler; siteye dokunulmaz.
-2. [ ] **Seçim:** kullanıcı birini ya da iki taslağın karışımını seçer; gerekirse bir ayrıntı turu daha.
+2. [ ] **Seçim:** konsept pit duvarı (23 Aralık 2026). Dört yorum daha çizildi: ufuk, afişli, 1976, kuşbakışı masa (`taslaklar/anasayfa-pit-*.html`); kullanıcı birini ya da karışımını seçecek.
 3. [ ] **Ortak parçalar:** menü, başlık, kart, sekme, tablo ve düğmeler seçilen temayla; renk ve yazı `globals.css` değişkenlerinden.
 4. [ ] **Ana sayfa** siteye taşınır: yarış haftası, sezon içi ve kış arası halleriyle.
 5. [ ] **Yarış sayfaları afişin paletini alır:** pist başına 4-5 renk (zemin tonu, vurgu, çizgi, yazı), üst bölümde afişin çizimi. Takım, lastik ve bayrak/olay renkleri değişmez; zemin koyu kalır; bütün paletlerin kontrastı testle denetlenir.

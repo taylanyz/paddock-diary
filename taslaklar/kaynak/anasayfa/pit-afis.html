@@ -1,0 +1,45 @@
+<!-- title: Pit duvarı, afişli -->
+<!-- fonts: Anton, Chakra Petch, Caveat, Rubik Dirt -->
+<style>
+body{background:#f4b81c;color:#1b1a17;font-family:"Chakra Petch",sans-serif;font-weight:500;overflow-x:hidden}
+.d{position:relative;min-width:1300px;overflow:hidden;background:#f4b81c}
+#bet{position:absolute;inset:0;width:100%;height:100%}
+.ic{position:relative;width:1400px;margin:auto}
+header{display:flex;align-items:center;gap:4px;height:84px}header b{font:400 44px/1 "Rubik Dirt";margin-right:auto}header a{font:400 20px/1 "Anton";padding:12px 18px}header a:hover{background:#1b1a17;color:#f4b81c}header a:last-child{background:#1b1a17;color:#f4b81c}
+.ust{position:relative;display:grid;grid-template-columns:372px 1fr 330px;gap:34px;height:640px}
+.ray{position:absolute;z-index:0;left:392px;right:-400px;top:26px;height:30px;background:linear-gradient(#4e5458,#23282b 40%,#3c4347);box-shadow:0 8px 12px #0004}
+.kagit{position:relative;filter:drop-shadow(0 8px 8px #0005)}.kagit>div{position:relative}.kagit>div::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(96deg,#0000 30%,#0002 30.5%,#fff3 31%,#0000 32%,#0000 68%,#0002 68.4%,#fff3 69%,#0000 70%),linear-gradient(6deg,#0000 47%,#0002 47.5%,#fff2 48%,#0000 49%)}
+.kagit.yeni{animation:yap .55s cubic-bezier(.2,1.3,.4,1)}@keyframes yap{from{transform:rotate(7deg) scale(1.22) translateY(-30px);opacity:.2}}
+.mon{position:relative;z-index:1;border:13px solid #1a1e20;border-bottom-width:30px;border-radius:12px;background:#0e2025;color:#e8f6f3;box-shadow:0 20px 26px #0006,inset 0 0 0 2px #000}
+.mon::before{content:"";position:absolute;left:50%;bottom:calc(100% + 13px);width:40px;height:44px;margin-left:-20px;background:linear-gradient(90deg,#4e5458,#23282b)}
+.et{position:absolute;bottom:-27px;font:700 17px/1.2 "Caveat";background:#fff;color:#1b1a17;padding:1px 12px;transform:rotate(-1.5deg);border-radius:2px}
+.orta{margin-top:70px;align-self:start}.orta .bas{display:flex;justify-content:space-between;align-items:start;padding:18px 24px 0}.orta h1{font:400 58px/1 "Anton"}.orta p{font-size:17px;color:#a9cdc8;margin-top:6px}
+.say{text-align:right}.say strong{display:block;font-size:92px;line-height:.84;color:#ffcf3a;font-variant-numeric:tabular-nums}.say span{font-size:20px;font-weight:700;color:#ffcf3a;font-variant-numeric:tabular-nums}
+.har{display:block;width:100%;height:292px;margin-top:6px}
+.alt{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #25444a}.alt div{padding:11px 16px;font-size:16px;font-weight:700;border-left:2px solid #25444a}.alt div:first-child{border:0}.alt small{display:block;font-weight:500;color:#a9cdc8;font-size:14px}
+.sag{margin-top:70px}.kul li{display:grid;grid-template-columns:26px 6px 1fr auto;gap:10px;align-items:center;height:43px;padding:0 14px;border-top:1px solid #1d3a40;font-size:18px;font-weight:700}.kul i{height:25px;border-radius:2px;background:var(--c)}.kul h2{font-size:17px;padding:10px 14px}
+.notlar{position:relative;z-index:3;display:flex;gap:26px;margin:14px 0 26px 392px}.notlar a,.notlar div{flex:1;background:#fff;padding:16px 18px;font:700 23px/1.12 "Caveat";box-shadow:0 8px 12px #0003}.notlar a:nth-child(1){transform:rotate(-1.6deg)}.notlar a:nth-child(2){transform:rotate(1deg);background:#ffd9e2}.notlar a:nth-child(3){transform:rotate(-.6deg);background:#d9f2ff}.notlar small{font:700 14px "Chakra Petch";display:block;margin-bottom:5px}
+.notlar .ben{background:#1b1a17;color:#f4b81c;font:400 21px/1.34 "Anton";transform:rotate(1.4deg)}
+h2.tk{font:400 62px/1 "Rubik Dirt";margin:6px 0 16px}
+.duv{display:grid;grid-template-columns:repeat(8,1fr);gap:0;padding-bottom:70px;margin:0 -24px}
+.duv button{display:block;width:196px;text-align:left;margin:0 -10px -26px;transform:rotate(var(--a));transition:transform .22s;filter:drop-shadow(0 5px 5px #0005)}.duv button:hover,.duv button:focus-visible{transform:scale(1.13);z-index:5;position:relative}.duv [aria-pressed=true]{opacity:.28;filter:grayscale(1)}
+.zem{height:70px;background:repeating-linear-gradient(135deg,#1b1a17 0 34px,#f4b81c 34px 68px);border-top:10px solid #1b1a17}
+</style>
+<div class="d"><canvas id="bet" aria-hidden="true"></canvas><div class="ic">
+<header><b>Padok Günlüğü</b><a href="#">Sezon</a><a href="#">Günlüğüm</a><a href="#">Pilotlar</a><a href="#">Pistler</a><a href="#">Ara</a></header>
+<main><div class="ust"><div class="ray"></div><div class="kagit" id="kag"><div style="transform:rotate(-1.4deg);width:384px;margin-top:4px"><ol id="afis"></ol></div></div>
+<section class="mon orta"><div class="bas"><div><h1 id="ad" lang="en"></h1><p id="bil"></p></div><div class="say"><strong id="gun"></strong><span id="saat"></span></div></div><svg class="har" id="har" viewBox="0 0 600 292" role="img" aria-label="Pist haritası"></svg><div class="alt" id="alt"></div><span class="et" style="left:22px" id="etk"></span><span class="et" style="right:22px;transform:rotate(1deg)" id="orn" hidden>araç konumları örnek</span></section>
+<section class="mon sag kul"><h2 id="kh"></h2><ol id="kul"></ol><span class="et" style="right:20px;transform:rotate(1.2deg)">şampiyona</span></section></div>
+<div class="notlar" id="not"></div>
+<h2 class="tk" id="tk"></h2><div class="duv" id="duv"></div></main></div><div class="zem"></div></div>
+<script>
+$("#kh").textContent=`${V.year} puan durumu`;$("#kul").innerHTML=V.drivers.map((d,i)=>`<li><span>${i+1}</span><i style="--c:${d.color}"></i><span lang="en">${esc(d.last)}</span><span>${puan(d.points)}</span></li>`).join("");
+$("#not").innerHTML=V.notes.map(n=>`<a href="#"><small><span lang="en">${esc(n.where)}</span>, ${n.session}</small>${esc(kes(n.text,88))}</a>`).join("")+`<div class="ben">${V.mine.rated}/${V.mine.total} yarış puanladım<br>Ortalamam ${ort}<br>En iyisi ${V.mine.best?esc(V.mine.best.name):"–"}</div>`;
+$("#tk").textContent=`${V.year+1} takvimi`;$("#duv").innerHTML=V.next.map((r,i)=>`<button type="button" data-sec="${i}" style="--a:${((R(i,2)-.5)*6).toFixed(1)}deg" aria-label="${esc(r.name)}"><ol></ol></button>`).join("");$$("#duv ol").forEach((e,i)=>afisK(e,V.next[i].poster,196));
+let sn,ilk=true;const yine=secici(r=>{const p=r.poster,d=cizgi(p,600,292,26),z=renk(p);afisK($("#afis"),p,384);const k=$("#kag");k.classList.remove("yeni");if(!ilk&&!sakin){void k.offsetWidth;k.classList.add("yeni")}if(!ilk)scrollTo({top:0,behavior:sakin?"auto":"smooth"});ilk=false;
+$("#etk").textContent=r===V.next[0]?"sıradaki yarış":"seçtiğin yarış";$("#orn").hidden=sakin;$("#ad").textContent=r.short+" GP";$("#bil").textContent=`Tur ${r.round}/${V.next.length}, ${p.city??p.country}`;
+$("#har").innerHTML=`<path d="${d}" fill="none" stroke="#2c545b" stroke-width="17" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e8f6f3" stroke-width="5" stroke-linejoin="round"/>${sakin?"":V.drivers.slice(0,6).map((q,i)=>`<g><circle r="9" fill="${q.color}" stroke="#0e2025" stroke-width="2.5"/><text y="-13" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${esc(q.code)}</text><animateMotion dur="24s" begin="${-(24-i*1.05)}s" repeatCount="indefinite" path="${d}"/></g>`).join("")}`;
+$("#alt").innerHTML=`<div><small>Hafta</small>${hafta(r)}</div><div><small>Start (TSİ)</small>${startSaati(r)}</div><div><small>Pist</small>${p.km?puan(p.km)+" km":"–"}${r.sprint?", sprint":""}</div>`;
+const t=()=>{const q=kalan(r);$("#gun").textContent=q.gun;$("#saat").textContent=`gün ${q.saat}`};clearInterval(sn);t();sn=setInterval(t,1000)});hareketDugmesi(()=>{ilk=true;yine()});
+const c=$("#bet"),g=c.getContext("2d"),bo=()=>{const w=c.width=c.clientWidth,h=c.height=c.clientHeight;g.fillStyle="#f4b81c";g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=i%2?"#ffffff10":"#8a50000d";g.beginPath();g.ellipse(R(i,1)*w,R(i,2)*h,40+R(i,3)*160,20+R(i,4)*70,R(i,5)*3,0,7);g.fill()}for(let i=0;i<7000;i++){g.fillStyle=i%2?"#ffffff30":"#5a34001c";g.fillRect(R(i,6)*w,R(i,7)*h,1+R(i,8)*2,1+R(i,9)*2)}g.fillStyle="#5a340030";for(let y=700;y<h;y+=700)g.fillRect(0,y,w,3);for(let x=w/2-700;x<w;x+=467)g.fillRect(x,0,3,h);for(let i=0;i<22;i++){const x=R(i,12)*w,y=R(i,13)*h;g.fillStyle="#cfc8b6";g.beginPath();for(let k=0;k<9;k++){const a=k*.7,r=8+R(i,k+20)*20;g.lineTo(x+Math.cos(a)*r*1.5,y+Math.sin(a)*r)}g.fill()}};bo();addEventListener("resize",bo);
+</script>
