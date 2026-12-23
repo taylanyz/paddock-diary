@@ -6,7 +6,7 @@ body{--z:#8d3f24;transition:--z .9s;background:color-mix(in oklab,var(--z) 26%,#
 .s{position:relative;height:700px;min-width:1240px;overflow:hidden;background:var(--z)}
 /* The backdrop is the chosen race's own poster art, drawn large, without its lettering. */
 .zemin{position:absolute;inset:0;isolation:isolate}
-.fon{--w:max(940px,100vw - 350px);--m:.3;position:absolute;right:0;top:calc(450px - var(--w)*1.567*var(--m));width:var(--w);opacity:0;transition:opacity .7s;-webkit-mask:linear-gradient(90deg,#0000,#000 150px);mask:linear-gradient(90deg,#0000,#000 150px)}.fon.on{opacity:1}
+.fon{--w:max(940px,100vw - 350px);--m:.33;position:absolute;right:0;top:calc(450px - var(--w)*1.567*var(--m));width:var(--w);opacity:0;transition:opacity .7s;-webkit-mask:linear-gradient(90deg,#0000,#000 150px);mask:linear-gradient(90deg,#0000,#000 150px)}.fon.on{opacity:1}
 .fon .card{border-radius:0}.fon .card>:not(canvas),.fon li>div>:not(.card){display:none}
 .pist{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}.pist.on{opacity:1}.pist{z-index:2}.pist path{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .mod{position:absolute;z-index:6;left:0;bottom:22px;display:flex;gap:4px;background:#14232b;padding:5px;border-radius:7px;box-shadow:0 0 0 3px #2d434e}.mod button{padding:8px 12px;border-radius:4px;font-size:15px}.mod button:hover{background:#2d434e}.mod [aria-pressed=true]{background:#ffcf3a;color:#14202a;font-weight:700}
@@ -45,7 +45,7 @@ header{position:relative;z-index:6;display:flex;align-items:center;gap:6px;top:1
 <div class="ic"><header><b>PADOK GÜNLÜĞÜ</b><a href="#">Sezon</a><a href="#">Günlüğüm</a><a href="#">Pilotlar</a><a href="#">Pistler</a><a href="#">Ara</a></header>
 <div class="pano"><div><ol id="afis"></ol></div></div>
 <div class="tak"><div class="kiris"><div><h1 id="ad" lang="en"></h1><p id="bil"></p></div><div class="isik" id="isik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="led"><strong id="gun"></strong><span id="saat"></span></div></div></div>
-<div class="mod" id="mod" role="group" aria-label="Arka plan"><button type="button" data-mod="pist">Pist</button><button type="button" data-mod="figur">Figürler</button><button type="button" data-mod="afis">Afiş</button></div>
+<div class="mod" id="mod" role="group" aria-label="Arka plan"><button type="button" data-mod="pist">Pist</button><button type="button" data-mod="figur">Figürler</button></div>
 <div class="ok"><button type="button" data-yon="-1" aria-label="Önceki yarış">‹</button><button type="button" data-yon="1" aria-label="Sonraki yarış">›</button></div></div></div>
 <nav class="tus" aria-label="2027 takvimi"><div id="tus"></div></nav>
 <main class="kon"><div class="duvar">
@@ -57,11 +57,9 @@ header{position:relative;z-index:6;display:flex;align-items:center;gap:6px;top:1
 <script>
 $("#tus").innerHTML=V.next.map((r,i)=>{const c=renk(r.poster);return `<button type="button" data-sec="${i}" style="--r:${c.ground};--y:${c.ink}" aria-label="${esc(r.name)}">${r.round}<small lang="en">${esc(({"Saudi Arabian":"KSA",Austrian:"AUT",British:"GBR","United States":"USA","Las Vegas":"LVG","São Paulo":"SAO"})[r.short]??r.short.slice(0,3).toUpperCase())}</small></button>`}).join("");
 let sn,kat=0;const fon=$$(".fon");
-// Where the track sits on each poster, in percent of its height; the scene is centred there.
-const ORTA={"bahrain":32,"jeddah":29,"albert_park":32,"suzuka":28,"shanghai":33,"miami":37,"villeneuve":35,"monaco":34,"portimao":29,"silverstone":37,"red_bull_ring":38,"spa":36,"hungaroring":32,"monza":35,"madring":32,"baku":33,"istanbul":28,"marina_bay":31,"americas":29,"rodriguez":34,"interlagos":29,"vegas":37,"losail":34,"yas_marina":30};
 // Two layers take turns, so the new art is drawn before it fades in over the old one.
-// The same for the scenes without a track, where the figures sit lower.
-const FIGUR={"bahrain":34,"jeddah":43,"albert_park":33,"suzuka":37,"shanghai":31,"miami":40,"villeneuve":37,"monaco":30,"portimao":45,"silverstone":37,"red_bull_ring":28,"spa":36,"hungaroring":36,"monza":40,"madring":34,"baku":37,"istanbul":42,"marina_bay":41,"americas":42,"rodriguez":34,"interlagos":40,"vegas":37,"losail":34,"yas_marina":41};
+// Where the figures sit on each poster, in percent of its height; the scene is centred there.
+const FIGUR={"bahrain":34,"jeddah":43,"albert_park":29,"suzuka":36,"shanghai":37,"miami":40,"villeneuve":36,"monaco":37,"portimao":39,"silverstone":37,"red_bull_ring":37,"spa":36,"hungaroring":36,"monza":40,"madring":34,"baku":37,"istanbul":42,"marina_bay":41,"americas":42,"rodriguez":35,"interlagos":40,"vegas":37,"losail":34,"yas_marina":41};
 let mod="pist",son;
 /* The lap, large, with height-map style rings around it in the race's own colours. */
 function pistCiz(p){const {ground:z,ink,ring}=renk(p),d=cizgi(p,1010,440,8),n=13;let s="";
@@ -70,7 +68,7 @@ s+=`<path d="${d}" stroke="#0b1318" stroke-width="35" opacity=".5" transform="tr
 if(!sakin)s+=[[90,"#ffcf3a"],[40,"#fff"]].map(([u,c])=>`<path class="isin" pathLength="1000" d="${d}" stroke="${c}" stroke-width="9" stroke-dasharray="${u} ${1000-u}" style="animation-delay:-${(90-u)*.009}s"/>`).join("");
 $("#pist").innerHTML=`<rect width="1440" height="700" fill="${z}"/><g transform="translate(395 226)">${s}</g>`}
 $("#mod").onclick=e=>{const b=e.target.closest("button");if(b){mod=b.dataset.mod;arka(son)}};
-function arka(p){son=p;$$("#mod button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mod===mod));$("#pist").classList.toggle("on",mod==="pist");$("#pist").parentNode.append($("#pist"));if(mod==="pist")return pistCiz(p);const ciz=mod==="figur"?sahne:(a,b)=>afis(a,b,false);const y=fon[kat^=1],e=fon[kat^1];y.style.transition="none";y.classList.remove("on");y.style.zIndex=1;e.style.zIndex=0;$("#pist").before(y);y.style.setProperty("--m",((mod==="figur"?FIGUR:ORTA)[p.id]??33)/100);ciz(y,p);clearTimeout(arka.z);arka.z=setTimeout(()=>{y.style.transition="";y.classList.add("on")},160);clearTimeout(arka.s);arka.s=setTimeout(()=>e.classList.remove("on"),950)}
+function arka(p){son=p;$$("#mod button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mod===mod));$("#pist").classList.toggle("on",mod==="pist");$("#pist").parentNode.append($("#pist"));if(mod==="pist")return pistCiz(p);const y=fon[kat^=1],e=fon[kat^1];y.style.transition="none";y.classList.remove("on");y.style.zIndex=1;e.style.zIndex=0;$("#pist").before(y);y.style.setProperty("--m",(FIGUR[p.id]??33)/100);sahne(y,p);clearTimeout(arka.z);arka.z=setTimeout(()=>{y.style.transition="";y.classList.add("on")},160);clearTimeout(arka.s);arka.s=setTimeout(()=>e.classList.remove("on"),950)}
 secici((r)=>{arka(r.poster);document.body.style.setProperty("--z",renk(r.poster).ground);afisK($("#afis"),r.poster,306);$("#ad").textContent=r.short+" GP";$("#bil").textContent=`Tur ${r.round}/${V.next.length}, ${hafta(r)}, start ${startSaati(r)} TSİ${r.sprint?", sprint":""}`;
 const t=()=>{const k=kalan(r);$("#gun").textContent=k.gun;$("#saat").innerHTML=`gün<br>${k.saat}`;$$("#isik i").forEach((e,n)=>e.classList.toggle("y",n<=k.sn%60%6))};clearInterval(sn);t();sn=setInterval(t,1000)});
 hareketDugmesi(()=>{if(mod==="pist")pistCiz(son)});
