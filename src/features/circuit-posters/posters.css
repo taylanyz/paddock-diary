@@ -718,28 +718,57 @@
 .u-brezilya .head {
   color: #fff;
 }
-.u-brezilya .sub {
-  color: #fff;
-}
+/* The name is painted on the canvas; the heading stays for readers and search. */
 .u-brezilya h2 {
-  font-family: "U Yaris";
-  font-weight: 400;
-  font-size: 6.6cqw;
-  line-height: 1.1;
-  text-transform: none;
-  color: #fff;
+  height: 26cqw;
+  overflow: hidden;
+  color: transparent;
 }
-.u-brezilya h2 b {
-  font-weight: 400;
-  font-size: 18.4cqw;
-  line-height: 0.98;
+.u-brezilya .sub {
+  position: absolute;
+  left: 18px;
+  top: 116.6cqw;
+  margin: 0;
+  color: #fff;
+  font: 600 3.7cqw/1.12 var(--font-display);
+  text-shadow: 0 0.4cqw 0.8cqw #000a;
+}
+.u-brezilya .sub b {
   color: #ffdf00;
 }
+.u-brezilya .sub br {
+  display: none;
+}
+/* Before the race there are no photos yet, so the story gets their room. */
+.u-brezilya:has(.pre) .sub {
+  top: 119.4cqw;
+  font-size: 4.7cqw;
+}
+.u-brezilya:has(.pre) .sub b {
+  display: block;
+  font-size: 9.6cqw;
+  line-height: 0.95;
+}
+.u-brezilya:has(.pre) .sub br {
+  display: inline;
+}
 .poster .u-brezilya .st i {
+  border: 0;
   border-radius: 0;
-  background: #ffdf00;
+  background: linear-gradient(
+    #12b558 0 0.95cqw,
+    #fffbe0 0.95cqw 1.15cqw,
+    #2f6bf0 1.15cqw 2.1cqw,
+    #fffbe0 2.1cqw 2.3cqw,
+    #ffe21a 2.3cqw,
+    #e9a900
+  );
   color: #052a1a;
-  border-top: 1.4cqw solid #009b3a;
+  padding-top: 3cqw;
+  padding-bottom: 0;
+  box-shadow:
+    inset 0 0 0 0.3cqw #fff6,
+    0 -0.6cqw 2cqw #0008;
 }
 .poster .u-brezilya .st .pic {
   border-color: #ffdf00;
@@ -847,7 +876,7 @@
   color: #c4101f;
   border-top: 1.4cqw solid #ffd21f;
 }
-.poster :is(.u-brezilya, .u-slot, .u-final, .u-aslan, .u-gitar, .u-tifosi) .pre i {
+.poster :is(.u-slot, .u-final, .u-aslan, .u-gitar, .u-tifosi) .pre i {
   opacity: 0.55;
 }
 

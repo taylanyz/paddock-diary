@@ -23,4 +23,4 @@ Resmi yarış afişi ve takım logosu kullanılmaz. Yazı tipleri @fontsource (O
 
 2027 takvimindeki her pistin özel teması var.
 
-Site herkese açılırsa hak açısından bakılacaklar: Maranello levhası ve kırmızı araba, Singapur aslanı, 1991 göndermesi, metro haritası.
+Site herkese açılırsa hak açısından bakılacaklar: Maranello levhası ve kırmızı araba, Singapur aslanı, Interlagos (Senna'nın kaskı ve 1991 arabası), metro haritası.

@@ -115,7 +115,7 @@ Pit duvarı seçildikten sonra aynı konseptte dört yorum daha:
 | Dosya | Fikir |
 | --- | --- |
 | `pit-ufuk.html` | **Seçilen yön.** İki arka plan, sol alttaki düğmeyle: Pist (dev çizgi, halkalar) ve Figürler (`anasayfa/sahneler.js`: afiş sahneleri pistsiz, eksik kalanlara yeni figürler, kadraj `FIGUR`). Siteye taşırken sahneler hazır resim olmalı: ilk çizim 1 saniyeyi buluyor; askıda afiş ve geri sayım, 24 düğmeli takvim, altta pit monitörleri; bütün renkler yarışa göre değişir |
-| `interlagos.html` | Interlagos afişi. Kullanıcı Senna merkezli istedi: zafer turu ve vizör (`senna-temalari.js`). İlk üç fikir de sayfanın altında (`interlagos-temalari.js`). Çıktısı `taslaklar/interlagos.html`. |
+| `interlagos.html` | Interlagos denemeleri. Seçilen zafer turu artık sitede (`art/wild/interlagos.js`); vizör (`senna-temalari.js`) ve ilk üç fikir (`interlagos-temalari.js`) duruyor. Çıktısı `taslaklar/interlagos.html`. |
 | `pit-afis.html` | Pit duvarı ile afiş duvarı: sarı duvarda dev afiş, askıda monitörler, altta takvim afişleri |
 | `pit-retro.html` | 1976: ahşap, tüplü televizyon, çevirmeli pano, kronometreler, kasetler |
 | `pit-masa.html` | Kuşbakışı pit masası: tablet, zaman kâğıdı, telsiz; takvim 24 lastik |

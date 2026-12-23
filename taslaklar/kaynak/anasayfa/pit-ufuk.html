@@ -59,7 +59,7 @@ $("#tus").innerHTML=V.next.map((r,i)=>{const c=renk(r.poster);return `<button ty
 let sn,kat=0;const fon=$$(".fon");
 // Two layers take turns, so the new art is drawn before it fades in over the old one.
 // Where the figures sit on each poster, in percent of its height; the scene is centred there.
-const FIGUR={"bahrain":34,"jeddah":43,"albert_park":29,"suzuka":36,"shanghai":37,"miami":40,"villeneuve":36,"monaco":37,"portimao":39,"silverstone":37,"red_bull_ring":37,"spa":36,"hungaroring":36,"monza":40,"madring":34,"baku":37,"istanbul":42,"marina_bay":41,"americas":42,"rodriguez":35,"interlagos":40,"vegas":37,"losail":34,"yas_marina":41};
+const FIGUR={"bahrain":34,"jeddah":43,"albert_park":29,"suzuka":36,"shanghai":37,"miami":40,"villeneuve":36,"monaco":37,"portimao":39,"silverstone":37,"red_bull_ring":37,"spa":36,"hungaroring":36,"monza":40,"madring":34,"baku":37,"istanbul":42,"marina_bay":41,"americas":42,"rodriguez":35,"interlagos":46,"vegas":37,"losail":34,"yas_marina":41};
 let mod="pist",son;
 /* The lap, large, with height-map style rings around it in the race's own colours. */
 function pistCiz(p){const {ground:z,ink,ring}=renk(p),d=cizgi(p,1010,440,8),n=13;let s="";
