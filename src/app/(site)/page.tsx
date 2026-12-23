@@ -3,7 +3,10 @@ import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { Chip, Countdown, DriverAvatar, Podium } from "@/components/ui";
 import { isTrackOutline, TrackViewer } from "@/features/track-map";
+import { SearchTrigger } from "@/features/search/components/QuickSearch";
+import { isRaceWeek } from "@/lib/race-week";
 import { getHomeData, type HomeData } from "@/server/queries/home";
+import { getSeasonOpener, type SeasonOpener } from "@/server/queries/next-season";
 import { formatWeekendRange, notePreview, SESSION_LABELS, teamColor } from "@/server/queries/format";
 import type { RaceWeek } from "@/server/queries/meeting";
 
@@ -71,19 +74,23 @@ function Hero({ data }: { data: HomeData }) {
   const week = next ?? data.lastWeek;
   const outline = week && isTrackOutline(week.circuit.trackOutline) ? week.circuit.trackOutline : null;
   const race = next?.sessions.find((s) => s.type === "RACE");
-  const champion = data.standings.drivers[0];
 
   return (
     <section
       aria-labelledby="hero-baslik"
       className="border-b border-subtle bg-[radial-gradient(ellipse_at_75%_40%,#1A1D24_0%,var(--bg-base)_65%)]"
     >
+      <div className="mx-auto w-full max-w-7xl px-6 pt-6">
+        <SearchTrigger wide />
+      </div>
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 pb-12 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="flex min-w-0 flex-col gap-5">
           {next ? (
             <>
               <div className="flex flex-wrap items-center gap-3">
-                <Chip tone="red" dot="var(--accent-red)">Sıradaki yarış</Chip>
+                <Chip tone="red" dot="var(--accent-red)">
+                  {isRaceWeek(next.startDate, next.endDate, new Date()) ? "Bu hafta" : "Sıradaki yarış"}
+                </Chip>
                 <span className="font-mono text-xs uppercase tracking-widest text-muted">
                   Tur {String(next.round).padStart(2, "0")} · {formatWeekendRange(next.startDate, next.endDate)}
                 </span>
@@ -110,46 +117,9 @@ function Hero({ data }: { data: HomeData }) {
               </div>
             </>
           ) : (
-            <>
-              <div className="flex flex-wrap items-center gap-3">
-                <Chip tone="teal" dot="var(--accent-teal)">Sezon tamamlandı</Chip>
-                <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                  {data.meetings.length} yarış haftası
-                </span>
-              </div>
-              <h1 id="hero-baslik" className="font-display text-7xl font-extrabold uppercase leading-[0.88]">
-                {data.year} sezonu <span className="text-red">bitti</span>
-              </h1>
-              {champion && (
-                <div className="flex items-center gap-4 rounded-xl border border-subtle bg-surface/70 p-4">
-                  <DriverAvatar {...champion.driver} teamColor={teamColor(champion.team.colorHex)} size={56} />
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-amber">Şampiyon</p>
-                    <p className="font-display text-3xl font-extrabold uppercase leading-none" lang="en">
-                      {champion.driver.firstName} {champion.driver.lastName}
-                    </p>
-                    <p className="mt-1 text-sm text-muted">
-                      {champion.team.name} · {fmtPts(champion.points)} puan · {champion.wins} galibiyet
-                    </p>
-                  </div>
-                </div>
-              )}
-              <p className="max-w-xl text-muted">
-                Sıradaki yarış ve geri sayım, {data.year + 1} takvimi veri kaynağına eklendiğinde burada görünecek.
-                O zamana kadar sezonun son yarış haftası açık.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                {data.lastWeek && (
-                  <PrimaryLink href={`/sezon/${data.year}/${data.lastWeek.round}`}>Sezon finaline git →</PrimaryLink>
-                )}
-                <Link
-                  href={`/sezon/${data.year}`}
-                  className="inline-flex min-h-11 items-center rounded-md border border-subtle px-5 text-sm font-bold hover:border-muted"
-                >
-                  Tüm takvim
-                </Link>
-              </div>
-            </>
+            <Suspense fallback={<OffSeason data={data} opener={null} />}>
+              <OffSeasonWithOpener data={data} />
+            </Suspense>
           )}
         </div>
 
@@ -167,6 +137,84 @@ function Hero({ data }: { data: HomeData }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** The next calendar comes from the network, so the hero does not wait for it (or fail with it). */
+async function OffSeasonWithOpener({ data }: { data: HomeData }) {
+  let opener: SeasonOpener | null = null;
+  try {
+    opener = await getSeasonOpener(data.year + 1);
+  } catch (err) {
+    console.error("next season calendar", err);
+  }
+  return <OffSeason data={data} opener={opener} />;
+}
+
+/** Winter break: countdown to the next season's first race, and the champion. */
+function OffSeason({ data, opener }: { data: HomeData; opener: SeasonOpener | null }) {
+  const champion = data.standings.drivers[0];
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-3">
+        <Chip tone="teal" dot="var(--accent-teal)">{opener ? "Kış arası" : "Sezon tamamlandı"}</Chip>
+        <span className="font-mono text-xs uppercase tracking-widest text-muted">
+          {data.year} · {data.meetings.length} yarış haftası tamamlandı
+        </span>
+      </div>
+      {opener ? (
+        <>
+          <div>
+            <h1 id="hero-baslik" className="font-display text-7xl font-extrabold uppercase leading-[0.88]">
+              {opener.year} sezonuna <span className="text-red">geri sayım</span>
+            </h1>
+            <p className="mt-3 text-lg text-muted">
+              İlk yarış: <span lang="en" className="text-primary">{opener.name}</span> ·{" "}
+              {formatWeekendRange(new Date(opener.startDate), opener.endDate ? new Date(opener.endDate) : null)}
+              {opener.location && <span lang="en"> · {opener.location}</span>}
+            </p>
+          </div>
+          <Countdown target={opener.raceStart} label="Sezonun ilk startına kadar" size="lg" />
+          <p className="font-mono text-xs text-muted">
+            Start {timeFmt.format(new Date(opener.raceStart))} TSİ
+            {opener.testing &&
+              ` · Sezon öncesi testler ${formatWeekendRange(
+                new Date(opener.testing.startDate),
+                opener.testing.endDate ? new Date(opener.testing.endDate) : null,
+              )}`}
+          </p>
+        </>
+      ) : (
+        <h1 id="hero-baslik" className="font-display text-7xl font-extrabold uppercase leading-[0.88]">
+          {data.year} sezonu <span className="text-red">bitti</span>
+        </h1>
+      )}
+      {champion && (
+        <div className="flex items-center gap-4 rounded-xl border border-subtle bg-surface/70 p-4">
+          <DriverAvatar {...champion.driver} teamColor={teamColor(champion.team.colorHex)} size={56} />
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-amber">{data.year} şampiyonu</p>
+            <p className="font-display text-3xl font-extrabold uppercase leading-none" lang="en">
+              {champion.driver.firstName} {champion.driver.lastName}
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              {champion.team.name} · {fmtPts(champion.points)} puan · {champion.wins} galibiyet
+            </p>
+          </div>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-3">
+        {data.lastWeek && (
+          <PrimaryLink href={`/sezon/${data.year}/${data.lastWeek.round}`}>Sezon finaline git →</PrimaryLink>
+        )}
+        <Link
+          href={`/sezon/${data.year}`}
+          className="inline-flex min-h-11 items-center rounded-md border border-subtle px-5 text-sm font-bold hover:border-muted"
+        >
+          Tüm takvim
+        </Link>
+      </div>
+    </>
   );
 }
 
@@ -344,7 +392,12 @@ function RecentNotes({ notes, year }: { notes: HomeData["recentNotes"]; year: nu
         <h2 id="son-notlar" className="font-hand text-4xl font-bold leading-none">
           Son notlarım
         </h2>
-        <span className="font-mono text-[11px] uppercase tracking-widest text-ink/60">{notes.length} not</span>
+        <Link
+          href="/gunluk"
+          className="flex min-h-11 items-center font-mono text-[11px] uppercase tracking-widest text-ink/75 hover:text-ink"
+        >
+          Günlüğüm →
+        </Link>
       </div>
       {notes.length === 0 ? (
         <p className="font-serif text-lg italic text-ink/70">

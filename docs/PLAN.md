@@ -116,12 +116,13 @@ Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅
 - ✗ Duygu izi ve pilot bazında tahmin isabeti **istenmedi**.
 
 ### Ana sayfa ve gezinme
-- [ ] **Menü:** "Ana sayfa" çıkar (logo yeter); "Takvim" → "Sezon"; "Günlüğüm" ekle (notlar, puanlar, tahminler); "Ara" yerine arama simgesi + kutu; yarış haftasında kırmızı "Bu hafta: <GP>" düğmesi (seans sırasında "Canlı"); bulunulan sayfa vurgulu. Hedef: Sezon · Günlüğüm · Pilotlar · Pistler · [Ara] · [Bu hafta].
-- [ ] **Hızlı arama kutusu:** Ctrl+K ile açılan, notlar + pilotlar + takımlar + pistlerde birlikte arayan kutu (menüde ve ana sayfada).
-- [ ] **Kış arası sayacı:** ana sayfada sıradaki sezonun ilk yarışına geri sayım; sezon başlayınca "Bu hafta" kartına dönüşür.
+- ✅ (23 Aralık 2026; seans sırasında "Canlı" yazısı canlı ekranla birlikte gelecek) **Menü:** "Ana sayfa" çıkar (logo yeter); "Takvim" → "Sezon"; "Günlüğüm" ekle (notlar, puanlar, tahminler); "Ara" yerine arama simgesi + kutu; yarış haftasında kırmızı "Bu hafta: <GP>" düğmesi (seans sırasında "Canlı"); bulunulan sayfa vurgulu. Hedef: Sezon · Günlüğüm · Pilotlar · Pistler · [Ara] · [Bu hafta].
+- ✅ **Hızlı arama kutusu:** Ctrl+K ile açılan, notlar + pilotlar + takımlar + pistlerde birlikte arayan kutu (menüde ve ana sayfada).
+- ✅ (takvim OpenF1'den; Jolpica 2027'yi yayınlayınca `npm run import -- 2027`) **Kış arası sayacı:** ana sayfada sıradaki sezonun ilk yarışına geri sayım; sezon başlayınca "Bu hafta" kartına dönüşür.
 - Ana sayfa için diğer adaylar (henüz karar yok): şampiyona yarışı grafiği, günlük özetim, eksik kalan haftalar, rastgele anı, sezonun öne çıkanları.
 
-### Canlı veri (araştırma)
+### Canlı veri (beklemede, 23 Aralık 2026)
+- **Beklemede:** kullanıcı uygulamayı ileride internete açabilir. F1 canlı akışı (FastF1) resmi değil ve herkese açık sitede kullanımı riskli; o karar verilene kadar başlanmayacak. Fikir iptal değil.
 - [ ] **Canlı zamanlama ekranı:** sıralama (zamanlama kulesi, sektörler, eleme çizgisi, telsiz kartları) ve yarış (kule, canlı pist haritası, yarış kontrolü, hava, telsiz kartları, "bu anı nota ekle"). Önce kayıtlı bir yarışı canlıymış gibi akıtan simülasyon modu.
 - [ ] **Kaynak kararı:** OpenF1 canlı (ücretli abonelik, fiyat kontrol edilecek) mı, F1 canlı zamanlama akışı (FastF1'in kullandığı, resmi değil) mı.
 - ✗ Telsiz metni için Whisper **istenmedi**.

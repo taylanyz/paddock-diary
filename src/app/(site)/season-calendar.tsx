@@ -3,6 +3,7 @@ import { RaceWeekCard, SampleBadge, SectionHeading } from "@/components/ui";
 import { formatWeekendRange, notePreview, teamColor } from "@/server/queries/format";
 import { getSeasonMeetings, getSeasonYears } from "@/server/queries/season";
 import Link from "next/link";
+import { Championships, getSeasonData } from "@/features/season-stats";
 import { getSeasonPredictions, PredictionMarker, SeasonAccuracyStrip } from "@/features/predictions";
 
 /** Season calendar grid. Pass a year, or omit it for the latest season. */
@@ -22,7 +23,11 @@ export async function SeasonCalendar({ year }: { year?: number }) {
     );
   }
 
-  const [meetings, predictions] = await Promise.all([getSeasonMeetings(selected), getSeasonPredictions(selected)]);
+  const [meetings, predictions, season] = await Promise.all([
+    getSeasonMeetings(selected),
+    getSeasonPredictions(selected),
+    getSeasonData(selected),
+  ]);
   const predictionByMeeting = new Map(predictions.weekends.map((w) => [w.meetingId, w.score]));
   const anySample = meetings.some((m) => m.isSample);
 
@@ -35,6 +40,14 @@ export async function SeasonCalendar({ year }: { year?: number }) {
         aside={
           <div className="flex flex-wrap items-center gap-2">
             {anySample && <SampleBadge />}
+            {season.results.length > 0 && (
+              <a
+                href="#puan-durumu"
+                className="flex min-h-11 items-center rounded-md border border-subtle px-4 text-sm font-bold hover:border-muted"
+              >
+                Puan durumu ↓
+              </a>
+            )}
             {years.length > 1 && (
               <nav aria-label="Sezon seç" className="flex gap-1">
                 {years.map((y) => (
@@ -88,6 +101,15 @@ export async function SeasonCalendar({ year }: { year?: number }) {
             );
           })}
         </ol>
+      )}
+
+      {season.results.length > 0 && (
+        <section aria-labelledby="puan-durumu" className="space-y-6 pt-8">
+          <h2 id="puan-durumu" className="scroll-mt-20 font-display text-4xl font-extrabold uppercase leading-none">
+            Puan durumu
+          </h2>
+          <Championships data={season} />
+        </section>
       )}
     </section>
   );

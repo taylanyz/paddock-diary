@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { NavLinks, NavList } from "@/features/navigation/NavLinks";
+import { ThisWeekLink } from "@/features/navigation/ThisWeekLink";
+import { QuickSearch, SearchTrigger } from "@/features/search/components/QuickSearch";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -19,37 +23,20 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
             </span>
             <span className="font-display text-xl font-extrabold uppercase tracking-wide">Padok Günlüğü</span>
           </Link>
-          <nav aria-label="Ana menü">
-            <ul className="flex items-center gap-1 font-mono text-xs uppercase tracking-widest">
-              <li>
-                <Link href="/" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
-                  Ana sayfa
-                </Link>
-              </li>
-              <li>
-                <Link href="/sezon" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
-                  Takvim
-                </Link>
-              </li>
-              <li>
-                <Link href="/pilotlar" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
-                  Pilotlar
-                </Link>
-              </li>
-              <li>
-                <Link href="/pist" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
-                  Pistler
-                </Link>
-              </li>
-              <li>
-                <Link href="/arama" className="flex min-h-11 items-center rounded-md px-3 text-muted hover:text-primary">
-                  Ara
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Ana menü">
+              <Suspense fallback={<NavList />}>
+                <NavLinks />
+              </Suspense>
+            </nav>
+            <SearchTrigger />
+            <Suspense fallback={null}>
+              <ThisWeekLink />
+            </Suspense>
+          </div>
         </div>
       </header>
+      <QuickSearch />
       <main id="icerik" className="w-full flex-1 pb-24">
         {children}
       </main>

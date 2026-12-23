@@ -171,8 +171,8 @@ async function findHits(where: Prisma.NoteWhereInput, take = 200): Promise<NoteH
   }));
 }
 
-export async function searchNotes(f: SearchFilters): Promise<NoteHit[]> {
-  return findHits(await filtersToWhere(f));
+export async function searchNotes(f: SearchFilters, take?: number): Promise<NoteHit[]> {
+  return findHits(await filtersToWhere(f), take);
 }
 
 /** Options for the filter selects: only drivers, teams and seasons that appear in notes. */
