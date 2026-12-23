@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { buttonClass, DriverAvatar } from "@/components/ui";
 import { StatCard, WeekGroups } from "@/features/search/components/WeekGroups";
 import { getDriverName, getDriverPage } from "@/features/search/queries";
+import { DriverRadioArchive } from "@/features/team-radio/components/DriverRadioArchive";
 import { teamColor } from "@/server/queries/format";
 import { DriverSeason, getSeasonData, latestSeasonYear } from "@/features/season-stats";
 
@@ -83,6 +84,12 @@ async function DriverContent({ params }: { params: Params }) {
       </header>
 
       {season && <DriverSeason data={season} driverId={driver.id} />}
+
+      {year && (
+        <Suspense fallback={<div aria-busy aria-label="Telsiz arşivi yükleniyor" className="h-64 animate-pulse rounded-xl bg-surface" />}>
+          <DriverRadioArchive driverId={driver.id} year={year} />
+        </Suspense>
+      )}
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Not" value={notes.length} note="onu etiketlediğin notlar" />

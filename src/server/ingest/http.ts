@@ -66,6 +66,15 @@ function isEmpty(body: unknown): boolean {
   return total !== undefined && Number(total) === 0;
 }
 
+/** When the cached response of `path` was fetched, or null if it is not cached. */
+export async function cachedAt(source: ApiSource, path: string): Promise<Date | null> {
+  const row = await db.apiCache.findUnique({
+    where: { url: `${BASE_URL[source]}${path}` },
+    select: { fetchedAt: true },
+  });
+  return row?.fetchedAt ?? null;
+}
+
 /** Fetch `path` (relative to the source's base URL, with query string) as JSON. */
 export async function fetchJson<T>(
   source: ApiSource,

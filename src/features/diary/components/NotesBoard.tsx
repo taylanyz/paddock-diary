@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { emitPageEvent, onPageEvent } from "@/lib/page-events";
+import { emitPageEvent, onPageEvent, takePendingNoteDraft, type NoteDraftDetail } from "@/lib/page-events";
 import { createNote, deleteNote, updateNote } from "../actions";
 import { parseNoteBody, type NoteDoc } from "../lib/note-body";
 import type { CompareContext, DiaryDriver, DiaryNote, NoteRadio } from "../lib/types";
@@ -38,7 +38,7 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
   // The summary card and the replay's team radio list hand drafts over with a page event.
   useEffect(() => {
     if (!sessionId) return;
-    return onPageEvent("paddock:note-draft", (d) => {
+    const apply = (d: NoteDraftDetail) => {
       if (d.sessionId !== sessionId) return;
       setDraft((prev) => ({
         key: (prev?.key ?? 0) + 1,
@@ -48,7 +48,17 @@ export function NotesBoard({ meetingId, sessionId, heading, notes, drivers, comp
         radio: d.radio ?? null,
       }));
       newNoteRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+    };
+    // A draft handed over from another page; wait for the tabs and the router's own scroll.
+    const timer = setTimeout(() => {
+      const waiting = takePendingNoteDraft(sessionId);
+      if (waiting) apply(waiting);
+    }, 300);
+    const off = onPageEvent("paddock:note-draft", apply);
+    return () => {
+      clearTimeout(timer);
+      off();
+    };
   }, [sessionId]);
 
   function openCompare(note: DiaryNote) {

@@ -45,6 +45,24 @@ export type ReplaySeekDetail = {
   driverIds: string[];
 };
 
+/*
+ * A draft for a page that is not open yet (radio archive → race week). Kept in
+ * memory: it only has to survive one client-side navigation.
+ */
+let pendingDraft: NoteDraftDetail | null = null;
+
+export function setPendingNoteDraft(detail: NoteDraftDetail) {
+  pendingDraft = detail;
+}
+
+/** The waiting draft of this session, once. */
+export function takePendingNoteDraft(sessionId: string): NoteDraftDetail | null {
+  if (pendingDraft?.sessionId !== sessionId) return null;
+  const draft = pendingDraft;
+  pendingDraft = null;
+  return draft;
+}
+
 export function emitPageEvent(name: typeof NOTE_DRAFT_EVENT, detail: NoteDraftDetail): void;
 export function emitPageEvent(name: typeof COMPARE_LAPS_EVENT, detail: CompareLapsDetail): void;
 export function emitPageEvent(name: typeof REPLAY_SEEK_EVENT, detail: ReplaySeekDetail): void;

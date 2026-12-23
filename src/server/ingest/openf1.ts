@@ -119,7 +119,13 @@ export type OInterval = {
   gap_to_leader: number | string | null;
   interval: number | string | null;
 };
-export type OTeamRadio = { driver_number: number; date: string; recording_url: string };
+export type OTeamRadio = {
+  session_key: number;
+  meeting_key: number;
+  driver_number: number;
+  date: string;
+  recording_url: string;
+};
 /**
  * One pass on track (races only, beta endpoint). `position` is the overtaking
  * car's new position. Position swaps in the pit lane are not listed as passes
@@ -136,6 +142,8 @@ export type OOvertake = {
 
 const range = (from: string, to: string) =>
   `&date>=${encodeURIComponent(from)}&date<=${encodeURIComponent(to)}`;
+
+export const seasonRadioPath = (year: number) => `/team_radio?date>=${year}-01-01&date<=${year}-12-31`;
 
 export const openf1 = {
   meetings: (year: number, opts: FetchOptions = {}) =>
@@ -201,6 +209,9 @@ export const openf1 = {
   /** Team radio clips (URLs to mp3 files on livetiming.formula1.com). */
   teamRadio: (sessionKey: number, opts: FetchOptions = {}) =>
     fetchJson<OTeamRadio[]>("OPENF1", `/team_radio?session_key=${sessionKey}`, opts),
+  /** Every clip of every session of a season in one request (~350 KB). */
+  seasonRadio: (year: number, opts: FetchOptions = {}) =>
+    fetchJson<OTeamRadio[]>("OPENF1", seasonRadioPath(year), opts),
   /** On-track passes of a race or sprint (small, cached). Empty for other sessions. */
   overtakes: (sessionKey: number, opts: FetchOptions = {}) =>
     fetchJson<OOvertake[]>("OPENF1", `/overtakes?session_key=${sessionKey}`, opts),

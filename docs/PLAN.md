@@ -103,7 +103,7 @@ Hepsi server component olarak dışa açılır, veriyi kendileri okur. İP-2 bun
 Kullanıcının onayladığı, sırası gelince yapılacak işler. Bitenleri ✅ ile işaretle.
 
 ### Pilot ve takım sayfaları · veri
-- [ ] **Telsiz arşivi:** pilotun sezondaki bütün telsiz kayıtları yarış yarış, sayfadan dinlenebilir; nota iliştirme aynı kalır.
+- ✅ (23 Aralık 2026) **Telsiz arşivi:** pilotun sezondaki bütün telsiz kayıtları yarış yarış, sayfadan dinlenebilir; nota iliştirme aynı kalır.
 - [ ] **Tempo:** takım arkadaşıyla sıralama (Q3/en iyi tur farkı) ve yarış temposu (ortalama tur, temiz turlar) karşılaştırması.
 - [ ] **Pit ve lastik özeti:** ortalama ve en hızlı pit süresi, kullandığı lastik stratejileri.
 - [ ] **En iyi / en kötü pistler:** pilotun en çok ve en az puan topladığı pistler.
