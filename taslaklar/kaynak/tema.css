@@ -1,0 +1,18 @@
+/* Themed titles: the official name in full, with the place name leading. */
+.poster h2 span{display:block}
+.t-cin h2{font-family:"T Cin";font-weight:400;font-size:7.07cqw;line-height:.95}.t-cin h2 b{display:block;font-weight:400;font-size:17.17cqw;line-height:.8;margin-bottom:6px}
+.t-cin .st i{clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% 100%,0 100%);padding-top:3cqw;border-radius:0}
+.t-japonya h2{font-family:"T Japonya";font-weight:400;font-size:5.30cqw;line-height:1}.t-japonya h2 b{display:block;font-weight:400;font-size:12.63cqw;line-height:1}
+.t-japonya .st i{border-radius:0}
+.t-monza h2{font-family:"T Monza";font-weight:400;font-size:6.06cqw;line-height:.95}.t-monza h2 b{display:block;font-weight:400;font-size:24.75cqw;line-height:.82;letter-spacing:-.01em;margin-left:-4px}
+.poster .t-monza .st i{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding-left:3.8cqw}
+.t-vegas h2{font-family:"T Tabela";font-weight:400;font-size:5.05cqw;line-height:1;color:#ffd257;text-align:center}
+.t-vegas h2 b{display:block;font:400 18.69cqw/.95 "T Neon";text-transform:none;color:#fff;text-shadow:0 0 4px #ff5aa8,0 0 14px #ff2e88,0 0 34px #ff2e88;margin-bottom:4px}
+.poster .t-vegas .sub{text-align:center;margin-top:6cqw}
+.poster .t-vegas .st i{border-radius:7px 7px 0 0;color:#17101f}.poster .t-vegas .st svg{width:3.8cqw;height:3.8cqw;margin-left:3px;vertical-align:-1px}
+.t-meksika h2{font-family:"T Meksika";font-weight:400;font-size:6.82cqw;line-height:.95}.t-meksika h2 b{display:block;font-weight:400;font-size:14.65cqw;line-height:.86}
+.poster .t-meksika .st i{border-radius:0;--r:7px;-webkit-mask:radial-gradient(circle at 50% 7px,#000 6.6px,#0000 7px) 0 0/14px 14px repeat-x,linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat;mask:radial-gradient(circle at 50% 7px,#000 6.6px,#0000 7px) 0 0/14px 14px repeat-x,linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat;padding-top:2.8cqw}
+.t-monako h2{font-family:"T Monako";font-weight:400;font-size:6.82cqw;line-height:1;text-transform:none}.t-monako h2 b{display:block;font-weight:400;font-size:20.20cqw;line-height:.9;margin-left:-3px}
+.poster .t-monako .st i{border-radius:0;box-shadow:inset 0 4px 0 #1a1013,inset 0 6px 0 #d9a441}
+/* Before the race: cut shapes cannot carry an outline, so the empty steps are tinted instead. */
+.poster :is(.t-cin,.t-monza,.t-meksika,.t-vegas) .pre i{border:0;background:color-mix(in srgb,var(--ink) 24%,transparent);color:var(--ink)}

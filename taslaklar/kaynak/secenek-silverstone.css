@@ -1,0 +1,6 @@
+:is(.s-hava,.s-1950,.s-cay,.s-yagmur,.s-plak) h2{text-transform:none;font-weight:400}:is(.s-hava,.s-1950,.s-cay,.s-yagmur,.s-plak) h2 b{font-weight:400;white-space:nowrap}
+.s-hava h2 b{font:700 17cqw/1 "S Sablon"}.poster .s-hava .st i{background:#d8202f;color:#fff;border-top:1.4cqw solid #fff;border-radius:0}
+.s-1950 h2 b{font:400 13.6cqw/1.05 "S Slab";color:#b8322a}.poster .s-1950 .st i{background:#24382f;color:#ecdfc0;border-top:1.4cqw solid #b8322a;border-radius:0}
+.s-cay h2 b{font:400 20cqw/1 "S Cay";color:#1d4f9c}.poster .s-cay .st i{background:#8a4b22;color:#fff6e6;border-top:1.8cqw solid #fff6e6;box-shadow:0 -.5cqw 0 #d4a53a;border-radius:0}
+.s-yagmur h2 b{font:400 19.6cqw/.95 "T Firca"}.poster .s-yagmur .st i{background:rgba(214,230,235,.88);color:#17252b;border-radius:0}
+.s-plak h2 b{font:400 14.6cqw/1.1 "S Plak";color:#c8202f}.poster .s-plak .st i{background:#1d3c86;color:#fffaf0;border-top:1.4cqw solid #c8202f;border-radius:0}

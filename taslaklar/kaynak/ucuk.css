@@ -1,0 +1,23 @@
+.poster h2 span{display:block}.poster h2 b{display:block;font-weight:400}.poster>li{position:relative}
+.u-firca h2{font-family:"T Firca";font-weight:400;font-size:8cqw;line-height:.9;text-transform:none}.u-firca h2 b{font-size:23cqw;line-height:.78;margin-left:-.5cqw;color:#ffd84a}
+.poster .u-firca .st i{background:#f4dd9a;color:#13265a;border-radius:2cqw 1.2cqw 0 0/1cqw 2.4cqw 0 0}
+.u-nota h2{font-family:"T Nota";font-weight:400;font-size:6.6cqw;line-height:1;text-transform:none;font-style:italic}.u-nota h2 b{white-space:nowrap;font-size:13cqw;line-height:.95;font-style:normal;margin-bottom:.6cqw}
+.poster .u-nota .pod{gap:0}.poster .u-nota .st i{background:#fffdf6;color:#1b1512;border:.5cqw solid #1b1512;border-bottom:0;border-radius:0;position:relative}
+.play{position:absolute;right:4.5cqw;bottom:34.5cqw;z-index:4;font:600 14px/1 var(--body);color:#fff;background:#c8102e;border:0;border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer}
+.u-mozaik h2{font-family:"T Gaudi";font-weight:400;font-size:7cqw;line-height:1;text-transform:none}.u-mozaik h2 b{font-size:18cqw;line-height:.9}
+.u-mozaik .body,.u-mozaik .head{text-shadow:0 0 6px #0c1d49,0 0 14px #0c1d49,0 1px 2px #0c1d49}
+.poster .u-mozaik .st i{border-radius:50% 50% 0 0/2.6cqw 2.6cqw 0 0;background:#fffaf0;color:#10265c;padding-top:3cqw}
+.u-hali h2{font-size:7cqw;line-height:1}.u-hali h2 b{color:transparent;font:800 34cqw/.72 var(--disp)}.u-hali h2 span{text-align:right;margin-top:-11cqw}
+.u-hali .head,.u-hali .sub,.u-hali h2 span{text-shadow:0 0 5px #1a1216,0 0 10px #1a1216}
+.poster .u-hali .st i{border-radius:0;background:repeating-linear-gradient(0deg,#0001 0 1px,#0000 1px 3px),repeating-linear-gradient(90deg,#0001 0 1px,#0000 1px 3px),#f1e3c2;color:#6f1420;border-top:1.2cqw solid #cf8f2e}
+.poster .u-atari .head,.poster .u-atari .head b,.poster .u-atari .head strong,.poster .u-atari .sub{font-family:"T Piksel";font-weight:400;font-size:2.7cqw;line-height:1.7;text-shadow:2px 2px 0 #0d0221}.poster .u-atari .head b,.poster .u-atari .head strong{font-size:3.5cqw;color:#fff36b}
+.u-atari h2{font-family:"T Piksel";font-weight:400;font-size:3.45cqw;line-height:1.3;color:#19c6d1}.u-atari h2 b{font-size:17cqw;line-height:1.05;color:#fff36b;text-shadow:.9cqw .9cqw 0 #ff2e88}
+.poster .u-atari .pod{display:block;padding-bottom:4.4cqw;margin-top:3.6cqw}
+.u-atari .row{display:grid;grid-template-columns:2.2em 9cqw 1fr auto;gap:2.6cqw;align-items:center;font:400 4.1cqw/1 "T Piksel";padding:.7cqw 0}.u-atari .row .pic{width:9cqw;height:9cqw;border-radius:0;border:.5cqw solid currentColor;display:grid;place-items:center}
+.u-atari .r0{color:#fff36b}.u-atari .r1{color:#19c6d1}.u-atari .r2{color:#ff6fb0}
+.u-atlas h2{font-family:"T Atlas";font-weight:400;font-size:5.4cqw;line-height:1.05;position:relative}.u-atlas h2 b{font-size:16cqw;line-height:.95}
+.u-atlas h2 em{position:absolute;right:0;top:-7cqw;font:700 15cqw/1.5 "T Arap";color:#e0b85a}
+.poster .u-atlas .st i{border-radius:14cqw 14cqw 0 0/3.4cqw 3.4cqw 0 0;background:#e0b85a;color:#0b1030;padding:3cqw 4cqw 0}
+.poster :is(.u-firca,.u-nota,.u-mozaik,.u-hali,.u-atlas) .pre i{border:0;background:color-mix(in srgb,var(--ink) 26%,transparent);color:var(--ink)}
+/* Same height before and after the race, so nothing above the podium moves. */
+.poster a:not(.u-atari) .pod{min-height:35.4cqw}

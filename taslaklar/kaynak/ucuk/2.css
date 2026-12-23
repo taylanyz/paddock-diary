@@ -1,0 +1,13 @@
+.poster .u-cizgi .head{left:4.4cqw;top:3.6cqw;padding:1.8cqw 2.6cqw 1.4cqw;background:#fff3a6;border:2.4px solid #111;font-family:"U Cizgi";font-size:4cqw;line-height:1.1}.poster .u-cizgi .head b,.poster .u-cizgi .head strong{font:400 5.6cqw/1.05 "U Cizgi"}.poster .u-cizgi .head strong{margin-top:1cqw;color:#e8322b}
+.u-cizgi h2{font-family:"U Cizgi";font-weight:400;font-size:8.6cqw;line-height:.9;display:flex;align-items:flex-end;gap:3cqw}.u-cizgi h2 b{font-size:27cqw;line-height:.86;color:#e8322b;-webkit-text-stroke:.7cqw #111;paint-order:stroke fill;text-shadow:1.1cqw 1.1cqw 0 #111}
+.poster .u-cizgi .sub{font-weight:600}.poster .u-cizgi .st i{background:#fff;color:#111;border:2.6px solid #111;border-bottom:0;border-radius:0;font-family:"U Cizgi";font-weight:400}.poster .u-cizgi .st:nth-child(2) i{background:#e8322b;color:#fff}.poster .u-cizgi .st .pic{border-width:2.6px}.poster .u-cizgi .pod{padding-bottom:9px}
+.poster .u-tup .head b,.poster .u-tup .head strong,.poster .u-tup .st i{font-family:"U Tup";font-weight:400}.poster .u-tup .head b,.poster .u-tup .head strong{font-size:5cqw}
+.u-tup h2{font-family:"U Tup";font-weight:400;font-size:7cqw;line-height:1;text-transform:none}.u-tup h2 b{font-size:16.6cqw;line-height:.98;letter-spacing:-.02em}.poster .u-tup .st i{border-radius:0;border-top:1.6cqw solid #dc241f}
+.u-sakura h2{font-family:"U Mincho";font-weight:800;font-size:7.4cqw;line-height:1;text-transform:none}.u-sakura h2 b{font-weight:800;font-size:20cqw;line-height:.95;color:#c81e4c}.poster .u-sakura .st i{border-radius:0;background:#fff5f7;color:#4a1230;border-top:1.4cqw solid #f07ba3}.poster .u-sakura .st .pic{border-color:#fff}
+.poster .u-kolye .head{left:22px;top:22px}.poster .u-kolye .body,.poster .u-kolye .pod{padding-left:24px;padding-right:24px}.poster .u-kolye .pod{padding-bottom:13px}.u-kolye h2{font-family:"U Bodoni";font-weight:700;font-size:6cqw;line-height:1.1;text-transform:none}.u-kolye h2 b{font-weight:700;font-size:22cqw;line-height:.9}
+.poster .u-kolye .st i{border-radius:0;background:linear-gradient(#f3dfa8,#c9a24e);color:#3b0a1a}.poster .u-kolye .st .pic{border-color:#e9d8a6}
+.u-akca h2{font-family:"U Lobster";font-weight:400;font-size:7cqw;line-height:1.05;text-transform:none}.u-akca h2 b{font-size:22cqw;line-height:.95;color:#ffc861}.u-akca .head{color:#1d3a66}
+.u-akca .body{text-shadow:0 2px 3px #2a1204}.poster .u-akca .st i{border-radius:0;background:#f3d9ae;color:#5a3118;border-top:1.4cqw solid #dd7f16}
+.poster :is(.u-cizgi,.u-tup,.u-sakura,.u-kolye,.u-akca) .pre i{opacity:.55}
+.u-tup h2 svg{display:block;width:100%}
+.poster .u-tup .sub{margin-top:.4cqw}.poster .u-tup .pod{margin-top:1cqw}
